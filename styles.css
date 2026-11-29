@@ -226,19 +226,19 @@ a:hover {
   text-decoration: none;
 }
 
-.brand-mark {
-  width: 14px;
-  height: 14px;
-  border: 1.75px solid var(--ink);
-  transform: rotate(45deg);
-  position: relative;
+.brand-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
   flex: none;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.brand:hover .brand-mark {
-  transform: rotate(135deg);
-  border-color: var(--accent);
+.brand:hover .brand-logo {
+  transform: scale(1.06);
 }
 
 .nav-links {
