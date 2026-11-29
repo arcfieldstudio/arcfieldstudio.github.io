@@ -41,7 +41,7 @@ Nur `data/status.json` bearbeiten und auf `main` pushen – Startseite und Beta-
 
 ### Normwerk neu bauen & aktualisieren
 ```powershell
-Set-Location "C:\Users\nicos\OneDrive - Arcfield Studio\04 code\normwerk"
+Set-Location "..\normwerk"
 npx vite build --base=./
 Remove-Item -Recurse -Force "..\arcfield-website\normwerk" -ErrorAction SilentlyContinue
 Copy-Item -Recurse ".\dist" "..\arcfield-website\normwerk"
