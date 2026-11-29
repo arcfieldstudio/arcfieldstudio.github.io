@@ -1,7 +1,6 @@
 /*
- * Arcfield Studio — Live-Status, Beta-Formular, optionaler GitHub-Commit.
- * Vanilla JS, keine Abhängigkeiten. Jede Netzwerkaktion ist mit try/catch
- * abgesichert: Bei Fehlern bleibt der statische HTML-Fallback sichtbar.
+ * Arcfield Studio & Werk — Interaktive Topografie, Projekt-Bühne, Live-Status & Beta-Formular.
+ * Reines Vanilla JS, keine externen Abhängigkeiten, 60fps & prefers-reduced-motion-sicher.
  */
 (function () {
   'use strict';
@@ -24,12 +23,6 @@
     'live': 'pill-store-release'
   };
 
-  // TODO: [PLATZHALTER: OWNER/REPO] — nur mit echter, geprüfter Repo-Kennung
-  // aktivieren. Solange der Platzhalter steht, wird kein Request abgesetzt
-  // und es wird keine Repo-URL erfunden.
-  var GITHUB_REPO = 'YOUR_REPO_HERE';
-
-  // Der Endpoint wird erst bei aktivem Access Key am Formular gesetzt.
   var WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
   function esc(value) {
@@ -45,83 +38,165 @@
     return /TODO|PLATZHALTER|YOUR_|\[|\]/i.test(String(value || ''));
   }
 
-  function todoClass(value) {
-    return isPlaceholder(value) ? ' todo' : '';
-  }
-
-  function renderPill(phase, since) {
+  function renderPill(phase) {
     var known = Object.prototype.hasOwnProperty.call(PHASES, phase);
-    var label = known ? PHASES[phase] : 'TODO: [PLATZHALTER: PHASE UNGÜLTIG]';
-    var cssClass = known ? PHASE_CLASS[phase] : 'pill-unbekannt';
-    var rawSince = String(since == null ? '' : since).trim();
-    var sinceHtml = rawSince
-      ? ' <span class="pill-since">seit ' + esc(rawSince) + '</span>'
-      : '';
-    return '<span class="pill ' + cssClass + '">' +
-      '<span class="pill-dot" aria-hidden="true"></span>' +
-      esc(label) + sinceHtml + '</span>';
+    var label = known ? PHASES[phase] : String(phase || '');
+    var cssClass = known ? PHASE_CLASS[phase] : 'pill-konzept';
+    return '<span class="pill ' + cssClass + '"><span class="pill-dot" aria-hidden="true"></span>' + esc(label) + '</span>';
   }
 
-  function renderLink(rawLink, customCta) {
-    var link = String(rawLink == null ? '' : rawLink).trim();
-    var isExternal = /^https?:\/\//i.test(link);
-    var isInternal = /^[a-z0-9._/-]+(?:\.html|\/)(?:#[a-z0-9_-]+)?$/i.test(link) || /^#[a-z0-9_-]+$/i.test(link);
-    var usable = (isExternal || isInternal) && !isPlaceholder(link);
-    if (usable) {
-      var label = String(customCta || '').trim() || 'Projektseite →';
-      var rel = isExternal ? ' rel="noopener noreferrer"' : '';
-      return '<a href="' + esc(link) + '"' + rel + '>' + esc(label) + '</a>';
+  /* ===================== 1. TOPOGRAPHIC CONTOUR CANVAS ==================== */
+  function initTopoCanvas() {
+    var canvas = document.getElementById('topo-canvas');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var width = 0;
+    var height = 0;
+    var mouseX = 0.65;
+    var mouseY = 0.35;
+    var targetX = 0.65;
+    var targetY = 0.35;
+    var time = 0;
+    var visible = true;
+    var rafId = 0;
+
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      width = Math.max(320, rect.width);
+      height = Math.max(260, rect.height);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reduced) drawFrame();
     }
-    return '<span class="link-placeholder">[LINK FOLGT]</span>';
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, width, height);
+      var lines = 11;
+      var steps = Math.max(48, Math.round(width / 22));
+      var mx = mouseX * width;
+      var my = mouseY * height;
+
+      for (var i = 0; i < lines; i++) {
+        var norm = i / (lines - 1);
+        var baseY = height * (0.14 + norm * 0.76);
+        ctx.beginPath();
+
+        for (var s = 0; s <= steps; s++) {
+          var x = (s / steps) * width;
+          var nx = s / steps;
+          // Sanfte topografische Höhenwellen (Architektur / Terrain-Anmutung)
+          var wave =
+            Math.sin(nx * 5.2 + i * 0.55 + time * 0.35) * 22 +
+            Math.cos(nx * 9.6 - i * 0.42 + time * 0.22) * 10 +
+            Math.sin(nx * 2.4 + norm * 3.1) * 16;
+
+          var dx = x - mx;
+          var dy = baseY - my;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          var influence = Math.max(0, 1 - dist / 340);
+          var lift = -influence * influence * 28;
+
+          var y = baseY + wave + lift;
+          if (s === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        // Hauchfeine architektonische Linien (stärker im Mittelbereich)
+        var alpha = 0.045 + Math.sin(norm * Math.PI) * 0.055;
+        ctx.strokeStyle = i % 4 === 0
+          ? 'rgba(13, 107, 118, ' + (alpha + 0.035).toFixed(3) + ')'
+          : 'rgba(15, 23, 34, ' + alpha.toFixed(3) + ')';
+        ctx.lineWidth = i % 4 === 0 ? 1.15 : 0.85;
+        ctx.stroke();
+      }
+    }
+
+    function tick() {
+      if (!visible) return;
+      mouseX += (targetX - mouseX) * 0.06;
+      mouseY += (targetY - mouseY) * 0.06;
+      time += 0.012;
+      drawFrame();
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    var hero = canvas.parentElement;
+    if (hero && !reduced) {
+      hero.addEventListener('pointermove', function (e) {
+        var rect = hero.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        targetX = (e.clientX - rect.left) / rect.width;
+        targetY = (e.clientY - rect.top) / rect.height;
+      }, { passive: true });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        visible = entries[0] && entries[0].isIntersecting;
+        if (visible && !reduced && !rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        } else if (!visible && rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }, { threshold: 0.02 });
+      io.observe(canvas);
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    if (!reduced) {
+      rafId = window.requestAnimationFrame(tick);
+    }
   }
 
-  function renderCards(projekte, stand) {
-    var grid = document.getElementById('project-grid');
-    if (!grid) return;
+  /* ===================== 2. INTERACTIVE HERO STAGE ======================== */
+  function initHeroStage() {
+    var card = document.getElementById('hero-stage-card');
+    if (!card) return;
+    var tabs = card.querySelectorAll('[role="tab"]');
+    var panels = card.querySelectorAll('[role="tabpanel"]');
 
-    var html = projekte.map(function (p, i) {
-      var project = p || {};
-      var name = String(project.name || 'Unbenanntes Projekt');
-      var bereich = String(project.bereich || '');
-      var beschreibung = String(project.beschreibung || '');
-      var notiz = String(project.notiz || '');
-      var index = ('0' + (i + 1)).slice(-2);
+    function activate(targetId, world) {
+      card.setAttribute('data-world', world || 'igt');
+      for (var i = 0; i < tabs.length; i++) {
+        var selected = tabs[i].getAttribute('aria-controls') === targetId;
+        tabs[i].setAttribute('aria-selected', String(selected));
+      }
+      for (var j = 0; j < panels.length; j++) {
+        panels[j].hidden = panels[j].id !== targetId;
+      }
+    }
 
-      return '<article class="project-card">' +
-        '<p class="card-index">' + esc(index) + (bereich ? ' · ' + esc(bereich) : '') + '</p>' +
-        '<h3>' + esc(name) + '</h3>' +
-        renderPill(project.phase, project.phase_seit) +
-        (beschreibung ? '<p class="card-desc' + todoClass(beschreibung) + '">' + esc(beschreibung) + '</p>' : '') +
-        '<p class="card-stand">Stand: ' + esc(stand) + '</p>' +
-        (notiz ? '<p class="card-note' + todoClass(notiz) + '">' + esc(notiz) + '</p>' : '') +
-        '<p class="card-action">' + renderLink(project.link, project.cta) + '</p>' +
-        '</article>';
-    }).join('');
-
-    grid.innerHTML = html;
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () {
+        activate(this.getAttribute('aria-controls'), this.getAttribute('data-world'));
+      });
+    }
   }
 
-  function renderBoard(projekte) {
-    var body = document.getElementById('status-board-body');
-    if (!body) return;
+  /* ===================== 3. LIVE STATUS & BETA DATA ======================= */
+  function updateStand(stand) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(stand))) return;
+    var nodes = document.querySelectorAll('[data-stand]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = stand;
+    }
+  }
 
-    body.innerHTML = projekte.map(function (p) {
-      var project = p || {};
-      var name = String(project.name || 'Unbenanntes Projekt');
-      var seit = String(project.phase_seit || '—');
-      var notiz = String(project.notiz || '—');
-      var link = String(project.link || '').trim();
-      var hasInternal = /^[a-z0-9._/-]+(?:\.html|\/)(?:#[a-z0-9_-]+)?$/i.test(link) || /^https?:\/\//i.test(link);
-      var nameHtml = hasInternal && !isPlaceholder(link)
-        ? '<a href="' + esc(link) + '">' + esc(name) + '</a>'
-        : esc(name);
-
-      return '<tr>' +
-        '<th scope="row">' + nameHtml + '</th>' +
-        '<td>' + renderPill(project.phase) + '</td>' +
-        '<td class="mono' + todoClass(seit) + '">' + esc(seit) + '</td>' +
-        '<td' + (isPlaceholder(notiz) ? ' class="todo"' : '') + '>' + esc(notiz) + '</td>' +
-        '</tr>';
+  function renderStatusStrip(projekte) {
+    var strip = document.getElementById('status-strip-items');
+    if (!strip || !Array.isArray(projekte)) return;
+    strip.innerHTML = projekte.map(function (p) {
+      var name = String(p.name || '');
+      var link = String(p.link || '').trim();
+      var titleHtml = link && !isPlaceholder(link)
+        ? '<a href="' + esc(link) + '" style="color:inherit;text-decoration:none;"><strong>' + esc(name) + '</strong></a>'
+        : '<strong>' + esc(name) + '</strong>';
+      return '<span class="status-item">' + titleHtml + ' ' + renderPill(p.phase) + '</span>';
     }).join('');
   }
 
@@ -134,101 +209,47 @@
     var daysGoal = Number(beta.tage_ziel) || 14;
 
     var testerText = document.getElementById('beta-tester-value');
-    if (testerText) {
-      testerText.textContent = testerCur + ' / ' + testerMin + ' Pflicht (Ziel: ' + testerBuf + ')';
-    }
+    if (testerText) testerText.textContent = testerCur + ' / ' + testerMin + ' Pflicht (Ziel: ' + testerBuf + ')';
     var testerBar = document.getElementById('beta-tester-bar');
-    if (testerBar) {
-      var pct = Math.max(0, Math.min(100, Math.round((testerCur / testerBuf) * 100)));
-      testerBar.style.width = pct + '%';
-    }
+    if (testerBar) testerBar.style.width = Math.max(0, Math.min(100, Math.round((testerCur / testerBuf) * 100))) + '%';
 
     var daysText = document.getElementById('beta-days-value');
-    if (daysText) {
-      daysText.textContent = daysCur + ' / ' + daysGoal + ' Tage';
-    }
+    if (daysText) daysText.textContent = daysCur + ' / ' + daysGoal + ' Tage';
     var daysBar = document.getElementById('beta-days-bar');
-    if (daysBar) {
-      var dpct = Math.max(0, Math.min(100, Math.round((daysCur / daysGoal) * 100)));
-      daysBar.style.width = dpct + '%';
-    }
+    if (daysBar) daysBar.style.width = Math.max(0, Math.min(100, Math.round((daysCur / daysGoal) * 100))) + '%';
 
     var statusBadge = document.getElementById('beta-live-status');
-    if (statusBadge && beta.status) {
-      statusBadge.textContent = String(beta.status);
-    }
+    if (statusBadge && beta.status) statusBadge.textContent = String(beta.status);
 
     var optInUrl = String(beta.play_opt_in_url || '').trim();
     var optInSlot = document.getElementById('play-optin-cta');
     if (optInSlot && /^https?:\/\//i.test(optInUrl) && !isPlaceholder(optInUrl)) {
-      optInSlot.outerHTML = '<a id="play-optin-cta" class="btn btn-secondary" href="' + esc(optInUrl) + '" target="_blank" rel="noopener noreferrer">Google Play Closed Beta öffnen →</a>';
+      optInSlot.outerHTML = '<a id="play-optin-cta" class="btn btn-glass" href="' + esc(optInUrl) + '" target="_blank" rel="noopener noreferrer">Google Play Closed Beta öffnen →</a>';
     }
-  }
-
-  function updateStand(stand) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(stand))) return;
-    var nodes = document.querySelectorAll('[data-stand]');
-    for (var i = 0; i < nodes.length; i++) {
-      nodes[i].textContent = stand;
-    }
-  }
-
-  function updateCount(projekte) {
-    var nodes = document.querySelectorAll('[data-project-count]');
-    var count = ('0' + projekte.length).slice(-2);
-    for (var i = 0; i < nodes.length; i++) {
-      nodes[i].textContent = count;
-    }
-  }
-
-  function showHint(text) {
-    var hint = document.getElementById('status-hinweis');
-    if (!hint || !text) return;
-    hint.textContent = text;
-    hint.hidden = false;
   }
 
   function loadStatus() {
-    var hasBoard = document.getElementById('project-grid') || document.getElementById('status-board-body');
-    var hasBeta = document.getElementById('beta-tester-value') || document.getElementById('play-optin-cta');
-    if (!hasBoard && !hasBeta) return;
+    var needsStatus = document.getElementById('status-strip-items') || document.getElementById('beta-tester-value') || document.getElementById('play-optin-cta');
+    if (!needsStatus) return;
 
     try {
-      // Relative URL: funktioniert auf GitHub Pages unter /pfad/ unverändert.
       fetch('data/status.json', { cache: 'no-store' })
-        .then(function (response) {
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          return response.json();
-        })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (data) {
-          if (!data || !Array.isArray(data.projekte)) {
-            throw new Error('Ungültiges Status-Format');
-          }
-          var stand = String(data.stand || '');
-          updateStand(stand);
-          updateCount(data.projekte);
-          if (hasBoard) {
-            renderCards(data.projekte, stand);
-            renderBoard(data.projekte);
-          }
-          if (data.beta) {
-            renderBetaProgress(data.beta);
-          }
-
-          var hinweis = String(data.hinweis || '');
-          if (data.status_verifiziert === false || hinweis) {
-            showHint(hinweis || 'Hinweis: Phasen und Daten befinden sich noch in Prüfung.');
-          }
+          if (!data) return;
+          updateStand(data.stand);
+          if (Array.isArray(data.projekte)) renderStatusStrip(data.projekte);
+          if (data.beta) renderBetaProgress(data.beta);
         })
         .catch(function () {
-          // Statischer HTML-Fallback bleibt untouched; keine Seite kaputt.
-          showHint('Hinweis: Live-Status konnte nicht geladen werden. Der letzte statische Stand bleibt sichtbar.');
+          // Statischer HTML-Fallback bleibt unverändert sichtbar.
         });
     } catch (e) {
-      showHint('Hinweis: Live-Status konnte nicht geladen werden. Der letzte statische Stand bleibt sichtbar.');
+      // Statischer HTML-Fallback bleibt unverändert sichtbar.
     }
   }
 
+  /* ===================== 4. WEB3FORMS BETA SIGNUP ========================= */
   function initBetaForm() {
     var form = document.getElementById('beta-form');
     var statusEl = document.getElementById('beta-status');
@@ -240,31 +261,22 @@
     var key = keyField ? String(keyField.value || '').trim() : '';
     var active = !!key && key !== 'YOUR_ACCESS_KEY_HERE' && !/PLATZHALTER|TODO/i.test(key);
 
-    // Ohne JS gibt es kein Formular: HTML enthält weder action noch method und
-    // der Button ist disabled. Erst ein gültiger Key aktiviert das Formular.
     if (active) {
       form.setAttribute('method', 'post');
       form.setAttribute('action', WEB3FORMS_ENDPOINT);
       if (submit) submit.disabled = false;
     } else {
-      form.removeAttribute('method');
-      form.removeAttribute('action');
       if (submit) submit.disabled = true;
     }
 
     function message(text, state, field) {
       var invalid = form.querySelectorAll('[aria-invalid="true"]');
-      for (var i = 0; i < invalid.length; i++) {
-        invalid[i].removeAttribute('aria-invalid');
-      }
+      for (var i = 0; i < invalid.length; i++) invalid[i].removeAttribute('aria-invalid');
       if (field && field.setAttribute) field.setAttribute('aria-invalid', 'true');
       statusEl.textContent = text;
       if (liveEl) liveEl.textContent = text;
-      if (state) {
-        statusEl.setAttribute('data-state', state);
-      } else {
-        statusEl.removeAttribute('data-state');
-      }
+      if (state) statusEl.setAttribute('data-state', state);
+      else statusEl.removeAttribute('data-state');
     }
 
     form.addEventListener('submit', function (event) {
@@ -272,8 +284,7 @@
       message('', '');
 
       if (!active) {
-        message('Formular noch nicht aktiv: Bitte den Web3Forms Access Key in iron-grid-tactics.html eintragen.', 'error');
-        if (submit) submit.disabled = true;
+        message('Formular ist noch nicht aktiviert.', 'error');
         return;
       }
 
@@ -281,126 +292,48 @@
       var consent = form.elements.consent;
       var device = form.elements.device;
 
-      if (!email || !email.value.trim()) {
-        message('Bitte gib deine E-Mail-Adresse an (Pflichtfeld).', 'error', email);
-        return;
-      }
-      if (!email.checkValidity()) {
-        message('Bitte gib eine gültige E-Mail-Adresse an.', 'error', email);
+      if (!email || !email.value.trim() || !email.checkValidity()) {
+        message('Bitte gib deine gültige Google-Play-Gmail-Adresse an.', 'error', email);
         return;
       }
       if (!consent || !consent.checked) {
-        message('Bitte bestätige die Einwilligung in der Datenschutzerklärung (Pflichtfeld).', 'error', consent);
+        message('Bitte bestätige die Einwilligung gemäß Datenschutzerklärung.', 'error', consent);
         return;
       }
+
       try {
         message('Anfrage wird gesendet …', '');
+        if (submit) submit.disabled = true;
         var data = new FormData(form);
         if (device && !device.value) data.delete('device');
 
-        fetch(WEB3FORMS_ENDPOINT, {
-          method: 'POST',
-          body: data
-        })
-          .then(function (response) {
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            return response.json();
-          })
+        fetch(WEB3FORMS_ENDPOINT, { method: 'POST', body: data })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (result) {
-            if (result && result.success === false) {
-              throw new Error(result.message || 'Übermittlung abgelehnt');
-            }
+            if (result && result.success === false) throw new Error(result.message || 'Übermittlung abgelehnt');
             form.reset();
-            message('Anfrage erfasst. Der Beta-Link kommt per E-Mail, sobald er freigegeben ist.', 'success');
+            message('Anfrage erfasst. Der Beta-Link kommt per E-Mail von hello@arcfield.studio.', 'success');
           })
           .catch(function (error) {
             var detail = error && error.message ? ' (' + error.message + ')' : '';
-            message('Fehler beim Senden' + detail + '. Bitte versuche es später erneut oder nutze die Kontaktangaben im Impressum.', 'error');
+            message('Fehler beim Senden' + detail + '. Alternativ gern direkt an hello@arcfield.studio schreiben.', 'error');
+          })
+          .finally(function () {
+            if (submit) submit.disabled = false;
           });
       } catch (e) {
-        message('Fehler beim Senden. Bitte versuche es später erneut oder nutze die Kontaktangaben im Impressum.', 'error');
+        if (submit) submit.disabled = false;
+        message('Fehler beim Senden. Alternativ gern direkt an hello@arcfield.studio schreiben.', 'error');
       }
     });
   }
 
-  function loadLastCommit() {
-    var el = document.getElementById('last-commit');
-    if (!el || !GITHUB_REPO || isPlaceholder(GITHUB_REPO)) return;
-
-    try {
-      fetch('https://api.github.com/repos/' + encodeURI(GITHUB_REPO) + '/commits?per_page=1', {
-        headers: { 'Accept': 'application/vnd.github+json' }
-      })
-        .then(function (response) {
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          return response.json();
-        })
-        .then(function (commits) {
-          if (!Array.isArray(commits) || !commits[0] || !commits[0].commit) return;
-          var commit = commits[0];
-          var sha = String(commit.sha || '').slice(0, 7);
-          var headline = String(commit.commit.message || '').split('\n')[0];
-          var date = commit.commit.committer && commit.commit.committer.date
-            ? String(commit.commit.committer.date).slice(0, 10)
-            : '';
-          el.textContent = 'Letzter Commit: ' + sha + (headline ? ' — ' + headline : '') + (date ? ' (' + date + ')' : '');
-          el.hidden = false;
-        })
-        .catch(function () {
-          el.hidden = true;
-        });
-    } catch (e) {
-      el.hidden = true;
-    }
-  }
-
-  function initThemeToggle() {
-    var root = document.documentElement;
-    var btn = document.getElementById('theme-toggle');
-    var stored = null;
-    try {
-      stored = localStorage.getItem('arcfield_theme');
-    } catch (e) {
-      stored = null;
-    }
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var current = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
-
-    function apply(theme) {
-      root.setAttribute('data-theme', theme);
-      if (btn) {
-        var isDark = theme === 'dark';
-        btn.setAttribute('aria-pressed', String(isDark));
-        btn.setAttribute('aria-label', isDark ? 'Zu hellem Design wechseln' : 'Zu dunklem Design wechseln');
-        var label = btn.querySelector('.theme-label');
-        if (label) label.textContent = isDark ? 'Light' : 'Dark';
-      }
-    }
-
-    apply(current);
-
-    if (btn) {
-      btn.addEventListener('click', function () {
-        current = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        apply(current);
-        try {
-          localStorage.setItem('arcfield_theme', current);
-        } catch (e) {
-          // ignore storage restrictions
-        }
-      });
-    }
-  }
-
+  /* ===================== 5. SCROLL REVEAL ================================= */
   function initReveal() {
     var nodes = document.querySelectorAll('.reveal');
     if (!nodes.length) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if ((window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || !('IntersectionObserver' in window)) {
       for (var i = 0; i < nodes.length; i++) nodes[i].classList.add('is-visible');
-      return;
-    }
-    if (!('IntersectionObserver' in window)) {
-      for (var j = 0; j < nodes.length; j++) nodes[j].classList.add('is-visible');
       return;
     }
     var observer = new IntersectionObserver(function (entries) {
@@ -410,16 +343,16 @@
           observer.unobserve(entries[k].target);
         }
       }
-    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
     for (var m = 0; m < nodes.length; m++) observer.observe(nodes[m]);
   }
 
   function init() {
-    initThemeToggle();
+    initTopoCanvas();
+    initHeroStage();
     initReveal();
     loadStatus();
     initBetaForm();
-    loadLastCommit();
   }
 
   if (document.readyState === 'loading') {
