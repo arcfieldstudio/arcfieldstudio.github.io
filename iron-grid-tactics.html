@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IRON GRID TACTICS — Projektseite &amp; Google Play Closed Beta · Arcfield Studio</title>
+  <meta name="description" content="IRON GRID TACTICS (v1.0.0) von Arcfield Studio: Rundenbasiertes 3D-Taktik-Diorama für Android. Einblicke, Live-Beta-Fortschritt und Anmeldung zur 14-tägigen Google Play Closed Beta.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Arcfield Studio — Startseite">Arcfield Studio</a>
+      <div class="nav-right">
+        <nav aria-label="Hauptnavigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Start</a></li>
+            <li><a href="index.html#status">Live-Status</a></li>
+            <li><a href="iron-grid-tactics.html" aria-current="page">Iron Grid Tactics</a></li>
+            <li><a href="normwerk/">Normwerk</a></li>
+            <li><a href="privacy.html">Datenschutz</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Zu dunklem Design wechseln">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <span class="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" aria-labelledby="igt-title">
+      <div class="wrap grid-12 hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Arcfield Studio · 3D-Taktikspiel · Android</p>
+          <h1 id="igt-title">IRON GRID TACTICS</h1>
+          <p class="claim">Rundenbasiertes 3D-Taktik-Diorama für Android – komplett offline, ohne Werbung und ohne Tracking.</p>
+          <p class="lead">Führe deine Einheiten über asymmetrische 3D-Karten, nutze Gelände- und Bewegungsklassen und bestehe fünf vernetzte Kampagnen-Einsätze oder freie Skirmish-Gefechte. Gebaut mit Three.js und Capacitor 8.</p>
+
+          <div class="cta-group">
+            <a class="btn btn-primary" href="#beta-anmeldung">Zur Closed Beta anmelden</a>
+            <!-- Wird automatisch durch app.js zum klickbaren Play-Store-Button, sobald beta.play_opt_in_url in data/status.json eingetragen ist. -->
+            <span id="play-optin-cta" class="btn btn-secondary btn-disabled" aria-disabled="true">Google Play Opt-in-Link <span class="link-placeholder">[FOLGT]</span></span>
+            <a class="text-link" href="privacy.html">Datenschutz</a>
+          </div>
+
+          <p class="hero-meta">
+            <span>Version: v1.0.0</span>
+            <span>Paket: com.arcfieldstudio.irongridtactics</span>
+            <span>Offline-Singleplayer</span>
+          </p>
+        </div>
+
+        <aside class="telemetry" aria-labelledby="beta-telemetry-title">
+          <p class="eyebrow">Live Beta-Tracker</p>
+          <h2 id="beta-telemetry-title" class="telemetry-title">Closed Beta · <span id="beta-live-status">Anmeldung offen</span></h2>
+          <p class="telemetry-stand">Stand: <span data-stand>2026-11-28</span></p>
+
+          <div class="progress-block">
+            <div>
+              <div class="progress-row-head">
+                <span>Tester:innen</span>
+                <span class="mono" id="beta-tester-value">0 / 12 Pflicht (Ziel: 18)</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="beta-tester-bar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="progress-row-head">
+                <span>14-Tage-Testfrist</span>
+                <span class="mono" id="beta-days-value">0 / 14 Tage</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="beta-days-bar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <dl class="fact-list telemetry-facts">
+            <div><dt>Phase</dt><dd><span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed Beta</span></dd></div>
+            <div><dt>Plattform</dt><dd class="mono">Android (Google Play)</dd></div>
+            <div><dt>Datenverarbeitung</dt><dd>100 % lokal (0 Ads / 0 Tracker)</dd></div>
+            <div><dt>Kontakt</dt><dd><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></dd></div>
+          </dl>
+
+          <p class="telemetry-note">Fortschritt und Opt-in-Link werden direkt aus <span class="mono">data/status.json</span> aktualisiert.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================== EINBLICKE ========================== -->
+    <section class="section" id="einblicke" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">3D-Karten &amp; Topografie</p>
+          <h2 id="gallery-title">Einblicke in die Diorama-Sektoren</h2>
+          <p class="section-intro">Jede Karte entsteht als eigenständiges 3D-Topografie-Modell und verbindet klare Lesbarkeit mit taktischen Höhenvorteilen und Engpässen.</p>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <figure class="media-frame">
+            <img src="assets/igt-campaign.webp" alt="Kampagnen-Übersichtskarte von Iron Grid Tactics" loading="lazy">
+            <figcaption><span>01 · Kampagnenkarte</span><span>5 Sektoren</span></figcaption>
+          </figure>
+          <figure class="media-frame">
+            <img src="assets/igt-frontline.webp" alt="Taktik-Sektor Frontline in Iron Grid Tactics" loading="lazy">
+            <figcaption><span>02 · Frontline</span><span>Offenes Gefecht</span></figcaption>
+          </figure>
+          <figure class="media-frame">
+            <img src="assets/igt-festung.webp" alt="Taktik-Sektor Festung in Iron Grid Tactics" loading="lazy">
+            <figcaption><span>03 · Festung</span><span>End-Sektor</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== FEATURES ========================== -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Über das Spiel</p>
+          <h2 id="features-title">Was dich in v1.0.0 erwartet</h2>
+          <p class="section-intro">Fokussiertes Rundentaktik-Design ohne Mikrotransaktionen, Energie-Timer oder Cloud-Zwang.</p>
+        </div>
+
+        <div class="feature-grid reveal">
+          <article class="feature-card">
+            <h3>5-Missionen-Kampagne &amp; Skirmish</h3>
+            <p>Vom Grenzposten bis zur Festung: fünf gestaltete 3D-Taktikkarten plus freier Skirmish-Modus gegen die KI.</p>
+          </article>
+          <article class="feature-card">
+            <h3>3D-Diorama &amp; klares UI</h3>
+            <p>Gebaut mit Three.js, wählbarem Dark- und Light-Mode, eigener Sound-Engine und lokal gespeichertem Spielstand.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Offline &amp; datensparsam</h3>
+            <p>Kein Account, keine Werbung, keine Analyse-SDKs. Alle Spielstände bleiben ausschließlich lokal auf deinem Gerät.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== BETA-KAMPAGNE ======================== -->
+    <section class="section beta-section" id="beta-anmeldung" aria-labelledby="beta-title">
+      <div class="wrap grid-12 beta-grid">
+        <div class="beta-copy reveal">
+          <p class="eyebrow">Google Play Closed Beta</p>
+          <h2 id="beta-title">Als Tester:in mitmachen</h2>
+          <p class="section-intro">Für die Freigabe im Google Play Store durchläuft <strong>IRON GRID TACTICS</strong> eine 14-tägige geschlossene Testphase mit mindestens 12 aktiven Tester:innen (Ziel: 15–18 als Puffer).</p>
+
+          <ol class="steps">
+            <li><span class="step-num mono">01</span><span><strong>Google-Play-Gmail eintragen.</strong> Gib die Gmail-Adresse an, mit der du im Google Play Store auf deinem Android-Gerät angemeldet bist.</span></li>
+            <li><span class="step-num mono">02</span><span><strong>Opt-in-Link per E-Mail erhalten.</strong> Nach Prüfung wirst du für den Closed-Beta-Track freigeschaltet und erhältst den offiziellen Google-Play-Testlink von <span class="mono">hello@arcfield.studio</span>.</span></li>
+            <li><span class="step-num mono">03</span><span><strong>Installieren, testen &amp; optional Feedback geben.</strong> Halte die App während der 14-tägigen Testphase installiert und melde gern Bugs oder Balance-Ideen.</span></li>
+          </ol>
+
+          <dl class="fact-list beta-facts">
+            <div><dt>Testdauer</dt><dd>14 Tage (Google Play Closed Testing)</dd></div>
+            <div><dt>Teilnehmerziel</dt><dd>Mind. 12 Tester:innen (15–18 als Puffer)</dd></div>
+            <div><dt>Android-Paket</dt><dd class="mono">com.arcfieldstudio.irongridtactics</dd></div>
+            <div><dt>Datenschutz</dt><dd><a href="privacy.html">Datenschutzerklärung (DE / EN)</a></dd></div>
+          </dl>
+
+          <p class="expectation"><strong>Erwartungshaltung:</strong> Eine Closed Beta ist ein Vorab-Test. Fehlerhinweise und ehrliches Feedback helfen enorm – die Teilnahme ist komplett freiwillig und kostenlos.</p>
+        </div>
+
+        <div class="beta-form-wrap reveal">
+          <!-- action/method werden erst von app.js gesetzt, wenn der Access Key kein Platzhalter mehr ist. -->
+          <form id="beta-form" class="beta-form" novalidate>
+            <h3>Beta-Anmeldung</h3>
+            <input type="hidden" name="access_key" value="669e6ee3-7eea-47da-9ecd-73e93f398837">
+            <input type="hidden" name="subject" value="Closed Beta Anfrage — IRON GRID TACTICS">
+            <input type="hidden" name="from_name" value="Arcfield Studio Beta-Formular">
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+            <div class="field">
+              <label for="beta-email">Google-Play-Gmail-Adresse <span class="req" aria-hidden="true">*</span><span class="sr-only"> (Pflichtfeld)</span></label>
+              <input id="beta-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@gmail.com" aria-describedby="beta-email-hint beta-status">
+              <p class="field-hint" id="beta-email-hint">Bitte die Gmail-Adresse angeben, die mit deinem Google-Play-Konto verknüpft ist.</p>
+            </div>
+
+            <div class="field">
+              <label for="beta-device">Gerät / Plattform <span class="field-optional">(optional)</span></label>
+              <select id="beta-device" name="device" aria-describedby="beta-device-hint">
+                <option value="" selected>Keine Angabe</option>
+                <option value="Android Smartphone">Android Smartphone</option>
+                <option value="Android Tablet">Android Tablet</option>
+                <option value="Android Foldable / Sonstiges">Android Foldable / Sonstiges</option>
+              </select>
+              <p class="field-hint" id="beta-device-hint">Hilft bei der Einordnung von Bildschirmgrößen und Performance.</p>
+            </div>
+
+            <div class="field checkbox-field">
+              <input id="beta-consent" name="consent" type="checkbox" required aria-describedby="beta-consent-hint beta-status">
+              <label for="beta-consent">Ich willige in die Verarbeitung meiner E-Mail-Adresse (und optional des Geräts) zum Zweck der Beta-Einladung und -Kommunikation gemäß <a href="privacy.html">Datenschutzerklärung</a> ein. <span class="req" aria-hidden="true">*</span></label>
+              <p class="field-hint" id="beta-consent-hint">Pflichtfeld (Art. 6 Abs. 1 lit. a DSGVO). Jederzeit per E-Mail widerrufbar; Löschung spätestens 30 Tage nach Ende der Closed Beta.</p>
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit" disabled>Beta-Anfrage senden</button>
+            <p class="form-status" id="beta-status"></p>
+            <p class="sr-only" id="beta-live" role="status" aria-live="polite" aria-atomic="true"></p>
+            <noscript>
+              <p class="notice">Für das Formular wird JavaScript benötigt. Alternativ kannst du dich per E-Mail an <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a> für die Closed Beta melden.</p>
+            </noscript>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <p class="footer-title">Studio / Betreiber</p>
+        <p>Arcfield Studio<br>Arcfield Werk<br>Arcfield Studio<br>Deutschland</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Bereiche &amp; Rechtliches</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Startseite (Hub)</a></li>
+          <li><a href="normwerk/">Normwerk (Web-App)</a></li>
+          <li><a href="privacy.html">Datenschutz</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Kontakt</p>
+        <p><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></p>
+        <p class="mono" style="font-size:0.8rem; color: var(--ink-2);">arcfield.studio</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Arcfield Studio · Arcfield Werk · Arcfield Studio</p>
+      <p class="mono">Stand: <span data-stand>2026-11-28</span></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

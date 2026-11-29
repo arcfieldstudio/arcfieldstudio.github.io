@@ -1,0 +1,51 @@
+{
+  "stand": "2026-11-28",
+  "status_verifiziert": true,
+  "hinweis": "",
+  "beta": {
+    "projekt": "IRON GRID TACTICS",
+    "version": "v1.0.0",
+    "paket": "com.arcfieldstudio.irongridtactics",
+    "status": "Anmeldung offen",
+    "tester_aktuell": 0,
+    "tester_ziel_min": 12,
+    "tester_ziel_puffer": 18,
+    "tage_aktuell": 0,
+    "tage_ziel": 14,
+    "play_opt_in_url": ""
+  },
+  "projekte": [
+    {
+      "id": "iron-grid-tactics",
+      "name": "IRON GRID TACTICS",
+      "bereich": "Arcfield Studio",
+      "phase": "closed-beta",
+      "phase_seit": "2026-11-28",
+      "beschreibung": "Rundenbasiertes 3D-Taktik-Diorama für Android (Three.js + Capacitor): 5-Missionen-Kampagne, Skirmish-Modus, asymmetrische Karten – komplett offline, ohne Werbung oder Tracking.",
+      "link": "iron-grid-tactics.html",
+      "cta": "Projekt & Closed Beta →",
+      "notiz": "v1.0.0 · 14-tägige Google Play Closed Beta (Ziel: 15–18 Tester:innen)"
+    },
+    {
+      "id": "normwerk",
+      "name": "NORMWERK",
+      "bereich": "Normwerk",
+      "phase": "live",
+      "phase_seit": "2026-11-28",
+      "beschreibung": "Clientseitige Web-Werkzeuge für Architektur, CAD und 3D-Druck: DIN-Normrechner (18065 / 18040-1), GeoJSON→DXF, parametrische STL-Teile, CAD-Aufräumen und STL-Crop/Repair.",
+      "link": "normwerk/",
+      "cta": "Web-App starten →",
+      "notiz": "v0.1.0 · 100 % im Browser · kein Upload"
+    },
+    {
+      "id": "circuit-atlas",
+      "name": "CIRCUIT ATLAS",
+      "bereich": "Arcfield Studio",
+      "phase": "prototyp",
+      "phase_seit": "2026-11",
+      "beschreibung": "Taktischer Motorsport im Broadcast-Stil: Höhenprofile analysieren, Boxenstopp-Entscheidungen treffen und drei Meisterschafts-Tiers durchfahren. Für 9:16-Mobile-Gaming.",
+      "link": "",
+      "notiz": "Offline-First · Mobile-Prototyp"
+    }
+  ]
+}
