@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arcfield — Studio, Normwerk, Architektur &amp; Journal</title>
-  <meta name="description" content="Arcfield (arcfield.studio): Unabhängige Mobile-Games von Arcfield Studio, kostenlose Browser-CAD/STL-Tools von Normwerk, Architektur-Portfolio und Devlogs.">
-  <meta name="color-scheme" content="light dark">
+  <title>Arcfield — Spiele, Normwerk &amp; Architektur</title>
+  <meta name="description" content="arcfield.studio: Unabhängige Mobile-Games von Arcfield Studio (Iron Grid Tactics, Circuit Atlas), kostenlose CAD/STL-Webtools von Normwerk, Architektur-Portfolio und Devlogs.">
+  <meta name="color-scheme" content="light">
+  <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:,">
 </head>
@@ -14,284 +16,263 @@
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="Arcfield Studio — Startseite">Arcfield Studio</a>
-      <div class="nav-right">
-        <nav aria-label="Hauptnavigation">
-          <ul class="nav-links">
-            <li><a href="index.html" aria-current="page">Start</a></li>
-            <li><a href="#status">Live-Status</a></li>
-            <li><a href="iron-grid-tactics.html">Iron Grid Tactics</a></li>
-            <li><a href="normwerk/">Normwerk</a></li>
-            <li><a href="#architektur">Architektur</a></li>
-            <li><a href="#journal">Journal</a></li>
-          </ul>
-        </nav>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Zu dunklem Design wechseln">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-          <span class="theme-label">Dark</span>
-        </button>
-      </div>
+      <a class="brand" href="index.html" aria-label="Arcfield Studio — Startseite">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Arcfield</span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Studio</a></li>
+          <li><a href="iron-grid-tactics.html">Iron Grid Tactics</a></li>
+          <li><a href="normwerk/">Normwerk</a></li>
+          <li><a href="#architektur">Architektur</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a class="nav-cta" href="iron-grid-tactics.html#beta-anmeldung">Closed Beta →</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============================ HERO ============================ -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap grid-12 hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">arcfield.studio · Einzelunternehmer-Hub</p>
-          <h1 id="hero-title">Präzise Spiele,<br>Werkzeuge &amp; Raum.</h1>
-          <p class="claim">Arcfield bündelt unabhängige Mobile-Games, clientseitige CAD/STL-Webtools und ausgewählte Architektur-Entwürfe unter einem Dach.</p>
-          <p class="lead">Kein Ballast, keine Tracker, klare Datenstände: Hier findest du den Live-Fortschritt von <strong>Arcfield Studio</strong>, die sofort nutzbare Browser-Toolbox <strong>Normwerk</strong> sowie das <strong>Architektur-Portfolio</strong>.</p>
+    <!-- ==================== SPLIT HERO + TOPO CANVAS ==================== -->
+    <section class="hero-stage" aria-labelledby="hero-title">
+      <canvas class="topo-canvas" id="topo-canvas" aria-hidden="true"></canvas>
 
-          <div class="cta-group">
-            <a class="btn btn-primary" href="iron-grid-tactics.html">Iron Grid Tactics — Closed Beta</a>
-            <a class="btn btn-secondary" href="normwerk/">Normwerk öffnen →</a>
-            <a class="text-link" href="#status">Live-Status</a>
-          </div>
-
-          <p class="hero-meta">
-            <span>Nico Stolle</span>
-            <span>Arcfield Studio / Werk</span>
-            <span>hello@arcfield.studio</span>
-          </p>
-        </div>
-
-        <aside class="telemetry" aria-labelledby="telemetry-title">
-          <p class="eyebrow">Live-Telemetrie</p>
-          <h2 id="telemetry-title" class="telemetry-title">Aktiver Fokus: Closed Beta</h2>
-          <p class="telemetry-stand">Stand: <span data-stand>2026-11-28</span></p>
-
-          <ol class="phase-bar" aria-label="Phasenleiste: Konzept, Prototyp, Alpha, Closed Beta, Store-Release">
-            <li class="phase-seg" data-phase="konzept"><span class="seg-dot" aria-hidden="true"></span><span class="seg-label">Konzept</span></li>
-            <li class="phase-seg" data-phase="prototyp"><span class="seg-dot" aria-hidden="true"></span><span class="seg-label">Prototyp</span></li>
-            <li class="phase-seg" data-phase="alpha"><span class="seg-dot" aria-hidden="true"></span><span class="seg-label">Alpha</span></li>
-            <li class="phase-seg is-active" data-phase="closed-beta"><span class="seg-dot" aria-hidden="true"></span><span class="seg-label">Closed Beta</span></li>
-            <li class="phase-seg" data-phase="store-release"><span class="seg-dot" aria-hidden="true"></span><span class="seg-label">Release</span></li>
-          </ol>
-
-          <dl class="fact-list telemetry-facts">
-            <div><dt>Nächster Release</dt><dd><a href="iron-grid-tactics.html">Iron Grid Tactics v1.0.0</a></dd></div>
-            <div><dt>Web-App live</dt><dd><a href="normwerk/">Normwerk v0.1.0</a></dd></div>
-            <div><dt>Aktive Projekte</dt><dd class="mono" data-project-count>03</dd></div>
-            <div><dt>Datenquelle</dt><dd class="mono">data/status.json</dd></div>
-          </dl>
-
-          <p class="telemetry-note">Alle Stände kommen direkt aus <span class="mono">data/status.json</span>. Farbe ist nie das einzige Signal – jede Phase steht als Klartext dabei.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==================== LIVE-ENTWICKLUNGSSTAND ==================== -->
-    <section class="section status-section" id="status" aria-labelledby="status-title">
       <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">01 · Arcfield Studio · Live-Tracking</p>
-          <h2 id="status-title">Aktuelle Projekte &amp; Live-Stand</h2>
-          <p class="section-intro">Transparenter Entwicklungsstand für laufende Spiele und Web-Werkzeuge. Stand: <span data-stand>2026-11-28</span>.</p>
-        </div>
-
-        <!-- Featured Game Spotlight mit echtem 3D-Rhino-Diorama -->
-        <article class="spotlight reveal" aria-labelledby="spotlight-title">
+        <div class="hero-split">
           <div>
-            <p class="eyebrow">Aktuelles Release-Ziel · Android</p>
-            <h3 id="spotlight-title" style="margin:0 0 0.65rem; font-size: clamp(1.5rem, 3vw, 2rem); line-height:1.15;">IRON GRID TACTICS</h3>
-            <p class="pill pill-closed-beta" style="margin-bottom:1rem;"><span class="pill-dot" aria-hidden="true"></span>Closed Beta <span class="pill-since">v1.0.0</span></p>
-            <p style="margin:0 0 1.25rem; color: var(--ink-2);">Rundenbasiertes 3D-Taktik-Diorama (Three.js + Capacitor 8): 5-Missionen-Kampagne, Skirmish-Modus und asymmetrische Karten – komplett offline, ohne Werbung und ohne Tracking.</p>
+            <div class="focus-callout">
+              <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed Beta</span>
+              <span><strong>Iron Grid Tactics v1.0</strong> · 14-Tage-Test auf Android</span>
+            </div>
+
+            <h1 id="hero-title" class="hero-title">
+              Präzise Spiele,<br><em>Werkzeuge</em> &amp; Raum.
+            </h1>
+
+            <p class="hero-lead">
+              <strong>Arcfield</strong> verbindet unabhängige 3D-Mobile-Games, clientseitige CAD- &amp; STL-Werkzeuge und ausgewählte Architektur-Entwürfe – klar gestaltet, offline-fähig und ohne Ballast.
+            </p>
+
             <div class="cta-group">
-              <a class="btn btn-primary" href="iron-grid-tactics.html">Zur Projekt- &amp; Beta-Seite →</a>
-              <a class="text-link" href="iron-grid-tactics.html#beta-anmeldung">Als Tester:in eintragen</a>
+              <a class="btn btn-primary" href="iron-grid-tactics.html#beta-anmeldung">Iron Grid Tactics — Beta testen →</a>
+              <a class="btn btn-glass" href="normwerk/">Normwerk öffnen</a>
+            </div>
+
+            <div class="hero-meta-row">
+              <span>Nico Stolle · Dortmund</span>
+              <span>arcfield.studio</span>
+              <span>hello@arcfield.studio</span>
             </div>
           </div>
-          <figure class="media-frame">
-            <img src="assets/igt-campaign.webp" alt="Iron Grid Tactics 3D-Kampagnenkarte mit fünf vernetzten Taktik-Sektoren" loading="lazy">
-            <figcaption>
-              <span>IRON GRID TACTICS · Kampagnenkarte</span>
-              <span>3D-Diorama / Rhino → Three.js</span>
-            </figcaption>
-          </figure>
-        </article>
 
-        <div class="status-region reveal">
-          <p class="notice" id="status-hinweis" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+          <!-- Interaktive Projekt-Bühne (Standard: Fokusprojekt Iron Grid Tactics) -->
+          <aside class="stage-card" id="hero-stage-card" data-world="igt" aria-label="Interaktive Projekt-Bühne">
+            <div class="stage-tabs" role="tablist" aria-label="Projektvorschau wechseln">
+              <button type="button" class="stage-tab" role="tab" id="tab-igt" aria-controls="panel-igt" aria-selected="true" data-world="igt">Iron Grid Tactics</button>
+              <button type="button" class="stage-tab" role="tab" id="tab-nw" aria-controls="panel-nw" aria-selected="false" data-world="nw">Normwerk</button>
+              <button type="button" class="stage-tab" role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="false" data-world="ca">Circuit Atlas</button>
+            </div>
 
-          <div class="legend" aria-label="Phasenlegende">
-            <span class="legend-label">Legende</span>
-            <span class="pill pill-konzept"><span class="pill-dot" aria-hidden="true"></span>Konzept</span>
-            <span class="pill pill-prototyp"><span class="pill-dot" aria-hidden="true"></span>Prototyp</span>
-            <span class="pill pill-alpha"><span class="pill-dot" aria-hidden="true"></span>Alpha</span>
-            <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed Beta</span>
-            <span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live / Release</span>
-          </div>
+            <!-- Panel 1: Iron Grid Tactics (Fokus) -->
+            <div class="stage-panel" id="panel-igt" role="tabpanel" aria-labelledby="tab-igt">
+              <div class="stage-visual">
+                <img src="assets/igt-campaign.webp" alt="Iron Grid Tactics 3D-Kampagnenkarte mit fünf Taktik-Sektoren">
+                <span class="stage-visual-badge">Fokus · Android Closed Beta</span>
+              </div>
+              <div class="stage-head">
+                <h2>IRON GRID <em>TACTICS</em></h2>
+                <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed Beta</span>
+              </div>
+              <p class="stage-desc">Rundenbasiertes 3D-Taktik-Diorama (Three.js + Capacitor 8). 5-Missionen-Kampagne &amp; Skirmish – komplett offline, null Werbung, null Tracking.</p>
+              <div class="stage-foot">
+                <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">v1.0.0 · 15–18 Tester gesucht</span>
+                <a class="bento-link" href="iron-grid-tactics.html">Zur Projekt- &amp; Beta-Seite →</a>
+              </div>
+            </div>
 
-          <div class="board">
-            <table class="status-table">
-              <caption>Status-Board — Stand: <span data-stand>2026-11-28</span></caption>
-              <thead>
-                <tr>
-                  <th scope="col">Projekt</th>
-                  <th scope="col">Phase</th>
-                  <th scope="col">Seit</th>
-                  <th scope="col">Status / Hinweis</th>
-                </tr>
-              </thead>
-              <tbody id="status-board-body">
-                <tr><th scope="row"><a href="iron-grid-tactics.html">IRON GRID TACTICS</a></th><td><span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed Beta</span></td><td class="mono">2026-11-28</td><td>v1.0.0 · 14-tägige Google Play Closed Beta (Ziel: 15–18 Tester:innen)</td></tr>
-                <tr><th scope="row"><a href="normwerk/">NORMWERK</a></th><td><span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (Web)</span></td><td class="mono">2026-11-28</td><td>v0.1.0 · 100 % im Browser · kein Upload</td></tr>
-                <tr><th scope="row">CIRCUIT ATLAS</th><td><span class="pill pill-prototyp"><span class="pill-dot" aria-hidden="true"></span>Prototyp</span></td><td class="mono">2026-11</td><td>Offline-First · Mobile-Prototyp</td></tr>
-              </tbody>
-            </table>
-          </div>
+            <!-- Panel 2: Normwerk -->
+            <div class="stage-panel" id="panel-nw" role="tabpanel" aria-labelledby="tab-nw" hidden>
+              <div class="stage-visual">
+                <div class="stage-schematic">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="mono" style="font-size:0.72rem; color:var(--world-nw); font-weight:600;">NORMWERK · BROWSER CAD/STL</span>
+                    <span class="mono" style="font-size:0.72rem; color:var(--ink-3);">100 % CLIENT-SIDE</span>
+                  </div>
+                  <div style="margin:0.75rem 0; font-size:1.35rem; font-weight:600; letter-spacing:-0.03em; line-height:1.15;">
+                    DIN-Normen, DXF &amp; <em>Binary-STL</em> direkt im Browser.
+                  </div>
+                  <div class="schematic-chips">
+                    <span class="schematic-chip">DIN 18065 Treppe</span>
+                    <span class="schematic-chip">DIN 18040-1 Rampe</span>
+                    <span class="schematic-chip">GeoJSON → DXF</span>
+                    <span class="schematic-chip">STL-Crop &amp; Repair</span>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-head">
+                <h2>NORMWERK</h2>
+                <span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (Web)</span>
+              </div>
+              <p class="stage-desc">Kostenlose technische Werkzeuge für Architektur, Planung und 3D-Druck. Läuft lokal im Browser per Web Worker – ohne Konto oder Upload.</p>
+              <div class="stage-foot">
+                <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">arcfield.studio/normwerk/</span>
+                <a class="bento-link" href="normwerk/">Web-App starten →</a>
+              </div>
+            </div>
 
-          <p class="commit-line" id="last-commit" hidden></p>
-        </div>
-
-        <div class="project-section reveal" id="projekte">
-          <p class="subhead">Projektkarten</p>
-          <div class="project-grid grid-12" id="project-grid">
-            <article class="project-card">
-              <p class="card-index">01 · Arcfield Studio</p>
-              <h3>IRON GRID TACTICS</h3>
-              <p class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed Beta <span class="pill-since">seit 2026-11-28</span></p>
-              <p class="card-desc">Rundenbasiertes 3D-Taktik-Diorama für Android (Three.js + Capacitor): 5-Missionen-Kampagne, Skirmish-Modus, asymmetrische Karten – komplett offline, ohne Werbung oder Tracking.</p>
-              <p class="card-stand">Stand: <span data-stand>2026-11-28</span></p>
-              <p class="card-note">v1.0.0 · 14-tägige Google Play Closed Beta (Ziel: 15–18 Tester:innen)</p>
-              <p class="card-action"><a href="iron-grid-tactics.html">Projekt &amp; Closed Beta →</a></p>
-            </article>
-
-            <article class="project-card">
-              <p class="card-index">02 · Normwerk</p>
-              <h3>NORMWERK</h3>
-              <p class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (Web) <span class="pill-since">seit 2026-11-28</span></p>
-              <p class="card-desc">Clientseitige Web-Werkzeuge für Architektur, CAD und 3D-Druck: DIN-Normrechner (18065 / 18040-1), GeoJSON→DXF, parametrische STL-Teile, CAD-Aufräumen und STL-Crop/Repair.</p>
-              <p class="card-stand">Stand: <span data-stand>2026-11-28</span></p>
-              <p class="card-note">v0.1.0 · 100 % im Browser · kein Upload</p>
-              <p class="card-action"><a href="normwerk/">Web-App starten →</a></p>
-            </article>
-
-            <article class="project-card">
-              <p class="card-index">03 · Arcfield Studio</p>
-              <h3>CIRCUIT ATLAS</h3>
-              <p class="pill pill-prototyp"><span class="pill-dot" aria-hidden="true"></span>Prototyp <span class="pill-since">seit 2026-11</span></p>
-              <p class="card-desc">Taktischer Motorsport im Broadcast-Stil: Höhenprofile analysieren, Boxenstopp-Entscheidungen treffen und drei Meisterschafts-Tiers durchfahren. Für 9:16-Mobile-Gaming.</p>
-              <p class="card-stand">Stand: <span data-stand>2026-11-28</span></p>
-              <p class="card-note">Offline-First · Mobile-Prototyp</p>
-              <p class="card-action"><span class="link-placeholder">[LINK FOLGT]</span></p>
-            </article>
-          </div>
+            <!-- Panel 3: Circuit Atlas -->
+            <div class="stage-panel" id="panel-ca" role="tabpanel" aria-labelledby="tab-ca" hidden>
+              <div class="stage-visual">
+                <div class="stage-schematic stage-schematic--ca">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="mono" style="font-size:0.72rem; color:var(--world-ca); font-weight:600;">CIRCUIT ATLAS · 9:16 MOBILE</span>
+                    <span class="mono" style="font-size:0.72rem; color:var(--ink-3);">PROTOTYP</span>
+                  </div>
+                  <div style="margin:0.75rem 0; font-size:1.35rem; font-weight:600; letter-spacing:-0.03em; line-height:1.15;">
+                    Taktischer Motorsport im <em>Broadcast-Stil</em>.
+                  </div>
+                  <div class="schematic-chips">
+                    <span class="schematic-chip">Höhenprofile</span>
+                    <span class="schematic-chip">Boxenstopp-Taktik</span>
+                    <span class="schematic-chip">3 Meisterschafts-Tiers</span>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-head">
+                <h2>CIRCUIT ATLAS</h2>
+                <span class="pill pill-prototyp"><span class="pill-dot" aria-hidden="true"></span>Prototyp</span>
+              </div>
+              <p class="stage-desc">Reduziertes Motorsport-Strategiespiel für Hochformat-Mobile: Strecken-Topografie lesen, Reifen &amp; Stopps timen, offline spielbar.</p>
+              <div class="stage-foot">
+                <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">In aktiver Entwicklung</span>
+                <span class="mono" style="font-size:0.8rem; color:var(--ink-3);">Projektseite folgt</span>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- ============================ NORMWERK ============================ -->
-    <section class="section" id="normwerk" aria-labelledby="normwerk-title">
+    <!-- ===================== SWISS 1PX BENTO GRID ======================= -->
+    <section class="bento-section" id="welten" aria-labelledby="welten-title">
       <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">02 · Normwerk · Live im Browser</p>
-          <h2 id="normwerk-title">Kostenlose Architektur-, CAD- &amp; STL-Werkzeuge</h2>
-          <p class="section-intro">Alle Normwerk-Module laufen zu 100 % clientseitig in deinem Browser – ohne Account, ohne Datei-Upload auf fremde Server und mit direktem DXF-, SVG- und Binary-STL-Export.</p>
+        <div class="section-bar reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Vier Bereiche · Ein System</p>
+            <h2 id="welten-title">Ausgewählte <em>Welten</em></h2>
+          </div>
+          <p class="section-sub">Jedes Projekt behält seinen eigenen Charakter – verbunden durch klare Gestaltung, präzise Technik und lokale Datensparsamkeit.</p>
         </div>
 
-        <div class="module-grid reveal">
-          <article class="module-item">
-            <span class="module-code">M1 · NORMRECHNER</span>
-            <h3>DIN 18065, 18040-1 &amp; Dach</h3>
-            <p>Treppen, Rampen und Sparrenlängen mit Norm-Statusprüfung, Live-2D-SVG-Bemaßung sowie SVG- und DXF-Export.</p>
+        <div class="bento-grid reveal">
+          <!-- 01: Fokus-Kachel Iron Grid Tactics (7 Spalten) -->
+          <article class="bento-tile bento-tile--igt">
+            <div class="tile-kicker">
+              <span>01 · Arcfield Studio · Fokusprojekt</span>
+              <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed Beta</span>
+            </div>
+            <h3>IRON GRID <em>TACTICS</em></h3>
+            <p>3D-Taktik-Diorama für Android: fünf handgebaute Sektoren vom Grenzposten bis zur Festung, freie Skirmish-Gefechte, Dark/Light-Mode und lokale Spielstände ohne Werbung.</p>
+            <figure class="bento-media">
+              <img src="assets/igt-festung.webp" alt="Iron Grid Tactics 3D-Sektor Festung" loading="lazy">
+            </figure>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">v1.0.0 · com.arcfieldstudio.irongridtactics</span>
+              <a class="bento-link" href="iron-grid-tactics.html">Projekt &amp; Beta-Anmeldung →</a>
+            </div>
           </article>
-          <article class="module-item">
-            <span class="module-code">M2 · GEOJSON → CAD</span>
-            <h3>Lageplan &amp; Layer-Export</h3>
-            <p>Lokale GeoJSON-Dateien per Tangentialprojektion nach Gebäude-, Straßen-, Gewässer- und Höhenlinien-Layern in DXF/SVG wandeln.</p>
-          </article>
-          <article class="module-item">
-            <span class="module-code">M3 · 3D-DRUCK-TEILE</span>
-            <h3>Parametrisches Binary-STL</h3>
-            <p>Kabelclips, Winkelhalter und Box-Inserts millimetergenau mit einstellbarer Toleranz generieren und direkt drucken.</p>
-          </article>
-          <article class="module-item">
-            <span class="module-code">M4 · CAD-AUFRÄUMEN</span>
-            <h3>DXF &amp; SVG bereinigen</h3>
-            <p>Duplikate entfernen, Kurzsegmente und offene Konturen markieren sowie Layer für Schnitt und Gravur sortieren.</p>
-          </article>
-          <article class="module-item">
-            <span class="module-code">M5 · STL-CROP &amp; REPAIR</span>
-            <h3>Mesh-Diagnose im Worker</h3>
-            <p>STL-Modelle clientseitig im Web Worker prüfen, zuschneiden und Non-Manifold-Stellen direkt vor dem Slicen reparieren.</p>
-          </article>
-          <article class="module-item">
-            <span class="module-code">M6 / M7 · WERKSTATT</span>
-            <h3>Verbindungsmittel &amp; Maßstab</h3>
-            <p>Schnelle Referenzen für Befestigungen und präzise Maßstabs-Umrechnung für Architektur- und Modellbau-Workflows.</p>
-          </article>
-        </div>
 
-        <div class="cta-group reveal">
-          <a class="btn btn-primary" href="normwerk/">Normwerk im Browser starten →</a>
-          <span class="mono" style="font-size:0.85rem; color: var(--ink-2);">arcfield.studio/normwerk/ · 100 % lokal · kostenlos</span>
+          <!-- 02: Normwerk (5 Spalten) -->
+          <article class="bento-tile bento-tile--nw" id="normwerk">
+            <div class="tile-kicker">
+              <span>02 · Normwerk · Web-App</span>
+              <span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (Web)</span>
+            </div>
+            <h3>Browser-Tools für <em>CAD &amp; STL</em></h3>
+            <p>Sieben spezialisierte Werkzeuge für Entwurf und 3D-Druck – vollständig clientseitig ohne Server-Upload, direkt mit DXF-, SVG- und Binary-STL-Export.</p>
+            <div class="schematic-chips" style="margin-top:0.35rem;">
+              <span class="schematic-chip">M1 DIN 18065 / 18040-1</span>
+              <span class="schematic-chip">M2 GeoJSON → DXF</span>
+              <span class="schematic-chip">M3 Parametrische STL-Teile</span>
+              <span class="schematic-chip">M4 DXF/SVG-Cleanup</span>
+              <span class="schematic-chip">M5 STL-Crop &amp; Repair</span>
+              <span class="schematic-chip">M6/M7 Maßstab &amp; Normteile</span>
+            </div>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">v0.1.0 · 100 % lokal</span>
+              <a class="bento-link" href="normwerk/">Normwerk starten →</a>
+            </div>
+          </article>
+
+          <!-- 03: Circuit Atlas (4 Spalten) -->
+          <article class="bento-tile bento-tile--ca">
+            <div class="tile-kicker">
+              <span>03 · Arcfield Studio</span>
+              <span class="pill pill-prototyp"><span class="pill-dot" aria-hidden="true"></span>Prototyp</span>
+            </div>
+            <h3>CIRCUIT <em>ATLAS</em></h3>
+            <p>Taktischer Motorsport im reduzierten Broadcast-Design: Höhenprofile analysieren, Boxenstopps planen und drei Meisterschafts-Tiers im 9:16-Format durchfahren.</p>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">Offline-First · Mobile</span>
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">Demnächst</span>
+            </div>
+          </article>
+
+          <!-- 04: Architektur-Portfolio (4 Spalten) -->
+          <article class="bento-tile bento-tile--arch" id="architektur">
+            <div class="tile-kicker">
+              <span>04 · Architektur</span>
+              <span class="mono">Portfolio</span>
+            </div>
+            <h3>Entwurf &amp; <em>Topografie</em></h3>
+            <p>Ausgewählte Architektur- und Raumstudien an der Schnittstelle aus klassischer Planung, Rhino-Modellierung, 3D-Druck und Echtzeit-Visualisierung.</p>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">Kuratierung läuft</span>
+              <a class="bento-link" href="mailto:hello@arcfield.studio">Anfrage →</a>
+            </div>
+          </article>
+
+          <!-- 05: Blog / Journal (4 Spalten) -->
+          <article class="bento-tile bento-tile--jour" id="journal">
+            <div class="tile-kicker">
+              <span>05 · Journal</span>
+              <span class="mono">Devlogs</span>
+            </div>
+            <h3>Notizen aus der <em>Praxis</em></h3>
+            <ul class="journal-mini">
+              <li>
+                <span>2026-11-28 · Game Dev</span>
+                <a href="iron-grid-tactics.html">Iron Grid Tactics v1.0.0 — Start der 14-tägigen Google Play Closed Beta →</a>
+              </li>
+              <li>
+                <span>2026-11-28 · Web CAD</span>
+                <a href="normwerk/">Normwerk v0.1.0 — DXF-Export &amp; STL-Repair per Web Worker ohne Cloud →</a>
+              </li>
+            </ul>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">2 Einträge</span>
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">arcfield.studio</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== ARCHITEKTUR-PORTFOLIO ===================== -->
-    <section class="section" id="architektur" aria-labelledby="architektur-title">
+    <!-- =================== SLIM LIVE STATUS STRIP ======================= -->
+    <section class="status-strip-wrap" id="status" aria-label="Live-Entwicklungsstand">
       <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">03 · Architektur-Portfolio</p>
-          <h2 id="architektur-title">Ausgewählte Entwürfe &amp; Raumstudien</h2>
-          <p class="section-intro">Verbindung von Entwurf, digitaler Topografie und parametrischer Fertigung. Ausgewählte Projektdokumentationen folgen schrittweise.</p>
+        <div class="status-strip reveal">
+          <div class="status-strip-items" id="status-strip-items">
+            <span class="status-item"><a href="iron-grid-tactics.html" style="color:inherit;text-decoration:none;"><strong>IRON GRID TACTICS</strong></a> <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed Beta</span></span>
+            <span class="status-item"><a href="normwerk/" style="color:inherit;text-decoration:none;"><strong>NORMWERK</strong></a> <span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (Web)</span></span>
+            <span class="status-item"><strong>CIRCUIT ATLAS</strong> <span class="pill pill-prototyp"><span class="pill-dot" aria-hidden="true"></span>Prototyp</span></span>
+          </div>
+          <div class="status-strip-meta">
+            <span>Stand: <span data-stand>2026-11-28</span></span>
+            <span>Dortmund / DE</span>
+          </div>
         </div>
-
-        <div class="hub-grid reveal">
-          <article class="hub-card">
-            <p class="card-index">Portfolio 01</p>
-            <h3>Architektur- &amp; Raumkonzepte</h3>
-            <p>Ausgewählte Entwürfe, Grundrisse und räumliche Studien aus Studium und eigenständiger Planung.</p>
-            <div class="hub-card-foot">
-              <span class="mono">Kuratierung läuft</span>
-              <span class="link-placeholder">[PROJEKTE FOLGEN]</span>
-            </div>
-          </article>
-
-          <article class="hub-card">
-            <p class="card-index">Portfolio 02</p>
-            <h3>Digitale Topografie &amp; Modellbau</h3>
-            <p>Schnittstelle zwischen Rhino-Modellierung, Geländedaten, 3D-Druck-Fertigung und Echtzeit-Visualisierung.</p>
-            <div class="hub-card-foot">
-              <span class="mono">Kuratierung läuft</span>
-              <span class="link-placeholder">[PROJEKTE FOLGEN]</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================= BLOG / JOURNAL ========================= -->
-    <section class="section" id="journal" aria-labelledby="journal-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">04 · Blog / Journal</p>
-          <h2 id="journal-title">Artikel &amp; Devlogs</h2>
-          <p class="section-intro">Knappe technische Notizen aus der Entwicklung von Spielen, Web-Tools und dem Google-Play-Release.</p>
-        </div>
-
-        <ol class="journal-list reveal">
-          <li class="journal-item">
-            <span class="journal-date">2026-11-28</span>
-            <div>
-              <p class="journal-title">Iron Grid Tactics v1.0.0 — Start der 14-tägigen Google Play Closed Beta</p>
-              <p class="journal-meta">Vom Three.js-Prototyp und Rhino-Karten über Capacitor 8 zum signierten Android App Bundle.</p>
-            </div>
-            <a href="iron-grid-tactics.html">Zur Beta-Seite →</a>
-          </li>
-          <li class="journal-item">
-            <span class="journal-date">2026-11-28</span>
-            <div>
-              <p class="journal-title">Normwerk v0.1.0 — Clientseitige CAD- &amp; STL-Werkzeuge ohne Cloud-Upload</p>
-              <p class="journal-meta">Wie DXF-Export, Binary-STL-Generierung und Mesh-Repair direkt im Browser per Web Worker laufen.</p>
-            </div>
-            <a href="normwerk/">Normwerk öffnen →</a>
-          </li>
-        </ol>
       </div>
     </section>
   </main>
@@ -300,21 +281,21 @@
     <div class="wrap footer-grid">
       <div class="footer-col">
         <p class="footer-title">Studio / Betreiber</p>
-        <p>Arcfield Studio<br>Arcfield Werk<br>Nico Stolle<br>Deutschland</p>
+        <p>Arcfield Studio · Arcfield Werk<br>Nico Stolle · Deutschland</p>
       </div>
       <div class="footer-col">
-        <p class="footer-title">Bereiche &amp; Rechtliches</p>
+        <p class="footer-title">Navigation &amp; Rechtliches</p>
         <ul class="footer-links">
-          <li><a href="iron-grid-tactics.html">Iron Grid Tactics (Beta)</a></li>
+          <li><a href="iron-grid-tactics.html">Iron Grid Tactics (Closed Beta)</a></li>
           <li><a href="normwerk/">Normwerk (Web-App)</a></li>
-          <li><a href="privacy.html">Datenschutz</a></li>
+          <li><a href="privacy.html">Datenschutz (DE / EN)</a></li>
           <li><a href="impressum.html">Impressum</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <p class="footer-title">Kontakt</p>
         <p><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></p>
-        <p class="mono" style="font-size:0.8rem; color: var(--ink-2);">arcfield.studio</p>
+        <p class="mono" style="font-size:0.8rem; color:var(--ink-3);">arcfield.studio</p>
       </div>
     </div>
     <div class="wrap footer-bottom">
