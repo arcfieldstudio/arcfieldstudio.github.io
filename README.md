@@ -14,7 +14,7 @@ Statischer Portfolio-Hub und Google-Play-Closed-Beta-Auftritt für **Arcfield St
 | **Beta-Formular** | Web3Forms (`https://api.web3forms.com/submit`) | Öffentlicher Form-Key: `669e6ee3-7eea-47da-9ecd-73e93f398837` |
 | **Kurz-URL Beta** | `https://arcfield.studio/gametest` | Leitet direkt auf `/iron-grid-tactics.html#beta-anmeldung` weiter |
 | **Datenschutz-URL** | `https://arcfield.studio/privacy.html` | Verlinkt in Play Console und direkt im Hauptmenü von *Iron Grid Tactics* |
-| **Normwerk Web-App** | `https://arcfield.studio/normwerk/` | Statischer Vite-Build (`npx vite build --base=./`), 100 % clientseitig |
+| **Normwerk Web-App** | `https://normwerk.arcfield.studio/` | Eigenes GitHub-Pages-Repo `arcfieldstudio/normwerk` (`normwerk/dist` inkl. `CNAME`) |
 | **Android-Paket (IGT)** | `com.arcfieldstudio.irongridtactics` (`versionCode 4`, `v1.0.0`) | Signiertes `.aab` aus `iron-grid-tactics` |
 
 ---
