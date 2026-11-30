@@ -33,7 +33,7 @@
       "phase": "live",
       "phase_seit": "2026-11-28",
       "beschreibung": "Clientseitige Web-Werkzeuge für Architektur, CAD und 3D-Druck: DIN-Normrechner (18065 / 18040-1), GeoJSON→DXF, parametrische STL-Teile, CAD-Aufräumen und STL-Crop/Repair.",
-      "link": "normwerk/",
+      "link": "https://normwerk.arcfield.studio/",
       "cta": "Web-App starten →",
       "notiz": "v0.1.0 · 100 % im Browser · kein Upload"
     },
