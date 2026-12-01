@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IRON GRID TACTICS — Project &amp; Google Play closed beta · Arcfield Studio</title>
+  <meta name="description" content="Explore Iron Grid Tactics v1.1.0, a turn-based Android tactics game with five handcrafted battlefields, campaign and Skirmish. Sign up for the 14-day Google Play closed beta.">
+  <meta name="color-scheme" content="light">
+  <script src="language.js"></script>
+  <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-var-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/arcfield-logo.svg" type="image/svg+xml">
+</head>
+<body id="top" class="page-igt">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index-en.html" aria-label="Arcfield Studio — Home">
+        <img class="brand-logo" src="assets/arcfield-logo.svg" alt="" width="24" height="24" aria-hidden="true">
+        <span>Arcfield</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index-en.html">Studio</a></li>
+          <li><a href="iron-grid-tactics-en.html" aria-current="page">Iron Grid Tactics</a></li>
+          <li><a href="https://normwerk.arcfield.studio/">Normwerk</a></li>
+          <li><a href="privacy.html#en">Privacy</a></li>
+          <li><a class="nav-cta" href="#beta-anmeldung">Join the beta →</a></li>
+          <li class="lang-switch-nav" aria-label="Choose language">
+            <a href="iron-grid-tactics.html" data-language-choice="de" lang="de">DE</a>
+            <a href="iron-grid-tactics-en.html" data-language-choice="en" lang="en" aria-current="page">EN</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-stage" aria-labelledby="igt-title">
+      <canvas class="topo-canvas" id="topo-canvas" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="hero-split">
+          <div>
+            <p style="margin:0 0 1.1rem;">
+              <span class="igt-chamfer-tag">Arcfield Studio · Android · v1.1.0</span>
+            </p>
+            <h1 id="igt-title" class="hero-title">IRON GRID<br><em>TACTICS</em></h1>
+            <p class="hero-lead">Turn-based tactics built around readable terrain, high ground and flanking routes. Command two factions across five handcrafted battlefields, or start a free Skirmish. Play offline, with no ads or tracking.</p>
+            <div class="cta-group">
+              <a class="btn btn-accent" href="#beta-anmeldung">Sign up for the closed beta →</a>
+              <span id="play-optin-cta" class="btn btn-disabled" aria-disabled="true">Google Play opt-in link coming soon</span>
+            </div>
+            <div class="hero-meta-row">
+              <span>Android · v1.1.0</span>
+              <span>com.local.irongridtactics</span>
+              <span>No ads · no tracking</span>
+            </div>
+          </div>
+
+          <aside class="stage-card" data-world="igt" aria-labelledby="beta-telemetry-title">
+            <div class="stage-panel">
+              <div class="stage-head">
+                <p class="eyebrow" style="margin:0;"><span class="igt-gold-bar" aria-hidden="true"></span> Live beta tracker</p>
+                <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span><span id="beta-live-status">Sign-ups open</span></span>
+              </div>
+              <h2 id="beta-telemetry-title" style="margin:0.5rem 0 0.25rem; font-size:1.35rem; font-weight:620; letter-spacing:-0.025em;">14-day Google Play <em>closed beta</em></h2>
+              <p class="mono" style="margin:0; font-size:0.76rem; color:var(--ink-3);">As of: <span data-stand>2026-12-01</span> · Source: data/status.json</p>
+
+              <div class="progress-block">
+                <div>
+                  <div class="progress-row-head">
+                    <span>Testers</span>
+                    <span class="mono" id="beta-tester-value">0 / 12 required (target: 18)</span>
+                  </div>
+                  <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill" id="beta-tester-bar" style="width:0%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="progress-row-head">
+                    <span>14-day test period</span>
+                    <span class="mono" id="beta-days-value">0 / 14 days</span>
+                  </div>
+                  <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill" id="beta-days-bar" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <dl class="fact-list">
+                <div><dt>Platform</dt><dd class="mono">Android (Google Play)</dd></div>
+                <div><dt>Save data</dt><dd>Stored locally on your device</dd></div>
+                <div><dt>Privacy</dt><dd><a href="privacy.html#en">Privacy policy</a></dd></div>
+                <div><dt>Contact</dt><dd><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></dd></div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gameplay" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-bar reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Current v1.1.0 build</p>
+            <h2 id="gallery-title">On the <em>battlefield</em></h2>
+          </div>
+          <p class="section-sub">These are direct captures from the current game build: the fortress finale and the industrial river crossing.</p>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <figure class="media-frame">
+            <img src="assets/igt-v1.1/current-fortress.png" alt="Iron Grid Tactics v1.1 gameplay on the Fortress of the Iron Dominion map" loading="lazy">
+            <figcaption><span>01 · Fortress of the Iron Dominion</span><span>22 × 14 · final campaign map</span></figcaption>
+          </figure>
+          <figure class="media-frame">
+            <img src="assets/igt-v1.1/current-industrial-siege.png" alt="Iron Grid Tactics v1.1 gameplay on the Industrial Siege map" loading="lazy">
+            <figcaption><span>02 · Industrial Siege</span><span>20 × 13 · destructible barricades</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-bar reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Built for tactical choices</p>
+            <h2 id="features-title">A battlefield that rewards <em>planning</em></h2>
+          </div>
+          <p class="section-sub">No energy timer, microtransactions or account requirement.</p>
+        </div>
+
+        <div class="feature-grid reveal">
+          <article class="feature-card">
+            <h3>Five handcrafted battlefields</h3>
+            <p>Campaign maps expand from coastal routes to a 22 × 14 fortress finale, with distinct terrain, chokepoints and objectives.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Campaign and free Skirmish</h3>
+            <p>Play the connected campaign or choose a battlefield for a standalone match against the opposing faction.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Terrain shapes every move</h3>
+            <p>Roads, rivers, bridges, forests, high ground and destructible barricades create different routes and defensive positions.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Combined-arms units</h3>
+            <p>Infantry, mechs, scouts, artillery and tanks each have distinct costs, movement and combat roles.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Built for touch and desktop</h3>
+            <p>Pan, zoom and command units with direct battlefield controls, with a minimap for larger maps.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Offline and local by design</h3>
+            <p>Save data and settings stay on your device. No advertising or analytics SDKs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beta-anmeldung" aria-labelledby="beta-title">
+      <div class="wrap beta-grid">
+        <div class="reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Google Play closed beta</p>
+          <h2 id="beta-title" style="margin:0 0 0.85rem; font-size:clamp(1.75rem, 3vw, 2.35rem); font-weight:600; letter-spacing:-0.03em; line-height:1.1;">Join the <em>test</em></h2>
+          <p style="margin:0; color:var(--ink-2);">Google Play requires at least 12 testers to stay opted in continuously for 14 days. Fourteen is a useful buffer; 18 is safer. The sign-up form collects your Google Play email; submitting it alone does not count as opting in.</p>
+
+          <ol class="steps">
+            <li><span class="step-num mono">01</span><span><strong>Share your Google Play email.</strong> Use the Gmail address linked to the Play Store account on your Android device.</span></li>
+            <li><span class="step-num mono">02</span><span><strong>Receive an opt-in invitation.</strong> Once your address is approved for the test, the official Google Play link will be sent by <span class="mono">hello@arcfield.studio</span>.</span></li>
+            <li><span class="step-num mono">03</span><span><strong>Opt in and stay enrolled for 14 days.</strong> Install the test build, try it out and optionally share bugs or balance feedback.</span></li>
+          </ol>
+
+          <p class="expectation"><strong>What to expect:</strong> This is an unfinished build. Participation is free and voluntary; honest feedback is welcome. Google Play access is subject to the tester list.</p>
+        </div>
+
+        <div class="beta-form-wrap reveal">
+          <form id="beta-form" class="beta-form" novalidate>
+            <h3>Beta sign-up</h3>
+            <input type="hidden" name="access_key" value="669e6ee3-7eea-47da-9ecd-73e93f398837">
+            <input type="hidden" name="subject" value="Closed beta request — IRON GRID TACTICS">
+            <input type="hidden" name="from_name" value="Arcfield Studio Beta Form">
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+            <div class="field">
+              <label for="beta-email">Google Play Gmail address <span class="req" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+              <input id="beta-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@gmail.com" aria-describedby="beta-email-hint beta-status">
+              <p class="field-hint" id="beta-email-hint">Use the Gmail address linked to your Google Play account.</p>
+            </div>
+
+            <div class="field">
+              <label for="beta-device">Device / platform <span class="field-optional">(optional)</span></label>
+              <select id="beta-device" name="device" aria-describedby="beta-device-hint">
+                <option value="" selected>Prefer not to say</option>
+                <option value="Android Smartphone">Android phone</option>
+                <option value="Android Tablet">Android tablet</option>
+                <option value="Android Foldable / Sonstiges">Android foldable / other</option>
+              </select>
+              <p class="field-hint" id="beta-device-hint">This helps assess screen sizes and performance.</p>
+            </div>
+
+            <div class="field checkbox-field">
+              <input id="beta-consent" name="consent" type="checkbox" required aria-describedby="beta-consent-hint beta-status">
+              <label for="beta-consent">I agree to the processing of my email address (and optional device information) for beta invitations and communication, as described in the <a href="privacy.html#en">privacy policy</a>. <span class="req" aria-hidden="true">*</span></label>
+              <p class="field-hint" id="beta-consent-hint">Required (Art. 6(1)(a) GDPR). You may withdraw consent by email at any time; data will be deleted no later than 30 days after the beta ends.</p>
+            </div>
+
+            <button class="btn btn-accent btn-full" type="submit" disabled>Send beta request →</button>
+            <p class="form-status" id="beta-status"></p>
+            <p class="sr-only" id="beta-live" role="status" aria-live="polite" aria-atomic="true"></p>
+            <noscript>
+              <p class="notice">JavaScript is required for this form. You can also contact <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a>.</p>
+            </noscript>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <p class="footer-title">Studio / operator</p>
+        <p>Arcfield Studio · Arcfield Werk<br>Germany</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Navigation &amp; legal</p>
+        <ul class="footer-links">
+          <li><a href="index-en.html">Studio home</a></li>
+          <li><a href="https://normwerk.arcfield.studio/">Normwerk (web app)</a></li>
+          <li><a href="privacy.html#en">Privacy policy</a></li>
+          <li><a href="impressum-en.html">Imprint</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Contact</p>
+        <p><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></p>
+        <p class="mono" style="font-size:0.8rem; color:var(--ink-3);">arcfield.studio</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Arcfield Studio · Arcfield Werk</p>
+      <p class="mono">As of: <span data-stand>2026-12-01</span></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

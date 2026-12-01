@@ -5,13 +5,24 @@
 (function () {
   'use strict';
 
+  var language = document.documentElement.lang === 'en' ? 'en' : 'de';
   var PHASES = {
-    'konzept': 'Konzept',
-    'prototyp': 'Prototyp',
-    'alpha': 'Alpha',
-    'closed-beta': 'Closed Beta',
-    'store-release': 'Store-Release',
-    'live': 'Live (Web)'
+    de: {
+      'konzept': 'Konzept',
+      'prototyp': 'Prototyp',
+      'alpha': 'Alpha',
+      'closed-beta': 'Closed Beta',
+      'store-release': 'Store-Release',
+      'live': 'Live (Web)'
+    },
+    en: {
+      'konzept': 'Concept',
+      'prototyp': 'Prototype',
+      'alpha': 'Alpha',
+      'closed-beta': 'Closed beta',
+      'store-release': 'Store release',
+      'live': 'Live (web)'
+    }
   };
 
   var PHASE_CLASS = {
@@ -24,6 +35,28 @@
   };
 
   var WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  var FORM_MESSAGES = {
+    de: {
+      inactive: 'Formular ist noch nicht aktiviert.',
+      email: 'Bitte gib deine gültige Google-Play-Gmail-Adresse an.',
+      consent: 'Bitte bestätige die Einwilligung gemäß Datenschutzerklärung.',
+      sending: 'Anfrage wird gesendet …',
+      success: 'Anfrage erfasst. Der Beta-Link kommt per E-Mail von hello@arcfield.studio.',
+      error: 'Fehler beim Senden',
+      fallback: '. Alternativ gern direkt an hello@arcfield.studio schreiben.',
+      rejected: 'Übermittlung abgelehnt'
+    },
+    en: {
+      inactive: 'The sign-up form is not available yet.',
+      email: 'Enter the valid Gmail address linked to your Google Play account.',
+      consent: 'Please confirm your consent as described in the privacy policy.',
+      sending: 'Sending your request …',
+      success: 'Request received. The beta link will be sent by hello@arcfield.studio.',
+      error: 'Unable to send your request',
+      fallback: '. You can also email hello@arcfield.studio directly.',
+      rejected: 'Submission rejected'
+    }
+  };
 
   function esc(value) {
     return String(value == null ? '' : value)
@@ -39,8 +72,8 @@
   }
 
   function renderPill(phase) {
-    var known = Object.prototype.hasOwnProperty.call(PHASES, phase);
-    var label = known ? PHASES[phase] : String(phase || '');
+    var known = Object.prototype.hasOwnProperty.call(PHASES[language], phase);
+    var label = known ? PHASES[language][phase] : String(phase || '');
     var cssClass = known ? PHASE_CLASS[phase] : 'pill-konzept';
     return '<span class="pill ' + cssClass + '"><span class="pill-dot" aria-hidden="true"></span>' + esc(label) + '</span>';
   }
@@ -209,22 +242,33 @@
     var daysGoal = Number(beta.tage_ziel) || 14;
 
     var testerText = document.getElementById('beta-tester-value');
-    if (testerText) testerText.textContent = testerCur + ' / ' + testerMin + ' Pflicht (Ziel: ' + testerBuf + ')';
+    if (testerText) {
+      testerText.textContent = language === 'en'
+        ? testerCur + ' / ' + testerMin + ' required (target: ' + testerBuf + ')'
+        : testerCur + ' / ' + testerMin + ' Pflicht (Ziel: ' + testerBuf + ')';
+    }
     var testerBar = document.getElementById('beta-tester-bar');
     if (testerBar) testerBar.style.width = Math.max(0, Math.min(100, Math.round((testerCur / testerBuf) * 100))) + '%';
 
     var daysText = document.getElementById('beta-days-value');
-    if (daysText) daysText.textContent = daysCur + ' / ' + daysGoal + ' Tage';
+    if (daysText) daysText.textContent = language === 'en'
+      ? daysCur + ' / ' + daysGoal + ' days'
+      : daysCur + ' / ' + daysGoal + ' Tage';
     var daysBar = document.getElementById('beta-days-bar');
     if (daysBar) daysBar.style.width = Math.max(0, Math.min(100, Math.round((daysCur / daysGoal) * 100))) + '%';
 
     var statusBadge = document.getElementById('beta-live-status');
-    if (statusBadge && beta.status) statusBadge.textContent = String(beta.status);
+    if (statusBadge && beta.status) {
+      statusBadge.textContent = language === 'en' && beta.status === 'Anmeldung offen'
+        ? 'Sign-ups open'
+        : String(beta.status);
+    }
 
     var optInUrl = String(beta.play_opt_in_url || '').trim();
     var optInSlot = document.getElementById('play-optin-cta');
     if (optInSlot && /^https?:\/\//i.test(optInUrl) && !isPlaceholder(optInUrl)) {
-      optInSlot.outerHTML = '<a id="play-optin-cta" class="btn btn-glass" href="' + esc(optInUrl) + '" target="_blank" rel="noopener noreferrer">Google Play Closed Beta öffnen →</a>';
+      optInSlot.outerHTML = '<a id="play-optin-cta" class="btn btn-glass" href="' + esc(optInUrl) + '" target="_blank" rel="noopener noreferrer">' +
+        (language === 'en' ? 'Open the Google Play closed beta →' : 'Google Play Closed Beta öffnen →') + '</a>';
     }
   }
 
@@ -284,7 +328,7 @@
       message('', '');
 
       if (!active) {
-        message('Formular ist noch nicht aktiviert.', 'error');
+        message(FORM_MESSAGES[language].inactive, 'error');
         return;
       }
 
@@ -293,16 +337,16 @@
       var device = form.elements.device;
 
       if (!email || !email.value.trim() || !email.checkValidity()) {
-        message('Bitte gib deine gültige Google-Play-Gmail-Adresse an.', 'error', email);
+        message(FORM_MESSAGES[language].email, 'error', email);
         return;
       }
       if (!consent || !consent.checked) {
-        message('Bitte bestätige die Einwilligung gemäß Datenschutzerklärung.', 'error', consent);
+        message(FORM_MESSAGES[language].consent, 'error', consent);
         return;
       }
 
       try {
-        message('Anfrage wird gesendet …', '');
+        message(FORM_MESSAGES[language].sending, '');
         if (submit) submit.disabled = true;
         var data = new FormData(form);
         if (device && !device.value) data.delete('device');
@@ -310,20 +354,20 @@
         fetch(WEB3FORMS_ENDPOINT, { method: 'POST', body: data })
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (result) {
-            if (result && result.success === false) throw new Error(result.message || 'Übermittlung abgelehnt');
+            if (result && result.success === false) throw new Error(result.message || FORM_MESSAGES[language].rejected);
             form.reset();
-            message('Anfrage erfasst. Der Beta-Link kommt per E-Mail von hello@arcfield.studio.', 'success');
+            message(FORM_MESSAGES[language].success, 'success');
           })
           .catch(function (error) {
             var detail = error && error.message ? ' (' + error.message + ')' : '';
-            message('Fehler beim Senden' + detail + '. Alternativ gern direkt an hello@arcfield.studio schreiben.', 'error');
+            message(FORM_MESSAGES[language].error + detail + FORM_MESSAGES[language].fallback, 'error');
           })
           .finally(function () {
             if (submit) submit.disabled = false;
           });
       } catch (e) {
         if (submit) submit.disabled = false;
-        message('Fehler beim Senden. Alternativ gern direkt an hello@arcfield.studio schreiben.', 'error');
+        message(FORM_MESSAGES[language].error + FORM_MESSAGES[language].fallback, 'error');
       }
     });
   }
