@@ -21,12 +21,14 @@ Statischer Portfolio-Hub und Google-Play-Closed-Beta-Auftritt für **Arcfield St
 
 ## 2. Seitenstruktur
 
-- `index.html` — Zentraler 4-Bereiche-Hub (Arcfield Studio + Live-Status, Normwerk, Architektur-Portfolio, Journal) inkl. Dark/Light-Mode-Toggle.
-- `iron-grid-tactics.html` — Eigene Projekt- und Google-Play-Closed-Beta-Seite mit 3D-Karten-Galerie, Live-Beta-Tracker und aktivem Web3Forms-Formular.
-- `gametest/index.html` — Kurz-URL-Weiterleitung auf `iron-grid-tactics.html#beta-anmeldung`.
+- `index.html` / `index-en.html` — Deutscher und englischer Studio-Hub. Die bevorzugte Sprache wird aus der Browser-Sprache oder dem gespeicherten Sprachwunsch gewählt; der Sprachschalter bleibt jederzeit verfügbar.
+- `iron-grid-tactics.html` / `iron-grid-tactics-en.html` — Deutsche und englische Projekt- und Closed-Beta-Seiten mit Live-Tracker, aktuellem v1.1.0-Gameplay und Web3Forms-Formular.
+- `assets/igt-v1.1/current-fortress.png` und `current-industrial-siege.png` — aktuelle Gameplay-Aufnahmen direkt aus dem laufenden Spiel-Build; ältere Werbegrafiken werden nicht als aktueller Spielstand verwendet.
+- `assets/circuit-atlas-concept.svg` — eigenes Strecken-Concept-Rendering. Circuit Atlas ist weiterhin ein Konzept und wird nicht als spielbarer Build dargestellt.
+- `gametest/index.html` — Sprachabhängige Kurz-URL-Weiterleitung zur Closed-Beta-Anmeldung.
 - `normwerk/` — Gebaute statische Web-App von Normwerk (M1–M7: DIN-Normrechner, GeoJSON→CAD, 3D-Druck-STL, CAD-Aufräumen, STL-Crop/Repair).
 - `privacy.html` — Zweisprachige Datenschutzerklärung (DE / EN) für *Iron Grid Tactics*, *Circuit Atlas*, Beta-Anmeldung (Web3Forms) und GitHub Pages.
-- `impressum.html` — Impressum gemäß § 5 DDG.
+- `impressum.html` / `impressum-en.html` — Deutsches Impressum gemäß § 5 DDG und englische Übersetzung.
 - `data/status.json` — Zentrale Datenquelle für Live-Status-Board, Projektkarten, Beta-Fortschritt (`tester_aktuell`, `tage_aktuell`) und Google-Play-Opt-in-Link (`play_opt_in_url`).
 - `CNAME` — Custom Domain `arcfield.studio` für GitHub Pages.
 

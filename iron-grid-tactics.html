@@ -6,6 +6,7 @@
   <title>IRON GRID TACTICS — Projektseite &amp; Google Play Closed Beta · Arcfield Studio</title>
   <meta name="description" content="IRON GRID TACTICS (v1.1.0) von Arcfield Studio: Rundenbasiertes 3D-Taktik-Diorama für Android. Einblicke, Live-Beta-Fortschritt und Anmeldung zur 14-tägigen Google Play Closed Beta.">
   <meta name="color-scheme" content="light">
+  <script src="language.js"></script>
   <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -27,6 +28,10 @@
           <li><a href="https://normwerk.arcfield.studio/">Normwerk</a></li>
           <li><a href="privacy.html">Datenschutz</a></li>
           <li><a class="nav-cta" href="#beta-anmeldung">Tester werden →</a></li>
+          <li class="lang-switch-nav" aria-label="Sprache wählen">
+            <a href="iron-grid-tactics.html" data-language-choice="de" lang="de" aria-current="page">DE</a>
+            <a href="iron-grid-tactics-en.html" data-language-choice="en" lang="en">EN</a>
+          </li>
         </ul>
       </nav>
     </div>
@@ -118,23 +123,14 @@
 
         <div class="gallery-grid reveal">
           <figure class="media-frame">
-            <img src="assets/igt-campaign.webp" alt="Kampagnen-Übersichtskarte von Iron Grid Tactics" loading="lazy">
-            <figcaption><span>01 · Kampagnenkarte</span><span>5 Sektoren</span></figcaption>
+            <img src="assets/igt-v1.1/current-fortress.png" alt="Aktuelle Spielsitzung von Iron Grid Tactics v1.1 auf der Karte Festung des Eisen-Dominions" loading="lazy">
+            <figcaption><span>01 · Festung des Eisen-Dominions</span><span>22 × 14 · Kampagnenfinale</span></figcaption>
           </figure>
           <figure class="media-frame">
-            <img src="assets/igt-frontline.webp" alt="Taktik-Sektor Frontline in Iron Grid Tactics" loading="lazy">
-            <figcaption><span>02 · Frontline</span><span>Offenes Gefecht</span></figcaption>
-          </figure>
-          <figure class="media-frame">
-            <img src="assets/igt-festung.webp" alt="Taktik-Sektor Festung in Iron Grid Tactics" loading="lazy">
-            <figcaption><span>03 · Festung</span><span>End-Sektor</span></figcaption>
-          </figure>
-          <figure class="media-frame">
-            <img src="assets/igt-v1.1/hero-1024x500.png" alt="Iron Grid Tactics v1.1.0 — Hero-Grafik mit 3D-Kampfszene" loading="lazy">
-            <figcaption><span>04 · v1.1.0</span><span>Hero-Grafik</span></figcaption>
+            <img src="assets/igt-v1.1/current-industrial-siege.png" alt="Aktuelle Spielsitzung von Iron Grid Tactics v1.1 auf der Karte Industrie-Belagerung" loading="lazy">
+            <figcaption><span>02 · Industrie-Belagerung</span><span>20 × 13 · zerstörbare Barrikaden</span></figcaption>
           </figure>
         </div>
-        <p style="margin:1rem 0 0;"><a class="bento-link" href="assets/igt-v1.1/slideshow.html">Smartphone-Screenshots als lokale Slideshow ansehen →</a></p>
       </div>
     </section>
 
@@ -151,32 +147,28 @@
 
         <div class="feature-grid reveal">
           <article class="feature-card">
-            <h3>5-Missionen-Kampagne &amp; Skirmish</h3>
-            <p>Vom Grenzposten bis zur Festung: fünf gestaltete 3D-Taktikkarten plus freier Skirmish-Modus gegen die KI.</p>
+            <h3>Fünf handgebaute Schlachtfelder</h3>
+            <p>Die Kampagnenkarten reichen von Küstenrouten bis zur 22 × 14 Felder großen Festung – mit eigenständigem Gelände, Engpässen und Zielen.</p>
           </article>
           <article class="feature-card">
-            <h3>Helles &amp; dunkles Taktik-UI</h3>
-            <p>Gebaut mit Three.js, wählbarem Light- und Dark-Mode, eigener Sound-Engine und nahtloser Zwischenspeicherung.</p>
+            <h3>Kampagne &amp; freier Skirmish</h3>
+            <p>Spiele die verbundene Kampagne oder wähle ein Schlachtfeld für ein einzelnes Gefecht gegen die gegnerische Fraktion.</p>
           </article>
           <article class="feature-card">
-            <h3>Offline &amp; datensparsam</h3>
-            <p>Alle Spielstände und Einstellungen bleiben ausschließlich lokal auf deinem Android-Gerät. Null Ads, null Analyse-SDKs.</p>
+            <h3>Gelände entscheidet</h3>
+            <p>Straßen, Flüsse, Brücken, Wälder, Höhenzüge und zerstörbare Barrikaden eröffnen unterschiedliche Wege und Verteidigungspositionen.</p>
           </article>
           <article class="feature-card">
-            <h3>90ER-Manga-Day-Ribbon</h3>
-            <p>Neu in v1.1.0: das 90ER-Manga-Day-Ribbon als Teil der Darstellung.</p>
+            <h3>Einheiten mit klaren Rollen</h3>
+            <p>Infanterie, Mechs, Aufklärer, Artillerie und Panzer haben unterschiedliche Kosten, Bewegungsweiten und Kampfrollen.</p>
           </article>
           <article class="feature-card">
-            <h3>3D-Kampfszene</h3>
-            <p>v1.1.0 enthält eine 3D-Kampfszene.</p>
+            <h3>Für Touch &amp; Desktop</h3>
+            <p>Bewege die Kamera, zoome ins Schlachtfeld und befehlige Einheiten direkt; auf größeren Karten hilft die Minikarte bei der Orientierung.</p>
           </article>
           <article class="feature-card">
-            <h3>DS-Waffen-Panel</h3>
-            <p>In v1.1.0 ist ein DS-Waffen-Panel enthalten.</p>
-          </article>
-          <article class="feature-card">
-            <h3>5 DS-Kampagnenkarten</h3>
-            <p>Zum v1.1.0-Stand gehören fünf DS-Kampagnenkarten.</p>
+            <h3>Offline &amp; lokal</h3>
+            <p>Spielstände und Einstellungen bleiben auf deinem Gerät. Keine Werbung und keine Analyse-SDKs.</p>
           </article>
         </div>
       </div>
@@ -188,7 +180,7 @@
         <div class="reveal">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Google Play Closed Beta</p>
           <h2 id="beta-title" style="margin:0 0 0.85rem; font-size:clamp(1.75rem, 3vw, 2.35rem); font-weight:600; letter-spacing:-0.03em; line-height:1.1;">Als Tester:in <em>mitmachen</em></h2>
-          <p style="margin:0; color:var(--ink-2);">Für die Freigabe im Google Play Store durchläuft <strong>IRON GRID TACTICS</strong> eine 14-tägige geschlossene Testphase mit mindestens 12 aktiven Tester:innen (Ziel: 15–18 als Puffer).</p>
+          <p style="margin:0; color:var(--ink-2);">Für die Freigabe im Google Play Store müssen mindestens 12 Tester:innen 14 Tage durchgehend im Test angemeldet bleiben. 14 sind ein guter Puffer, 18 sind noch sicherer. Die Formular-Anmeldung allein zählt nicht als Opt-in.</p>
 
           <ol class="steps">
             <li><span class="step-num mono">01</span><span><strong>Google-Play-Gmail eintragen.</strong> Gib die Gmail-Adresse an, mit der du im Google Play Store auf deinem Android-Gerät angemeldet bist.</span></li>

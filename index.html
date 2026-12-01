@@ -6,6 +6,7 @@
   <title>Arcfield — Spiele, Normwerk &amp; Architektur</title>
   <meta name="description" content="arcfield.studio: Unabhängige Mobile-Games von Arcfield Studio (Iron Grid Tactics, Circuit Atlas), kostenlose CAD/STL-Webtools von Normwerk, Architektur-Portfolio und Devlogs.">
   <meta name="color-scheme" content="light">
+  <script src="language.js"></script>
   <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -28,6 +29,10 @@
           <li><a href="#architektur">Architektur</a></li>
           <li><a href="#journal">Journal</a></li>
           <li><a class="nav-cta" href="iron-grid-tactics.html#beta-anmeldung">Closed Beta →</a></li>
+          <li class="lang-switch-nav" aria-label="Sprache wählen">
+            <a href="index.html" data-language-choice="de" lang="de" aria-current="page">DE</a>
+            <a href="index-en.html" data-language-choice="en" lang="en">EN</a>
+          </li>
         </ul>
       </nav>
     </div>
@@ -77,16 +82,15 @@
             <!-- Panel 1: Iron Grid Tactics (Fokus) -->
             <div class="stage-panel" id="panel-igt" role="tabpanel" aria-labelledby="tab-igt">
               <div class="stage-visual">
-                <img src="assets/igt-v1.1/hero-1024x500.png" alt="Iron Grid Tactics — Hero-Grafik mit 3D-Kampfszene">
-                <span class="stage-visual-badge">Fokus · Android Closed Beta</span>
+                <img src="assets/igt-v1.1/current-fortress.png" alt="Aktuelle Spielsitzung von Iron Grid Tactics v1.1 auf der Karte Festung des Eisen-Dominions">
               </div>
               <div class="stage-head">
                 <h2>IRON GRID <em>TACTICS</em></h2>
                 <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed Beta</span>
               </div>
-              <p class="stage-desc">Rundenbasiertes 3D-Taktik-Diorama (Three.js + Capacitor 8). 5-Missionen-Kampagne &amp; Skirmish – komplett offline, null Werbung, null Tracking.</p>
+              <p class="stage-desc">Rundenbasierte 3D-Taktik auf fünf handgebauten Schlachtfeldern, mit Kampagne und freiem Skirmish – offline spielbar, ohne Werbung und Tracking.</p>
               <div class="stage-foot">
-                <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">v1.1.0 · 12 Tester:innen gesucht (Puffer 18)</span>
+                <span class="mono stage-meta">v1.1.0 · 14 Tage · mindestens 12 Tester:innen</span>
                 <a class="bento-link" href="iron-grid-tactics.html">Zur Projekt- &amp; Beta-Seite →</a>
               </div>
             </div>
@@ -116,7 +120,7 @@
               </div>
               <p class="stage-desc">Kostenlose technische Werkzeuge für Architektur, Planung und 3D-Druck. Läuft lokal im Browser per Web Worker – ohne Konto oder Upload.</p>
               <div class="stage-foot">
-                <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">normwerk.arcfield.studio</span>
+                <span class="mono stage-meta">normwerk.arcfield.studio</span>
                 <a class="bento-link" href="https://normwerk.arcfield.studio/">Web-App starten →</a>
               </div>
             </div>
@@ -124,29 +128,16 @@
             <!-- Panel 3: Circuit Atlas -->
             <div class="stage-panel" id="panel-ca" role="tabpanel" aria-labelledby="tab-ca" hidden>
               <div class="stage-visual">
-                <div class="stage-schematic stage-schematic--ca">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="mono" style="font-size:0.72rem; color:var(--world-ca); font-weight:600;">CIRCUIT ATLAS · 9:16 MOBILE</span>
-                    <span class="mono" style="font-size:0.72rem; color:var(--ink-3);">PROTOTYP</span>
-                  </div>
-                  <div style="margin:0.75rem 0; font-size:1.35rem; font-weight:600; letter-spacing:-0.03em; line-height:1.15;">
-                    Taktischer Motorsport im <em>Broadcast-Stil</em>.
-                  </div>
-                  <div class="schematic-chips">
-                    <span class="schematic-chip">Höhenprofile</span>
-                    <span class="schematic-chip">Boxenstopp-Taktik</span>
-                    <span class="schematic-chip">3 Meisterschafts-Tiers</span>
-                  </div>
-                </div>
+                <img src="assets/circuit-atlas-concept.svg" alt="Concept-Rendering, kein Gameplay: topografische Rennstrecke mit Sektorfarben und Höhenprofil">
               </div>
               <div class="stage-head">
                 <h2>CIRCUIT ATLAS</h2>
                 <span class="pill pill-prototyp"><span class="pill-dot" aria-hidden="true"></span>Prototyp</span>
               </div>
-              <p class="stage-desc">Reduziertes Motorsport-Strategiespiel für Hochformat-Mobile: Strecken-Topografie lesen, Reifen &amp; Stopps timen, offline spielbar.</p>
+              <p class="stage-desc">Ein taktisches Motorsport-Konzept für Hochformat-Mobile: Streckentopografie, Reifenstrategie und Boxenstopps. Noch kein spielbarer Build.</p>
               <div class="stage-foot">
-                <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">In aktiver Entwicklung</span>
-                <span class="mono" style="font-size:0.8rem; color:var(--ink-3);">Projektseite folgt</span>
+                <span class="mono stage-meta">Visualisierung · kein Gameplay</span>
+                <span class="mono stage-meta">Designkonzept</span>
               </div>
             </div>
           </aside>
@@ -173,14 +164,14 @@
               <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed Beta</span>
             </div>
             <h3>IRON GRID <em>TACTICS</em></h3>
-            <p>3D-Taktik-Diorama für Android: fünf handgebaute Sektoren vom Grenzposten bis zur Festung, freie Skirmish-Gefechte, Dark/Light-Mode und lokale Spielstände ohne Werbung.</p>
+            <p>Android-Taktik auf fünf handgebauten Schlachtfeldern – von der Küstenstraße bis zur Festung. Kampagne und freier Skirmish, lokale Spielstände, keine Werbung oder Tracker.</p>
             <figure class="bento-media">
-              <img src="assets/igt-v1.1/showcase-phone-strip.png" alt="Iron Grid Tactics — Smartphone-Screenshots aus v1.1.0" loading="lazy">
+              <img src="assets/igt-v1.1/current-industrial-siege.png" alt="Aktuelle Spielsitzung auf der Karte Industrie-Belagerung in Iron Grid Tactics v1.1" loading="lazy">
+              <figcaption class="media-caption">Live gameplay · Industrie-Belagerung · v1.1.0</figcaption>
             </figure>
             <div class="bento-foot">
               <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">v1.1.0 · com.local.irongridtactics</span>
               <a class="bento-link" href="iron-grid-tactics.html">Projekt &amp; Beta-Anmeldung →</a>
-              <a class="bento-link" href="assets/igt-v1.1/slideshow.html">Screenshots →</a>
             </div>
           </article>
 
@@ -213,10 +204,10 @@
               <span class="pill pill-prototyp"><span class="pill-dot" aria-hidden="true"></span>Prototyp</span>
             </div>
             <h3>CIRCUIT <em>ATLAS</em></h3>
-            <p>Taktischer Motorsport im reduzierten Broadcast-Design: Höhenprofile analysieren, Boxenstopps planen und drei Meisterschafts-Tiers im 9:16-Format durchfahren.</p>
+            <p>Motorsport-Strategiespiel im Konzeptstadium: Höhenprofile lesen, Reifenwahl und Boxenstopps planen. Ein spielbarer Build existiert noch nicht.</p>
             <div class="bento-foot">
-              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">Offline-First · Mobile</span>
-              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">Demnächst</span>
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">Konzept · Hochformat-Mobile</span>
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">Noch nicht spielbar</span>
             </div>
           </article>
 

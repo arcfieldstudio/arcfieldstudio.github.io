@@ -267,6 +267,31 @@ a:hover {
   color: var(--ink);
 }
 
+.lang-switch-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.nav-links .lang-switch-nav a {
+  min-height: 30px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.nav-links .lang-switch-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper-pure);
+}
+
 .nav-links a[aria-current="page"]::after {
   content: "";
   position: absolute;
@@ -714,6 +739,15 @@ a:hover {
   border-top: 1px solid var(--line);
 }
 
+.stage-meta {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.stage-foot .bento-link {
+  font-size: 0.9rem;
+}
+
 /* ======================== SWISS 1PX BENTO GRID ============================ */
 .bento-section {
   padding: clamp(3rem, 6vw, 5rem) 0;
@@ -842,6 +876,15 @@ a:hover {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-caption {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
 }
 
 .bento-tile:hover .bento-media img {

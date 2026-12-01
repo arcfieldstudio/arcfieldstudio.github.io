@@ -14,12 +14,12 @@
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="Arcfield Studio — Startseite" data-i18n-aria-label="brandAria"><img class="brand-logo" src="assets/arcfield-logo.svg" alt="" width="24" height="24" aria-hidden="true"><span>Arcfield</span></a>
+      <a class="brand" href="index.html" data-de-href="index.html" data-en-href="index-en.html" aria-label="Arcfield Studio — Startseite" data-i18n-aria-label="brandAria"><img class="brand-logo" src="assets/arcfield-logo.svg" alt="" width="24" height="24" aria-hidden="true"><span>Arcfield</span></a>
       <nav aria-label="Hauptnavigation" data-i18n-aria-label="navAria">
         <ul class="nav-links">
-          <li><a href="index.html" data-i18n="navStart">Start</a></li>
-          <li><a href="index.html#status" data-i18n="navStatus">Live-Status</a></li>
-          <li><a href="iron-grid-tactics.html" data-i18n="navIgt">Iron Grid Tactics</a></li>
+          <li><a href="index.html" data-de-href="index.html" data-en-href="index-en.html" data-i18n="navStart">Start</a></li>
+          <li><a href="index.html#status" data-de-href="index.html#status" data-en-href="index-en.html#status" data-i18n="navStatus">Live-Status</a></li>
+          <li><a href="iron-grid-tactics.html" data-de-href="iron-grid-tactics.html" data-en-href="iron-grid-tactics-en.html" data-i18n="navIgt">Iron Grid Tactics</a></li>
           <li><a href="https://normwerk.arcfield.studio/" data-i18n="navNormwerk">Normwerk</a></li>
           <li><a href="privacy.html" aria-current="page" data-i18n="navPrivacy">Datenschutz</a></li>
         </ul>
@@ -82,7 +82,7 @@
         <p>Wenn du die jeweilige App deinstallierst oder den lokalen App-Speicher löschst, gehen diese Daten verloren. Eine Wiederherstellung über ein Konto oder einen Server ist nicht vorgesehen. Da keine Daten an unsere Server übertragen werden, bestehen insoweit keine Aufbewahrungsfristen auf unserer Seite.</p>
 
         <h3>5. Beta-Anmeldung (Closed Beta für IRON GRID TACTICS)</h3>
-        <p>Wenn du dich über unsere Projektseite (<a href="iron-grid-tactics.html">iron-grid-tactics.html</a>) freiwillig für die Closed Beta von <strong>IRON GRID TACTICS</strong> anmeldest, verarbeiten wir die folgenden Angaben aus deinem Formular:</p>
+        <p>Wenn du dich über unsere Projektseite (<a href="iron-grid-tactics.html" data-de-href="iron-grid-tactics.html" data-en-href="iron-grid-tactics-en.html">iron-grid-tactics.html</a>) freiwillig für die Closed Beta von <strong>IRON GRID TACTICS</strong> anmeldest, verarbeiten wir die folgenden Angaben aus deinem Formular:</p>
         <ul>
           <li><strong>Google-Play-Gmail-Adresse (Pflichtfeld):</strong> Die Gmail-Adresse, über die du im Google Play Store auf den geschlossenen Testtrack zugreifen möchtest.</li>
           <li><strong>Gerät / Plattform (optional):</strong> Nur wenn du eine Auswahl triffst (z. B. Android Smartphone, Android Tablet).</li>
@@ -162,7 +162,7 @@
         <p>If you uninstall the respective app or clear its local storage, this data is lost. Restoration via an account or a server is not provided. Since no data is transferred to our servers, we do not apply any retention periods to it.</p>
 
         <h3>5. Beta sign-up (Closed Beta for IRON GRID TACTICS)</h3>
-        <p>When you voluntarily sign up for the Closed Beta of <strong>IRON GRID TACTICS</strong> on our project page (<a href="iron-grid-tactics.html">iron-grid-tactics.html</a>), we process the following details from your form:</p>
+        <p>When you voluntarily sign up for the Closed Beta of <strong>IRON GRID TACTICS</strong> on our project page (<a href="iron-grid-tactics-en.html" data-de-href="iron-grid-tactics.html" data-en-href="iron-grid-tactics-en.html">iron-grid-tactics-en.html</a>), we process the following details from your form:</p>
         <ul>
           <li><strong>Google Play Gmail address (required):</strong> The Gmail address linked to your Google Play account so we can invite you to the closed testing track.</li>
           <li><strong>Device / platform (optional):</strong> Only if you select an option (e.g. Android Smartphone, Android Tablet).</li>
@@ -209,7 +209,7 @@
         <p>We update this privacy policy when the legal situation or the technical implementation changes. The current version is available on this page and bears the date shown above.</p>
       </article>
 
-      <p><a class="back-link" href="index.html" data-i18n="back">← Zurück zur Startseite</a></p>
+      <p><a class="back-link" href="index.html" data-de-href="index.html" data-en-href="index-en.html" data-i18n="back">← Zurück zur Startseite</a></p>
     </div>
   </main>
 
@@ -223,7 +223,7 @@
         <p class="footer-title" data-i18n="footerLegal">Rechtliches</p>
         <ul class="footer-links">
           <li><a href="privacy.html" data-i18n="navPrivacy">Datenschutz</a></li>
-          <li><a href="impressum.html" data-i18n="footerImprint">Impressum</a></li>
+          <li><a href="impressum.html" data-de-href="impressum.html" data-en-href="impressum-en.html" data-i18n="footerImprint">Impressum</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -315,12 +315,23 @@
             nodes[i].setAttribute('aria-label', map[ariaKey]);
           }
         }
+        nodes = document.querySelectorAll('[data-de-href][data-en-href]');
+        for (i = 0; i < nodes.length; i++) {
+          nodes[i].setAttribute('href', lang === 'en'
+            ? nodes[i].getAttribute('data-en-href')
+            : nodes[i].getAttribute('data-de-href'));
+        }
         var meta = document.getElementById('meta-description');
         if (meta) meta.setAttribute('content', map.metaDesc);
       }
 
       function setLanguage(lang, clearHash) {
         var isDe = lang === 'de';
+        try {
+          window.localStorage.setItem('arcfield-language', lang);
+        } catch (e) {
+          // The language preference is temporary if storage is unavailable.
+        }
         de.hidden = !isDe;
         en.hidden = isDe;
         btnDe.setAttribute('aria-pressed', String(isDe));
@@ -341,7 +352,19 @@
 
       btnDe.addEventListener('click', function () { setLanguage('de', true); });
       btnEn.addEventListener('click', function () { setLanguage('en', false); });
-      setLanguage(window.location.hash === '#en' ? 'en' : 'de', false);
+      var requested = new URLSearchParams(window.location.search).get('lang');
+      var preferred = '';
+      try {
+        preferred = window.localStorage.getItem('arcfield-language') || '';
+      } catch (e) {
+        preferred = '';
+      }
+      var initialLanguage = window.location.hash === '#en'
+        ? 'en'
+        : requested === 'en' || requested === 'de'
+          ? requested
+          : preferred || (/^en(?:-|$)/i.test(navigator.language || '') ? 'en' : 'de');
+      setLanguage(initialLanguage, false);
     })();
   </script>
 </body>
