@@ -22,14 +22,14 @@
       "version": "v1.0.1",
       "version_code": 2,
       "paket": "com.arcfieldstudio.circuitatlas",
-      "status": "Play-Prüfung läuft",
-      "status_en": "Google Play review in progress",
+      "status": "Closed Test aktiv",
+      "status_en": "Closed test active",
       "tester_aktuell": 0,
       "tester_ziel_min": 12,
       "tester_ziel_puffer": 18,
       "tage_aktuell": 0,
       "tage_ziel": 14,
-      "play_opt_in_url": "",
+      "play_opt_in_url": "https://play.google.com/apps/testing/com.arcfieldstudio.circuitatlas",
       "public_release_target": "2027-01-15"
     }
   },
@@ -60,12 +60,12 @@
       "id": "circuit-atlas",
       "name": "CIRCUIT ATLAS",
       "bereich": "Arcfield Studio",
-      "phase": "closed-beta-pending",
+      "phase": "closed-beta",
       "phase_seit": "2026-12-01",
       "beschreibung": "Android-Motorsport-Teammanager mit Saison, 3D-Rennen, Reifenstrategie, Boxenstopps und Wetterradar.",
       "link": "circuit-atlas.html",
       "cta": "Projekt & Closed-Test-Anmeldung →",
-      "notiz": "v1.0.1 · Closed-Test-Release bei Google Play eingereicht · Voranmeldung offen"
+      "notiz": "v1.0.1 · Closed Test aktiv · Play-Opt-in-Link freigeschaltet · 0/12 Opt-ins"
     }
   ]
 }

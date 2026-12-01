@@ -271,7 +271,7 @@
     var optInSlot = document.getElementById('play-optin-cta');
     if (optInSlot && /^https?:\/\//i.test(optInUrl) && !isPlaceholder(optInUrl)) {
       optInSlot.outerHTML = '<a id="play-optin-cta" class="btn btn-glass" href="' + esc(optInUrl) + '" target="_blank" rel="noopener noreferrer">' +
-        (language === 'en' ? 'Open the Google Play closed beta →' : 'Google Play Closed Beta öffnen →') + '</a>';
+        (language === 'en' ? 'Open Play test (after invitation) →' : 'Google Play-Test öffnen (nach Freischaltung) →') + '</a>';
     }
   }
 
