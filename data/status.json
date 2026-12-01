@@ -1,18 +1,37 @@
 {
   "stand": "2026-12-01",
   "status_verifiziert": true,
-  "hinweis": "",
-  "beta": {
-    "projekt": "IRON GRID TACTICS",
-    "version": "v1.1.0",
-    "paket": "com.local.irongridtactics",
-    "status": "Anmeldung offen",
-    "tester_aktuell": 0,
-    "tester_ziel_min": 12,
-    "tester_ziel_puffer": 18,
-    "tage_aktuell": 0,
-    "tage_ziel": 14,
-    "play_opt_in_url": "https://play.google.com/apps/testing/com.local.irongridtactics"
+  "hinweis": "Beta-Zähler erfassen bestätigte Google-Play-Opt-ins, nicht eingegangene Web-Anmeldungen.",
+  "betas": {
+    "iron-grid-tactics": {
+      "projekt": "IRON GRID TACTICS",
+      "version": "v1.1.0",
+      "paket": "com.local.irongridtactics",
+      "status": "Anmeldung offen",
+      "status_en": "Sign-ups open",
+      "tester_aktuell": 0,
+      "tester_ziel_min": 12,
+      "tester_ziel_puffer": 18,
+      "tage_aktuell": 0,
+      "tage_ziel": 14,
+      "play_opt_in_url": "https://play.google.com/apps/testing/com.local.irongridtactics",
+      "public_release_target": "2027-01-15"
+    },
+    "circuit-atlas": {
+      "projekt": "CIRCUIT ATLAS",
+      "version": "v1.0.1",
+      "version_code": 2,
+      "paket": "com.arcfieldstudio.circuitatlas",
+      "status": "Voranmeldung offen",
+      "status_en": "Pre-registration open",
+      "tester_aktuell": 0,
+      "tester_ziel_min": 12,
+      "tester_ziel_puffer": 18,
+      "tage_aktuell": 0,
+      "tage_ziel": 14,
+      "play_opt_in_url": "",
+      "public_release_target": "2027-01-15"
+    }
   },
   "projekte": [
     {
@@ -21,10 +40,10 @@
       "bereich": "Arcfield Studio",
       "phase": "closed-beta",
       "phase_seit": "2026-11-28",
-      "beschreibung": "Rundenbasiertes 3D-Taktik-Diorama für Android (Three.js + Capacitor): 5-Missionen-Kampagne, Skirmish-Modus, asymmetrische Karten – komplett offline, ohne Werbung oder Tracking.",
+      "beschreibung": "Rundenbasiertes Android-Taktikspiel mit 5 handgebauten Schlachtfeldern, Kampagne und freiem Skirmish, lokalem Spielstand und ohne Werbung oder Tracking.",
       "link": "iron-grid-tactics.html",
       "cta": "Projekt & Closed Beta →",
-      "notiz": "v1.1.0 · 90ER-Manga-Day-Ribbon · 3D-Kampfszene · DS-Waffen-Panel · 5 DS-Kampagnenkarten · Play-Track noch nicht live (0/12 Tester)"
+      "notiz": "v1.1.0 · Closed Test · 0/12 Play-Opt-ins · 14 Tage erforderlich"
     },
     {
       "id": "normwerk",
@@ -32,20 +51,21 @@
       "bereich": "Normwerk",
       "phase": "live",
       "phase_seit": "2026-11-28",
-      "beschreibung": "Clientseitige Web-Werkzeuge für Architektur, CAD und 3D-Druck: DIN-Normrechner (18065 / 18040-1), GeoJSON→DXF, parametrische STL-Teile, CAD-Aufräumen und STL-Crop/Repair.",
+      "beschreibung": "Clientseitige Web-Werkzeuge für Architektur, CAD und 3D-Druck: DIN-Normrechner, GeoJSON→DXF, parametrische STL-Teile, CAD-Aufräumen und STL-Crop/Repair.",
       "link": "https://normwerk.arcfield.studio/",
       "cta": "Web-App starten →",
-      "notiz": "V1.3/m15 · Presentation Studio · https://normwerk.arcfield.studio/"
+      "notiz": "V1.3/m15 · 100 % lokal"
     },
     {
       "id": "circuit-atlas",
       "name": "CIRCUIT ATLAS",
       "bereich": "Arcfield Studio",
-      "phase": "prototyp",
-      "phase_seit": "2026-11",
-      "beschreibung": "Taktischer Motorsport im Broadcast-Stil: Höhenprofile analysieren, Boxenstopp-Entscheidungen treffen und drei Meisterschafts-Tiers durchfahren. Für 9:16-Mobile-Gaming.",
-      "link": "",
-      "notiz": "Beta vorbereitet, Play-Blocker offen (Paketname/Signatur)"
+      "phase": "closed-beta-pending",
+      "phase_seit": "2026-12-01",
+      "beschreibung": "Android-Motorsport-Teammanager mit Saison, 3D-Rennen, Reifenstrategie, Boxenstopps und Wetterradar.",
+      "link": "circuit-atlas.html",
+      "cta": "Projekt & Closed-Test-Anmeldung →",
+      "notiz": "v1.0.1 · Voranmeldung offen · Play-Freigabe ausstehend"
     }
   ]
 }

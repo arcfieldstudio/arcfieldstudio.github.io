@@ -809,11 +809,11 @@ a:hover {
   background: var(--paper-pure);
 }
 
-.bento-tile--igt  { grid-column: span 7; --tile-accent: var(--world-igt); }
-.bento-tile--nw   { grid-column: span 5; --tile-accent: var(--world-nw); }
-.bento-tile--ca   { grid-column: span 4; --tile-accent: var(--world-ca); }
-.bento-tile--arch { grid-column: span 4; --tile-accent: #475569; }
-.bento-tile--jour { grid-column: span 4; --tile-accent: var(--ink); }
+.bento-tile--igt  { grid-column: span 6; --tile-accent: var(--world-igt); }
+.bento-tile--nw   { grid-column: span 6; --tile-accent: var(--world-nw); }
+.bento-tile--ca   { grid-column: span 6; --tile-accent: var(--world-ca); }
+.bento-tile--arch { grid-column: span 3; --tile-accent: #475569; }
+.bento-tile--jour { grid-column: span 3; --tile-accent: var(--ink); }
 
 .bento-tile::before {
   content: "";
@@ -1470,8 +1470,8 @@ a:hover {
   }
 
   .bento-tile--igt,
-  .bento-tile--nw { grid-column: span 12; }
-  .bento-tile--ca,
+  .bento-tile--nw,
+  .bento-tile--ca { grid-column: span 12; }
   .bento-tile--arch { grid-column: span 6; }
   .bento-tile--jour { grid-column: span 12; }
 
@@ -1505,3 +1505,17 @@ a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Circuit Atlas theme and release roadmaps */
+body.page-ca { --accent: var(--world-ca); --accent-dark: #92281f; --accent-soft: var(--world-ca-soft); }
+body.page-ca .igt-chamfer-tag { border-color: rgba(194,56,43,.28); color: var(--world-ca); }
+.roadmap-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
+.roadmap-card { display:flex; flex-direction:column; align-items:flex-start; gap:.7rem; min-height:100%; padding:1.4rem; border:1px solid var(--line); border-radius:12px; background:var(--glass-strong); box-shadow:var(--shadow-xs); }
+.roadmap-card h3 { margin:0; font-size:1.08rem; font-weight:620; }
+.roadmap-card p { margin:0 0 .25rem; color:var(--ink-2); font-size:.91rem; }
+.roadmap-index { color:var(--ink-3); font-size:.7rem; letter-spacing:.1em; }
+.roadmap-date { margin-top:auto; color:var(--accent-dark); font-size:1.35rem; }
+.roadmap-card small { color:var(--ink-3); line-height:1.45; }
+.game-gallery .media-frame img { aspect-ratio:16/9; object-fit:cover; object-position:center 54%; }
+@media(max-width:1023px) { .roadmap-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:767px) { .roadmap-grid { grid-template-columns:1fr; } }

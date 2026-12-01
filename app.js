@@ -12,6 +12,7 @@
       'prototyp': 'Prototyp',
       'alpha': 'Alpha',
       'closed-beta': 'Closed Beta',
+      'closed-beta-pending': 'Closed-Test-Anmeldung',
       'store-release': 'Store-Release',
       'live': 'Live (Web)'
     },
@@ -20,6 +21,7 @@
       'prototyp': 'Prototype',
       'alpha': 'Alpha',
       'closed-beta': 'Closed beta',
+      'closed-beta-pending': 'Closed-test sign-up',
       'store-release': 'Store release',
       'live': 'Live (web)'
     }
@@ -30,6 +32,7 @@
     'prototyp': 'pill-prototyp',
     'alpha': 'pill-alpha',
     'closed-beta': 'pill-closed-beta',
+    'closed-beta-pending': 'pill-alpha',
     'store-release': 'pill-store-release',
     'live': 'pill-store-release'
   };
@@ -244,24 +247,24 @@
     var testerText = document.getElementById('beta-tester-value');
     if (testerText) {
       testerText.textContent = language === 'en'
-        ? testerCur + ' / ' + testerMin + ' required (target: ' + testerBuf + ')'
-        : testerCur + ' / ' + testerMin + ' Pflicht (Ziel: ' + testerBuf + ')';
+        ? 'In Play test: ' + testerCur + ' / ' + testerMin + ' required (target: ' + testerBuf + ')'
+        : 'Im Play-Test: ' + testerCur + ' / ' + testerMin + ' Pflicht (Ziel: ' + testerBuf + ')';
     }
     var testerBar = document.getElementById('beta-tester-bar');
     if (testerBar) testerBar.style.width = Math.max(0, Math.min(100, Math.round((testerCur / testerBuf) * 100))) + '%';
 
     var daysText = document.getElementById('beta-days-value');
     if (daysText) daysText.textContent = language === 'en'
-      ? daysCur + ' / ' + daysGoal + ' days'
-      : daysCur + ' / ' + daysGoal + ' Tage';
+      ? daysCur + ' / ' + daysGoal + ' days enrolled'
+      : daysCur + ' / ' + daysGoal + ' Tage angemeldet';
     var daysBar = document.getElementById('beta-days-bar');
     if (daysBar) daysBar.style.width = Math.max(0, Math.min(100, Math.round((daysCur / daysGoal) * 100))) + '%';
 
     var statusBadge = document.getElementById('beta-live-status');
     if (statusBadge && beta.status) {
-      statusBadge.textContent = language === 'en' && beta.status === 'Anmeldung offen'
-        ? 'Sign-ups open'
-        : String(beta.status);
+      statusBadge.textContent = language === 'en'
+        ? String(beta.status_en || beta.status)
+        : String(beta.status || '');
     }
 
     var optInUrl = String(beta.play_opt_in_url || '').trim();
@@ -283,7 +286,9 @@
           if (!data) return;
           updateStand(data.stand);
           if (Array.isArray(data.projekte)) renderStatusStrip(data.projekte);
-          if (data.beta) renderBetaProgress(data.beta);
+          var betaKey = document.body && document.body.getAttribute('data-beta-key');
+          var betaData = betaKey && data.betas && data.betas[betaKey] ? data.betas[betaKey] : data.beta;
+          if (betaData) renderBetaProgress(betaData);
         })
         .catch(function () {
           // Statischer HTML-Fallback bleibt unverändert sichtbar.
