@@ -5,14 +5,14 @@
   "beta": {
     "projekt": "IRON GRID TACTICS",
     "version": "v1.1.0",
-    "paket": "com.arcfieldstudio.irongridtactics",
+    "paket": "com.local.irongridtactics",
     "status": "Anmeldung offen",
     "tester_aktuell": 0,
     "tester_ziel_min": 12,
     "tester_ziel_puffer": 18,
     "tage_aktuell": 0,
     "tage_ziel": 14,
-    "play_opt_in_url": ""
+    "play_opt_in_url": "https://play.google.com/apps/testing/com.local.irongridtactics"
   },
   "projekte": [
     {

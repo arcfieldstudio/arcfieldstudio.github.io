@@ -15,7 +15,7 @@ Statischer Portfolio-Hub und Google-Play-Closed-Beta-Auftritt für **Arcfield St
 | **Kurz-URL Beta** | `https://arcfield.studio/gametest` | Leitet direkt auf `/iron-grid-tactics.html#beta-anmeldung` weiter |
 | **Datenschutz-URL** | `https://arcfield.studio/privacy.html` | Verlinkt in Play Console und direkt im Hauptmenü von *Iron Grid Tactics* |
 | **Normwerk Web-App** | `https://normwerk.arcfield.studio/` | Eigenes GitHub-Pages-Repo `arcfieldstudio/normwerk` (`normwerk/dist` inkl. `CNAME`) |
-| **Android-Paket (IGT)** | `com.arcfieldstudio.irongridtactics` (`versionCode 6`, `v1.1.0`) | Signiertes `.aab` aus `iron-grid-tactics` |
+| **Android-Paket (IGT)** | `com.local.irongridtactics` (`versionCode 6`, `v1.1.0`) | Signiertes `.aab` aus `iron-grid-tactics` |
 
 ---
 
@@ -72,6 +72,6 @@ Für `arcfield.studio` folgende DNS-Records setzen (Zoho-MX/TXT-Records dabei **
    - Unter **Settings → Pages**: Source = Branch `main` (`/ (root)`), Custom Domain `arcfield.studio` prüfen, **Enforce HTTPS** aktivieren.
    - Kurz testen: `https://arcfield.studio/`, `/gametest`, `/iron-grid-tactics.html`, `/normwerk/`, `/privacy.html` sowie eine Test-Anmeldung im Beta-Formular an `hello@arcfield.studio`.
 3. **Finales `.aab` bauen & Google Play Closed Beta starten:**
-   - In `iron-grid-tactics`: `npm run android:aab` ausführen (`com.arcfieldstudio.irongridtactics`, `versionCode 6`, Privacy-Link `https://arcfield.studio/privacy.html` im Hauptmenü).
+   - In `iron-grid-tactics`: `npm run android:aab` ausführen (`com.local.irongridtactics`, `versionCode 6`, Privacy-Link `https://arcfield.studio/privacy.html` im Hauptmenü).
    - In der Google Play Console: `.aab` hochladen, Datenschutzerklärung `https://arcfield.studio/privacy.html` verknüpfen, Data-Safety-Formular ausfüllen (App: keine Datenerhebung; Website-Beta-Formular freiwillig per Einwilligung), Closed-Beta-Track + Google Group anlegen.
    - Generierten Opt-in-Link in `data/status.json` (`beta.play_opt_in_url`) eintragen, pushen und 15–18 Tester:innen einladen.
