@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-01T11:26:59.393Z",
+  "branding": {
+    "playIcon": "store-assets/play-icon-512.png",
+    "featureGraphic": "store-assets/play-feature-1024x500.png",
+    "websiteLogo": "store-assets/website/logo-512.png",
+    "websiteHero": "store-assets/website/hero-1024x500.png"
+  },
+  "playStore": {
+    "phone": {
+      "resolution": "1080x1920",
+      "aspect": "9:16",
+      "files": [
+        "store-assets/playstore/phone/01-hauptmenue-phone.png",
+        "store-assets/playstore/phone/02-kampagnenkarte-phone.png",
+        "store-assets/playstore/phone/03-diorama-briefing-phone.png",
+        "store-assets/playstore/phone/04-taktik-ansicht-phone.png"
+      ]
+    },
+    "tablet7": {
+      "resolution": "1920x1200",
+      "aspect": "16:10",
+      "files": [
+        "store-assets/playstore/tablet-7/01-hauptmenue-tab7.png",
+        "store-assets/playstore/tablet-7/02-kampagnenkarte-tab7.png",
+        "store-assets/playstore/tablet-7/03-diorama-briefing-tab7.png",
+        "store-assets/playstore/tablet-7/04-taktik-ansicht-tab7.png"
+      ]
+    },
+    "tablet10": {
+      "resolution": "2560x1600",
+      "aspect": "16:10",
+      "files": [
+        "store-assets/playstore/tablet-10/01-hauptmenue-tab10.png",
+        "store-assets/playstore/tablet-10/02-kampagnenkarte-tab10.png",
+        "store-assets/playstore/tablet-10/03-diorama-briefing-tab10.png",
+        "store-assets/playstore/tablet-10/04-taktik-ansicht-tab10.png"
+      ]
+    }
+  },
+  "websiteShowcases": {
+    "phoneStrip": "store-assets/website/showcase-phone-strip.png",
+    "tablet7Collage": "store-assets/website/showcase-tablet-7-collage.png",
+    "tablet10Collage": "store-assets/website/showcase-tablet-10-collage.png",
+    "slideshowHtml": "store-assets/website/slideshow.html"
+  }
+}
