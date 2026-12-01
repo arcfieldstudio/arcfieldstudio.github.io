@@ -22,8 +22,8 @@
       "version": "v1.0.1",
       "version_code": 2,
       "paket": "com.arcfieldstudio.circuitatlas",
-      "status": "Voranmeldung offen",
-      "status_en": "Pre-registration open",
+      "status": "Play-Prüfung läuft",
+      "status_en": "Google Play review in progress",
       "tester_aktuell": 0,
       "tester_ziel_min": 12,
       "tester_ziel_puffer": 18,
@@ -65,7 +65,7 @@
       "beschreibung": "Android-Motorsport-Teammanager mit Saison, 3D-Rennen, Reifenstrategie, Boxenstopps und Wetterradar.",
       "link": "circuit-atlas.html",
       "cta": "Projekt & Closed-Test-Anmeldung →",
-      "notiz": "v1.0.1 · Voranmeldung offen · Play-Freigabe ausstehend"
+      "notiz": "v1.0.1 · Closed-Test-Release bei Google Play eingereicht · Voranmeldung offen"
     }
   ]
 }
