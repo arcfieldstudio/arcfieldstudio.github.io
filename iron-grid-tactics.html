@@ -6,13 +6,21 @@
   <title>IRON GRID TACTICS — Projektseite &amp; Google Play Closed Beta · Arcfield Studio</title>
   <meta name="description" content="IRON GRID TACTICS (v1.1.0) von Arcfield Studio: Rundenbasiertes 3D-Taktik-Diorama für Android. Einblicke, Live-Beta-Fortschritt und Anmeldung zur 14-tägigen Google Play Closed Beta.">
   <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://arcfield.studio/iron-grid-tactics.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arcfield Studio">
+  <meta property="og:title" content="IRON GRID TACTICS — Google Play Closed Beta">
+  <meta property="og:description" content="Iron Grid Tactics v1.1.0: rundenbasierte Android-Taktik auf fünf Schlachtfeldern mit Kampagne und Skirmish. Zur Google-Play-Closed-Beta anmelden.">
+  <meta property="og:url" content="https://arcfield.studio/iron-grid-tactics.html">
+  <meta property="og:image" content="https://arcfield.studio/assets/igt-v1.1/current-fortress.png">
+  <meta name="twitter:card" content="summary_large_image">
   <script src="language.js"></script>
   <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="assets/arcfield-logo.svg" type="image/svg+xml">
 </head>
-<body id="top" class="page-igt">
+<body id="top" class="page-igt" data-beta-key="iron-grid-tactics">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="site-header">
@@ -25,6 +33,7 @@
         <ul class="nav-links">
           <li><a href="index.html">Studio</a></li>
           <li><a href="iron-grid-tactics.html" aria-current="page">Iron Grid Tactics</a></li>
+          <li><a href="circuit-atlas.html">Circuit Atlas</a></li>
           <li><a href="https://normwerk.arcfield.studio/">Normwerk</a></li>
           <li><a href="privacy.html">Datenschutz</a></li>
           <li><a class="nav-cta" href="#beta-anmeldung">Tester werden →</a></li>
@@ -75,12 +84,12 @@
                 <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span><span id="beta-live-status">Anmeldung offen</span></span>
               </div>
               <h2 id="beta-telemetry-title" style="margin:0.5rem 0 0.25rem; font-size:1.35rem; font-weight:620; letter-spacing:-0.025em;">14-Tage Google Play <em>Closed Beta</em></h2>
-              <p class="mono" style="margin:0; font-size:0.76rem; color:var(--ink-3);">Stand: <span data-stand>2026-11-28</span> · Quelle: data/status.json</p>
+              <p class="mono" style="margin:0; font-size:0.76rem; color:var(--ink-3);">Stand: <span data-stand>2026-12-01</span> · Quelle: data/status.json</p>
 
               <div class="progress-block">
                 <div>
                   <div class="progress-row-head">
-                    <span>Tester:innen</span>
+                    <span>Play-Test-Fortschritt</span>
                     <span class="mono" id="beta-tester-value">0 / 12 Pflicht (Ziel: 18)</span>
                   </div>
                   <div class="progress-track" aria-hidden="true">
@@ -89,7 +98,7 @@
                 </div>
                 <div>
                   <div class="progress-row-head">
-                    <span>14-Tage-Testfrist</span>
+                    <span>14 Tage im Play-Test</span>
                     <span class="mono" id="beta-days-value">0 / 14 Tage</span>
                   </div>
                   <div class="progress-track" aria-hidden="true">
@@ -175,19 +184,27 @@
     </section>
 
     <!-- ======================== BETA-ANMELDUNG ========================== -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title"><div class="wrap">
+<div class="section-bar reveal"><div><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Nächste Schritte</p><h2 id="roadmap-title">Vom Test zum <em>Release</em></h2></div><p class="section-sub">Der Termin ist ein Planungsziel. Testergebnis, Stabilität und die Google-Play-Prüfung entscheiden über den tatsächlichen Start.</p></div>
+<div class="roadmap-grid reveal">
+<article class="roadmap-card"><span class="mono roadmap-index">01 · JETZT</span><h3>Closed Test starten</h3><p>Anmeldungen sammeln, die Play-Liste aufbauen und den Test nach Freigabe mit einer passenden Gruppe beginnen.</p><span class="pill pill-alpha">Anmeldungen offen</span></article>
+<article class="roadmap-card"><span class="mono roadmap-index">02 · TESTPHASE</span><h3>14 Tage messen &amp; verbessern</h3><p>Rückmeldungen zu Bedienung, Lesbarkeit, Strategie und Geräteverhalten bündeln und priorisierte Fehler beheben.</p><span class="pill pill-konzept">Nach Teststart</span></article>
+<article class="roadmap-card roadmap-card--date"><span class="mono roadmap-index">03 · ZIELTERMIN</span><h3>Öffentlicher Release</h3><p>Release-Build und Store-Freigabe nach erfolgreichem Test vorbereiten.</p><strong class="roadmap-date">15. Januar 2027</strong><small>Vorläufig, vorbehaltlich Testverlauf und Google-Play-Prüfung</small></article>
+</div></div></section>
     <section class="section" id="beta-anmeldung" aria-labelledby="beta-title">
       <div class="wrap beta-grid">
         <div class="reveal">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Google Play Closed Beta</p>
           <h2 id="beta-title" style="margin:0 0 0.85rem; font-size:clamp(1.75rem, 3vw, 2.35rem); font-weight:600; letter-spacing:-0.03em; line-height:1.1;">Als Tester:in <em>mitmachen</em></h2>
-          <p style="margin:0; color:var(--ink-2);">Für die Freigabe im Google Play Store müssen mindestens 12 Tester:innen 14 Tage durchgehend im Test angemeldet bleiben. 14 sind ein guter Puffer, 18 sind noch sicherer. Die Formular-Anmeldung allein zählt nicht als Opt-in.</p>
+          <p style="margin:0; color:var(--ink-2);">Für die Google-Play-Freigabe müssen mindestens 12 Personen 14 Tage durchgehend im Closed Test angemeldet bleiben. 18 Anmeldungen sind ein sinnvoller Puffer. Eine Website-Anfrage zählt erst nach dem Google-Play-Opt-in.</p>
 
           <ol class="steps">
             <li><span class="step-num mono">01</span><span><strong>Google-Play-Gmail eintragen.</strong> Gib die Gmail-Adresse an, mit der du im Google Play Store auf deinem Android-Gerät angemeldet bist.</span></li>
             <li><span class="step-num mono">02</span><span><strong>Opt-in-Link per E-Mail erhalten.</strong> Nach Freischaltung bekommst du den offiziellen Google-Play-Testlink direkt von <span class="mono">hello@arcfield.studio</span>.</span></li>
-            <li><span class="step-num mono">03</span><span><strong>14 Tage testen &amp; optional Feedback geben.</strong> Halte die App während der Testphase installiert und melde gern Bugs oder Balance-Ideen.</span></li>
+            <li><span class="step-num mono">03</span><span><strong>Opt-in bestätigen und 14 Tage angemeldet bleiben.</strong> Öffne den Play-Link, tritt dem Test bei und bleibe über die gesamte Testfrist eingeschrieben. Feedback ist willkommen.</span></li>
           </ol>
 
+          <p class="mono" style="margin-top:1rem;font-size:0.82rem;">X-Kurzlink: <a href="https://arcfield.studio/gametest/">arcfield.studio/gametest</a></p>
           <p class="expectation"><strong>Erwartungshaltung:</strong> Eine Closed Beta ist ein Vorab-Test. Fehlerhinweise und ehrliches Feedback helfen enorm – die Teilnahme ist komplett freiwillig und kostenlos.</p>
         </div>
 
@@ -243,6 +260,8 @@
       <div class="footer-col">
         <p class="footer-title">Navigation &amp; Rechtliches</p>
         <ul class="footer-links">
+          <li><a href="iron-grid-tactics.html">Iron Grid Tactics</a></li>
+          <li><a href="circuit-atlas.html">Circuit Atlas</a></li>
           <li><a href="index.html">Startseite (Hub)</a></li>
           <li><a href="https://normwerk.arcfield.studio/">Normwerk (Web-App)</a></li>
           <li><a href="privacy.html">Datenschutz (DE / EN)</a></li>
@@ -257,7 +276,7 @@
     </div>
     <div class="wrap footer-bottom">
       <p>© 2026 Arcfield Studio · Arcfield Werk</p>
-      <p class="mono">Stand: <span data-stand>2026-11-28</span></p>
+      <p class="mono">Stand: <span data-stand>2026-12-01</span></p>
     </div>
   </footer>
 
