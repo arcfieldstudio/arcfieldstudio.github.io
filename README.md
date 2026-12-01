@@ -16,7 +16,7 @@ Statischer Portfolio-Hub und Google-Play-Closed-Beta-Auftritt für **Arcfield St
 | **Datenschutz-URL** | `https://arcfield.studio/privacy.html` | Verlinkt in Play Console und direkt im Hauptmenü von *Iron Grid Tactics* |
 | **Normwerk Web-App** | `https://normwerk.arcfield.studio/` | Eigenes GitHub-Pages-Repo `arcfieldstudio/normwerk` (`normwerk/dist` inkl. `CNAME`) |
 | **Android-Paket (IGT)** | com.local.irongridtactics · v1.1.0 · versionCode 7 | Google-Play-Closed-Test |
-| **Android-Paket (Circuit Atlas)** | com.arcfieldstudio.circuitatlas · v1.0.1 · versionCode 2 | Closed-Test-Freigabe ausstehend; Voranmeldung offen |
+| **Android-Paket (Circuit Atlas)** | com.arcfieldstudio.circuitatlas · v1.0.1 · versionCode 2 | Google-Play-Closed-Test aktiv; Opt-in-Link auf Projektseite |
 
 ---
 
@@ -71,5 +71,5 @@ Für `arcfield.studio` folgende DNS-Records setzen (Zoho-MX/TXT-Records dabei **
 - Website-Änderungen werden über main auf GitHub Pages veröffentlicht.
 - Beide Beta-Formulare sammeln Anfragen über Web3Forms. Google-Play-Adressen werden anschließend manuell in der jeweiligen Tester-Liste freigeschaltet.
 - Eine Website-Anfrage zählt nicht als Play-Opt-in. Tester müssen dem offiziellen Google-Play-Test beitreten und mindestens 14 Tage angemeldet bleiben.
-- Circuit Atlas v1.0.1 (versionCode 2) ist zur Voranmeldung offen; der Opt-in-Link erscheint, sobald der Closed-Test-Release in Google Play freigegeben ist.
+- Circuit Atlas v1.0.1 (versionCode 2) ist im Google-Play-Closed-Test aktiv; der Web-Opt-in-Link ist auf der Projektseite verfügbar.
 - Das öffentliche Zieldatum beider Spiele ist vorläufig der 15. Januar 2027 und hängt vom Testverlauf sowie der Google-Play-Prüfung ab.
