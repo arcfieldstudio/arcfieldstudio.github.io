@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arcfield Studio — Games, tools &amp; spatial design</title>
-  <meta name="description" content="Arcfield Studio builds independent mobile games, browser-based CAD and 3D-printing tools, and selected architectural work.">
+  <title>Arcfield — Independent games, Normwerk, Portfolio &amp; Factual Horizons</title>
+  <meta name="description" content="arcfield.studio: Independent Android games by Arcfield Studio (Iron Grid Tactics, Circuit Atlas), cleanly separated from Normwerk (16 browser CAD/STL tools), Portfolio, and Factual Horizons.">
   <meta name="color-scheme" content="light">
   <script src="language.js"></script>
   <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,19 +17,17 @@
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="index-en.html" aria-label="Arcfield Studio — Home">
+      <a class="brand" href="index-en.html" aria-label="Arcfield — Home">
         <img class="brand-logo" src="assets/arcfield-logo.svg" alt="" width="24" height="24" aria-hidden="true">
         <span>Arcfield</span>
       </a>
       <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="index-en.html" aria-current="page">Studio</a></li>
-          <li><a href="iron-grid-tactics-en.html">Iron Grid Tactics</a></li>
-          <li><a href="circuit-atlas-en.html">Circuit Atlas</a></li>
+          <li><a href="#games">Games</a></li>
           <li><a href="https://normwerk.arcfield.studio/">Normwerk</a></li>
-          <li><a href="#architecture">Architecture</a></li>
-          <li><a href="#journal">Journal</a></li>
-          <li><a class="nav-cta" href="#worlds">Test both games →</a></li>
+          <li><a href="https://portfolio.arcfield.studio/">Portfolio</a></li>
+          <li><a href="https://horizons.arcfield.studio/">Horizons</a></li>
+          <li><a class="nav-cta" href="#games">Test games →</a></li>
           <li class="lang-switch-nav" aria-label="Choose language">
             <a href="index.html" data-language-choice="de" lang="de">DE</a>
             <a href="index-en.html" data-language-choice="en" lang="en" aria-current="page">EN</a>
@@ -40,35 +38,46 @@
   </header>
 
   <main id="main">
+    <!-- ==================== SPLIT HERO + TOPO CANVAS ==================== -->
     <section class="hero-stage" aria-labelledby="hero-title">
       <canvas class="topo-canvas" id="topo-canvas" aria-hidden="true"></canvas>
+
       <div class="wrap">
         <div class="hero-split">
           <div>
             <div class="focus-callout">
-              <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Android closed tests</span>
-              <span><strong>Iron Grid Tactics &amp; Circuit Atlas</strong> · sign-ups open</span>
+              <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Arcfield Studio</span>
+              <span><strong>2 Android games</strong> in Google Play closed test</span>
             </div>
-            <h1 id="hero-title" class="hero-title">Precise games,<br><em>tools</em> &amp; space.</h1>
-            <p class="hero-lead"><strong>Arcfield</strong> brings together independent mobile games, browser-based CAD and 3D-printing tools, and selected architectural work — designed with clarity and built to keep things local.</p>
+
+            <h1 id="hero-title" class="hero-title">
+              Independent games,<br><em>tools</em> &amp; space.
+            </h1>
+
+            <p class="hero-lead">
+              <strong>Arcfield</strong> brings four clearly separated fields under one roof: independent Android games (<strong>Arcfield Studio</strong>) alongside local browser tools (<strong>Normwerk</strong>), architectural designs (<strong>Portfolio</strong>), and evidence-aware essays (<strong>Factual Horizons</strong>).
+            </p>
+
             <div class="cta-group">
-              <a class="btn btn-primary" href="iron-grid-tactics-en.html#beta-anmeldung">Test Iron Grid Tactics →</a>
-              <a class="btn btn-glass" href="circuit-atlas-en.html#beta-anmeldung">Test Circuit Atlas →</a>
+              <a class="btn btn-primary" href="#games">Explore games →</a>
+              <a class="btn btn-glass" href="#platforms">Tools, portfolio &amp; Horizons ↓</a>
             </div>
+
             <div class="hero-meta-row">
-              <span>Arcfield Studio · Germany</span>
-              <span>arcfield.studio</span>
+              <span>Arcfield Studio · Games</span>
+              <span>Normwerk · Portfolio · Horizons</span>
               <span>hello@arcfield.studio</span>
             </div>
           </div>
 
-          <aside class="stage-card" id="hero-stage-card" data-world="igt" aria-label="Interactive project showcase">
-            <div class="stage-tabs" role="tablist" aria-label="Choose a project preview">
+          <!-- Interactive Games Stage (strictly the 2 Android games) -->
+          <aside class="stage-card" id="hero-stage-card" data-world="igt" aria-label="Games showcase">
+            <div class="stage-tabs" role="tablist" aria-label="Choose a game preview">
               <button type="button" class="stage-tab" role="tab" id="tab-igt" aria-controls="panel-igt" aria-selected="true" data-world="igt">Iron Grid Tactics</button>
-              <button type="button" class="stage-tab" role="tab" id="tab-nw" aria-controls="panel-nw" aria-selected="false" data-world="nw">Normwerk</button>
               <button type="button" class="stage-tab" role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="false" data-world="ca">Circuit Atlas</button>
             </div>
 
+            <!-- Panel 1: Iron Grid Tactics -->
             <div class="stage-panel" id="panel-igt" role="tabpanel" aria-labelledby="tab-igt">
               <div class="stage-visual">
                 <img src="assets/igt-v1.1/current-fortress.png" alt="Current Iron Grid Tactics v1.1 gameplay on the Fortress of the Iron Dominion map">
@@ -79,52 +88,24 @@
               </div>
               <p class="stage-desc">Turn-based 3D tactics across five handcrafted battlefields, with a campaign and free Skirmish. Play offline, with no ads or tracking.</p>
               <div class="stage-foot">
-                <span class="mono stage-meta">v1.1.0 · 14 days · at least 12 testers</span>
+                <span class="mono stage-meta">v1.1.0 · Android · 14 days · 12 testers</span>
                 <a class="bento-link" href="iron-grid-tactics-en.html">Project &amp; beta details →</a>
               </div>
             </div>
 
-            <div class="stage-panel" id="panel-nw" role="tabpanel" aria-labelledby="tab-nw" hidden>
-              <div class="stage-visual">
-                <div class="stage-schematic">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="mono" style="font-size:0.72rem; color:var(--world-nw); font-weight:600;">NORMWERK · BROWSER CAD/STL</span>
-                    <span class="mono" style="font-size:0.72rem; color:var(--ink-3);">100% CLIENT-SIDE</span>
-                  </div>
-                  <div style="margin:0.75rem 0; font-size:1.35rem; font-weight:600; letter-spacing:-0.03em; line-height:1.15;">
-                    DIN standards, DXF &amp; <em>binary STL</em> — in your browser.
-                  </div>
-                  <div class="schematic-chips">
-                    <span class="schematic-chip">DIN 18065 stairs</span>
-                    <span class="schematic-chip">DIN 18040-1 ramps</span>
-                    <span class="schematic-chip">GeoJSON → DXF</span>
-                    <span class="schematic-chip">STL crop &amp; repair</span>
-                  </div>
-                </div>
-              </div>
-              <div class="stage-head">
-                <h2>NORMWERK</h2>
-                <span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (web)</span>
-              </div>
-              <p class="stage-desc">Free technical tools for architecture, planning and 3D printing. Processing runs locally in your browser — no account or file upload.</p>
-              <div class="stage-foot">
-                <span class="mono stage-meta">normwerk.arcfield.studio</span>
-                <a class="bento-link" href="https://normwerk.arcfield.studio/">Launch web app →</a>
-              </div>
-            </div>
-
+            <!-- Panel 2: Circuit Atlas -->
             <div class="stage-panel" id="panel-ca" role="tabpanel" aria-labelledby="tab-ca" hidden>
               <div class="stage-visual">
                 <img src="assets/circuit-atlas/race-diorama.png" alt="Current in-game screenshot from Circuit Atlas v1.0.1 showing a 3D race scene">
               </div>
               <div class="stage-head">
                 <h2>CIRCUIT ATLAS</h2>
-                <span class="pill pill-alpha"><span class="pill-dot" aria-hidden="true"></span>Pre-registration</span>
+                <span class="pill pill-alpha"><span class="pill-dot" aria-hidden="true"></span>Closed test active</span>
               </div>
               <p class="stage-desc">Android motorsport manager with team and season management, 3D races, weather radar, tyre strategy and pit stops. Closed-test sign-up is open.</p>
               <div class="stage-foot">
-                <span class="mono stage-meta">v1.0.1 · current Android build</span>
-                <a class="bento-link" href="circuit-atlas-en.html">Project &amp; sign-up →</a>
+                <span class="mono stage-meta">v1.0.1 · Android · closed test active</span>
+                <a class="bento-link" href="circuit-atlas-en.html#beta-anmeldung">Project &amp; sign-up →</a>
               </div>
             </div>
           </aside>
@@ -132,20 +113,22 @@
       </div>
     </section>
 
-    <section class="bento-section" id="worlds" aria-labelledby="worlds-title">
+    <!-- ===================== 01 · DEDICATED GAMES SECTION ================ -->
+    <section class="bento-section" id="games" aria-labelledby="games-title">
       <div class="wrap">
         <div class="section-bar reveal">
           <div>
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Four fields · one studio</p>
-            <h2 id="worlds-title">Selected <em>worlds</em></h2>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>01 · Arcfield Studio · Games</p>
+            <h2 id="games-title">Two independent <em>Android games</em></h2>
           </div>
-          <p class="section-sub">Each project keeps its own character, connected by clear design, precise engineering and respect for local data.</p>
+          <p class="section-sub">Both titles are offline-capable with local saves, ad-free without tracking, and currently open in Google Play closed testing.</p>
         </div>
 
-        <div class="bento-grid reveal">
+        <div class="bento-grid games-grid reveal">
+          <!-- 01: Iron Grid Tactics (6 cols) -->
           <article class="bento-tile bento-tile--igt">
             <div class="tile-kicker">
-              <span>01 · Arcfield Studio · Current focus</span>
+              <span>01 · Turn-based 3D tactics</span>
               <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed beta</span>
             </div>
             <h3>IRON GRID <em>TACTICS</em></h3>
@@ -160,74 +143,112 @@
             </div>
           </article>
 
-          <article class="bento-tile bento-tile--nw" id="normwerk">
+          <!-- 02: Circuit Atlas (6 cols) -->
+          <article class="bento-tile bento-tile--ca">
             <div class="tile-kicker">
-              <span>02 · Normwerk · Web app</span>
-              <span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (web)</span>
+              <span>02 · 3D motorsport manager</span>
+              <span class="pill pill-alpha"><span class="pill-dot" aria-hidden="true"></span>Closed test active</span>
             </div>
-            <h3>Browser tools for <em>CAD &amp; STL</em></h3>
-            <p>Seven focused tools for architectural design and 3D printing. Work locally in your browser and export DXF, SVG and binary STL files.</p>
-            <div class="schematic-chips" style="margin-top:0.35rem;">
-              <span class="schematic-chip">M1 · DIN 18065 / 18040-1</span>
-              <span class="schematic-chip">M2 · GeoJSON → DXF</span>
-              <span class="schematic-chip">M3 · Parametric STL</span>
-              <span class="schematic-chip">M4 · DXF/SVG cleanup</span>
-              <span class="schematic-chip">M5 · STL crop &amp; repair</span>
-              <span class="schematic-chip">M6/M7 · Scale &amp; standards</span>
-            </div>
+            <h3>CIRCUIT <em>ATLAS</em></h3>
+            <p>Android motorsport team manager with a full season, 3D races, weather radar, tyre strategy and pit stops. Sign-up for the 14-day Google Play closed test is open.</p>
+            <figure class="bento-media">
+              <img src="assets/circuit-atlas/race-diorama.png" alt="Current Circuit Atlas v1.0.1 race scene" loading="lazy">
+              <figcaption class="media-caption">Android build · v1.0.1 · 3D race scene</figcaption>
+            </figure>
             <div class="bento-foot">
-              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">V1.3/m15 · local processing</span>
-              <a class="bento-link" href="https://normwerk.arcfield.studio/">Open Normwerk →</a>
-            </div>
-          </article>
-
-          <article class="bento-tile bento-tile--ca"><div class="tile-kicker"><span>03 · Arcfield Studio</span><span class="pill pill-alpha">Testers wanted</span></div><h3>CIRCUIT <em>ATLAS</em></h3><p>Android motorsport manager with a team, season, 3D races, weather radar, tyre strategy and pit decisions.</p><figure class="bento-media"><img src="assets/circuit-atlas/race-diorama.png" alt="Current Circuit Atlas v1.0.1 race scene" loading="lazy"><figcaption class="media-caption">Android build · v1.0.1 · gameplay</figcaption></figure><div class="bento-foot"><span class="mono" style="font-size:0.78rem;color:var(--ink-3);">Closed test active · sign-ups open</span><a class="bento-link" href="circuit-atlas-en.html#beta-anmeldung">Project &amp; sign up →</a></div></article>
-
-          <article class="bento-tile bento-tile--arch" id="architecture">
-            <div class="tile-kicker">
-              <span>04 · Architecture</span>
-              <span class="mono">Portfolio</span>
-            </div>
-            <h3>Design &amp; <em>topography</em></h3>
-            <p>Selected architectural and spatial studies across traditional planning, Rhino modelling, 3D printing and real-time visualisation.</p>
-            <div class="bento-foot">
-              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">Portfolio in progress</span>
-              <a class="bento-link" href="mailto:hello@arcfield.studio">Get in touch →</a>
-            </div>
-          </article>
-
-          <article class="bento-tile bento-tile--jour" id="journal">
-            <div class="tile-kicker">
-              <span>05 · Journal</span>
-              <span class="mono">Devlogs</span>
-            </div>
-            <h3>Notes from <em>practice</em></h3>
-            <ul class="journal-mini">
-              <li>
-                <span>2026-12-01 · Game development</span>
-                <a href="iron-grid-tactics-en.html">Iron Grid Tactics v1.1.0 — sign-up for the 14-day Google Play closed beta →</a>
-              </li>
-              <li>
-                <span>2026-12-01 · Browser CAD</span>
-                <a href="https://normwerk.arcfield.studio/">Normwerk V1.3/m15 — DXF export and STL repair in your browser →</a>
-              </li>
-            </ul>
-            <div class="bento-foot">
-              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">2 entries</span>
-              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">arcfield.studio</span>
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">v1.0.1 · Android</span>
+              <a class="bento-link" href="circuit-atlas-en.html#beta-anmeldung">Project &amp; sign up →</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- ===================== 02 · PLATFORMS & DISCIPLINES ================ -->
+    <section class="bento-section bento-section--platforms" id="platforms" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <div class="section-bar reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>02 · Tools, Architecture &amp; Publication</p>
+            <h2 id="platforms-title">Normwerk, Portfolio &amp; <em>Horizons</em></h2>
+          </div>
+          <p class="section-sub">Independent platforms outside the game studio — each hosted on its own subdomain with a clear discipline.</p>
+        </div>
+
+        <div class="bento-grid platforms-grid reveal">
+          <!-- Normwerk (4 cols) -->
+          <article class="bento-tile bento-tile--nw" id="normwerk">
+            <div class="tile-kicker">
+              <span>Normwerk · Web app</span>
+              <span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (web)</span>
+            </div>
+            <h3>16 local <em>browser tools</em></h3>
+            <p>Client-side tools for architecture, planning and 3D printing: CAD/DXF/SVG, STL repair &amp; splitter, 3D presentation, colour palette and DIN standards — 100% local in your browser with no file upload.</p>
+            <div class="schematic-chips" style="margin-top:0.25rem;">
+              <span class="schematic-chip">CAD / DXF / SVG</span>
+              <span class="schematic-chip">STL repair &amp; splitter</span>
+              <span class="schematic-chip">3D presentation</span>
+              <span class="schematic-chip">Colour palette</span>
+              <span class="schematic-chip">DIN standards</span>
+            </div>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">V1.4 · 16 tools · 100% local</span>
+              <a class="bento-link" href="https://normwerk.arcfield.studio/">normwerk.arcfield.studio →</a>
+            </div>
+          </article>
+
+          <!-- Portfolio (4 cols) -->
+          <article class="bento-tile bento-tile--portfolio" id="portfolio">
+            <div class="tile-kicker">
+              <span>Portfolio · Architecture</span>
+              <span class="pill pill-konzept">Architecture</span>
+            </div>
+            <h3>Design &amp; <em>topography</em></h3>
+            <p>Curated architectural designs, Rhino modelling, spatial studies and topography across classic planning, 3D printing and real-time visualisation.</p>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">Dedicated subdomain</span>
+              <a class="bento-link" href="https://portfolio.arcfield.studio/">portfolio.arcfield.studio →</a>
+            </div>
+          </article>
+
+          <!-- Factual Horizons (4 cols) -->
+          <article class="bento-tile bento-tile--horizons" id="horizons">
+            <div class="tile-kicker">
+              <span>Factual Horizons · Publication</span>
+              <span class="pill pill-konzept">Publication</span>
+            </div>
+            <h3>Articles, research &amp; <em>reports</em></h3>
+            <p>Bilingual publication for evidence-aware articles, research and travel reports (First Principles, DE/EN) — neutral, structured and without author bylines.</p>
+            <ul class="journal-mini">
+              <li>
+                <span>2026-06-22 · Essay (EN)</span>
+                <a href="https://horizons.arcfield.studio/articles/crisis-or-cosmos.html">Crisis or Cosmos? →</a>
+              </li>
+              <li>
+                <span>2026-06-22 · Essay (EN)</span>
+                <a href="https://horizons.arcfield.studio/articles/between-utopia-and-control-state.html">Between Utopia and Control State →</a>
+              </li>
+            </ul>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:0.78rem; color:var(--ink-3);">DE / EN · First Principles</span>
+              <a class="bento-link" href="https://horizons.arcfield.studio/index-en.html">horizons.arcfield.studio →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== SLIM LIVE STATUS STRIP ======================= -->
     <section class="status-strip-wrap" id="status" aria-label="Live development status">
       <div class="wrap">
         <div class="status-strip reveal">
           <div class="status-strip-items" id="status-strip-items">
             <span class="status-item"><a href="iron-grid-tactics-en.html" style="color:inherit;text-decoration:none;"><strong>IRON GRID TACTICS</strong></a> <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed beta</span></span>
+            <span class="status-item"><a href="circuit-atlas-en.html" style="color:inherit;text-decoration:none;"><strong>CIRCUIT ATLAS</strong></a> <span class="pill pill-closed-beta"><span class="pill-dot" aria-hidden="true"></span>Closed beta</span></span>
+            <span class="status-divider" aria-hidden="true"></span>
             <span class="status-item"><a href="https://normwerk.arcfield.studio/" style="color:inherit;text-decoration:none;"><strong>NORMWERK</strong></a> <span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (web)</span></span>
-            <span class="status-item"><strong>CIRCUIT ATLAS</strong> <span class="pill pill-alpha"><span class="pill-dot" aria-hidden="true"></span>Pre-registration</span></span>
+            <span class="status-item"><a href="https://portfolio.arcfield.studio/" style="color:inherit;text-decoration:none;"><strong>PORTFOLIO</strong></a> <span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (web)</span></span>
+            <span class="status-item"><a href="https://horizons.arcfield.studio/index-en.html" style="color:inherit;text-decoration:none;"><strong>FACTUAL HORIZONS</strong></a> <span class="pill pill-store-release"><span class="pill-dot" aria-hidden="true"></span>Live (web)</span></span>
           </div>
           <div class="status-strip-meta">
             <span>As of: <span data-stand>2026-12-01</span></span>
@@ -245,18 +266,27 @@
         <p>Arcfield Studio · Arcfield Werk<br>Germany</p>
       </div>
       <div class="footer-col">
-        <p class="footer-title">Navigation &amp; legal</p>
+        <p class="footer-title">Games</p>
         <ul class="footer-links">
-          <li><a href="iron-grid-tactics-en.html">Iron Grid Tactics (closed beta)</a></li>
-          <li><a href="https://normwerk.arcfield.studio/">Normwerk (web app)</a></li>
-          <li><a href="privacy.html#en">Privacy policy</a></li>
-          <li><a href="impressum-en.html">Imprint</a></li>
+          <li><a href="iron-grid-tactics-en.html">Iron Grid Tactics</a></li>
+          <li><a href="circuit-atlas-en.html">Circuit Atlas</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <p class="footer-title">Contact</p>
-        <p><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></p>
-        <p class="mono" style="font-size:0.8rem; color:var(--ink-3);">arcfield.studio</p>
+        <p class="footer-title">Platforms</p>
+        <ul class="footer-links">
+          <li><a href="https://normwerk.arcfield.studio/">Normwerk</a></li>
+          <li><a href="https://portfolio.arcfield.studio/">Portfolio</a></li>
+          <li><a href="https://horizons.arcfield.studio/index-en.html">Factual Horizons</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Legal &amp; contact</p>
+        <ul class="footer-links">
+          <li><a href="privacy.html#en">Privacy policy</a></li>
+          <li><a href="impressum-en.html">Imprint</a></li>
+          <li><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></li>
+        </ul>
       </div>
     </div>
     <div class="wrap footer-bottom">

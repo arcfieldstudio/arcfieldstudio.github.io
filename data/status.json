@@ -42,19 +42,9 @@
       "phase_seit": "2026-11-28",
       "beschreibung": "Rundenbasiertes Android-Taktikspiel mit 5 handgebauten Schlachtfeldern, Kampagne und freiem Skirmish, lokalem Spielstand und ohne Werbung oder Tracking.",
       "link": "iron-grid-tactics.html",
+      "link_en": "iron-grid-tactics-en.html",
       "cta": "Projekt & Closed Beta →",
-      "notiz": "v1.1.0 · Closed Test · 0/12 Play-Opt-ins · 14 Tage erforderlich"
-    },
-    {
-      "id": "normwerk",
-      "name": "NORMWERK",
-      "bereich": "Normwerk",
-      "phase": "live",
-      "phase_seit": "2026-11-28",
-      "beschreibung": "Clientseitige Web-Werkzeuge für Architektur, CAD und 3D-Druck: DIN-Normrechner, GeoJSON→DXF, parametrische STL-Teile, CAD-Aufräumen und STL-Crop/Repair.",
-      "link": "https://normwerk.arcfield.studio/",
-      "cta": "Web-App starten →",
-      "notiz": "V1.3/m15 · 100 % lokal"
+      "notiz": "v1.1.0 · Android · 0/12 Play-Opt-ins · 14 Tage erforderlich"
     },
     {
       "id": "circuit-atlas",
@@ -64,8 +54,45 @@
       "phase_seit": "2026-12-01",
       "beschreibung": "Android-Motorsport-Teammanager mit Saison, 3D-Rennen, Reifenstrategie, Boxenstopps und Wetterradar.",
       "link": "circuit-atlas.html",
+      "link_en": "circuit-atlas-en.html",
       "cta": "Projekt & Closed-Test-Anmeldung →",
-      "notiz": "v1.0.1 · Closed Test aktiv · Play-Opt-in-Link freigeschaltet · 0/12 Opt-ins"
+      "notiz": "v1.0.1 · Android · Closed Test aktiv · 0/12 Opt-ins"
+    },
+    {
+      "id": "normwerk",
+      "name": "NORMWERK",
+      "bereich": "Normwerk",
+      "phase": "live",
+      "phase_seit": "2026-11-28",
+      "beschreibung": "16 lokale Browser-Werkzeuge für Architektur, CAD/DXF/SVG, STL-Repair & Splitter, 3D-Präsentation, Farbpalette und DIN-Normen — 100 % lokal ohne Upload.",
+      "link": "https://normwerk.arcfield.studio/",
+      "link_en": "https://normwerk.arcfield.studio/",
+      "cta": "normwerk.arcfield.studio →",
+      "notiz": "V1.4 · 16 Werkzeuge · 100 % lokal"
+    },
+    {
+      "id": "portfolio",
+      "name": "PORTFOLIO",
+      "bereich": "Architektur",
+      "phase": "live",
+      "phase_seit": "2026-12-01",
+      "beschreibung": "Kuratierte Architektur-Entwürfe, Rhino-Modellierung, Raumstudien und Topografie auf einer eigenen Subdomain.",
+      "link": "https://portfolio.arcfield.studio/",
+      "link_en": "https://portfolio.arcfield.studio/",
+      "cta": "portfolio.arcfield.studio →",
+      "notiz": "Architektur & Raumstudien"
+    },
+    {
+      "id": "horizons",
+      "name": "FACTUAL HORIZONS",
+      "bereich": "Publikation",
+      "phase": "live",
+      "phase_seit": "2026-12-01",
+      "beschreibung": "Zweisprachige Publikation für evidenzbasierte Artikel, Recherchen und Reiseberichte (First Principles, DE/EN).",
+      "link": "https://horizons.arcfield.studio/",
+      "link_en": "https://horizons.arcfield.studio/index-en.html",
+      "cta": "horizons.arcfield.studio →",
+      "notiz": "DE / EN · First Principles"
     }
   ]
 }
