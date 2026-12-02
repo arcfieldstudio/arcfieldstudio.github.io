@@ -226,14 +226,27 @@
   function renderStatusStrip(projekte) {
     var strip = document.getElementById('status-strip-items');
     if (!strip || !Array.isArray(projekte)) return;
-    strip.innerHTML = projekte.map(function (p) {
+    var lastGroup = '';
+    var parts = [];
+    for (var i = 0; i < projekte.length; i++) {
+      var p = projekte[i];
+      var group = p.bereich === 'Arcfield Studio' ? 'games' : 'platforms';
+      if (lastGroup && group !== lastGroup) {
+        parts.push('<span class="status-divider" aria-hidden="true"></span>');
+      }
+      lastGroup = group;
       var name = String(p.name || '');
-      var link = String(p.link || '').trim();
+      var rawLink = language === 'en' && p.link_en ? p.link_en : p.link;
+      var link = String(rawLink || '').trim();
+      if (language === 'en' && !p.link_en && /^[a-z0-9-]+\.html$/i.test(link) && !/-en\.html$/i.test(link)) {
+        link = link.replace(/\.html$/i, '-en.html');
+      }
       var titleHtml = link && !isPlaceholder(link)
         ? '<a href="' + esc(link) + '" style="color:inherit;text-decoration:none;"><strong>' + esc(name) + '</strong></a>'
         : '<strong>' + esc(name) + '</strong>';
-      return '<span class="status-item">' + titleHtml + ' ' + renderPill(p.phase) + '</span>';
-    }).join('');
+      parts.push('<span class="status-item">' + titleHtml + ' ' + renderPill(p.phase) + '</span>');
+    }
+    strip.innerHTML = parts.join('');
   }
 
   function renderBetaProgress(beta) {

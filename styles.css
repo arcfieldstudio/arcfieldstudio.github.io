@@ -245,7 +245,7 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 1.5rem;
+  gap: 0.25rem 1.2rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -255,11 +255,12 @@ a:hover {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 450;
   color: var(--ink-2);
   text-decoration: none;
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-links a:hover,
@@ -568,12 +569,11 @@ a:hover {
 }
 
 .stage-card[data-world="igt"] { --stage-accent: var(--world-igt); --stage-soft: var(--world-igt-soft); }
-.stage-card[data-world="nw"]  { --stage-accent: var(--world-nw);  --stage-soft: var(--world-nw-soft); }
 .stage-card[data-world="ca"]  { --stage-accent: var(--world-ca);  --stage-soft: var(--world-ca-soft); }
 
 .stage-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-bottom: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.5);
 }
@@ -753,6 +753,11 @@ a:hover {
   padding: clamp(3rem, 6vw, 5rem) 0;
 }
 
+.bento-section--platforms {
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.38);
+}
+
 .section-bar {
   display: flex;
   flex-wrap: wrap;
@@ -809,11 +814,19 @@ a:hover {
   background: var(--paper-pure);
 }
 
+.games-grid .bento-tile--igt       { grid-column: span 6; --tile-accent: var(--world-igt); }
+.games-grid .bento-tile--ca        { grid-column: span 6; --tile-accent: var(--world-ca); }
+.platforms-grid .bento-tile--nw        { grid-column: span 4; --tile-accent: var(--world-nw); }
+.platforms-grid .bento-tile--portfolio { grid-column: span 4; --tile-accent: #475569; }
+.platforms-grid .bento-tile--horizons  { grid-column: span 4; --tile-accent: #0F172A; }
+
 .bento-tile--igt  { grid-column: span 6; --tile-accent: var(--world-igt); }
-.bento-tile--nw   { grid-column: span 6; --tile-accent: var(--world-nw); }
+.bento-tile--nw   { grid-column: span 4; --tile-accent: var(--world-nw); }
 .bento-tile--ca   { grid-column: span 6; --tile-accent: var(--world-ca); }
-.bento-tile--arch { grid-column: span 3; --tile-accent: #475569; }
-.bento-tile--jour { grid-column: span 3; --tile-accent: var(--ink); }
+.bento-tile--portfolio,
+.bento-tile--arch { grid-column: span 4; --tile-accent: #475569; }
+.bento-tile--horizons,
+.bento-tile--jour { grid-column: span 4; --tile-accent: #0F172A; }
 
 .bento-tile::before {
   content: "";
@@ -957,7 +970,8 @@ a:hover {
 
 /* ======================== SLIM LIVE STATUS STRIP ========================== */
 .status-strip-wrap {
-  padding: 0 0 clamp(3rem, 5vw, 4.5rem);
+  padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--line);
 }
 
 .status-strip {
@@ -978,7 +992,13 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.5rem;
+  gap: 0.75rem 1.25rem;
+}
+
+.status-divider {
+  width: 1px;
+  height: 1.15rem;
+  background: var(--line-strong);
 }
 
 .status-item {
@@ -1397,7 +1417,7 @@ a:hover {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-columns: 1.15fr 1fr 1fr 1fr;
   gap: 2rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid var(--line);
@@ -1469,14 +1489,22 @@ a:hover {
     grid-template-columns: 1fr;
   }
 
+  .games-grid .bento-tile--igt,
+  .games-grid .bento-tile--ca,
+  .platforms-grid .bento-tile--nw,
+  .platforms-grid .bento-tile--portfolio,
+  .platforms-grid .bento-tile--horizons,
   .bento-tile--igt,
   .bento-tile--nw,
-  .bento-tile--ca { grid-column: span 12; }
-  .bento-tile--arch { grid-column: span 6; }
+  .bento-tile--ca,
+  .bento-tile--portfolio,
+  .bento-tile--horizons,
+  .bento-tile--arch,
   .bento-tile--jour { grid-column: span 12; }
 
   .gallery-grid,
-  .feature-grid {
+  .feature-grid,
+  .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1484,9 +1512,16 @@ a:hover {
 @media (max-width: 767px) {
   .wrap { width: min(100% - 32px, var(--max)); }
 
+  .games-grid .bento-tile--igt,
+  .games-grid .bento-tile--ca,
+  .platforms-grid .bento-tile--nw,
+  .platforms-grid .bento-tile--portfolio,
+  .platforms-grid .bento-tile--horizons,
   .bento-tile--ca,
   .bento-tile--arch,
   .bento-tile--jour { grid-column: span 12; }
+
+  .status-divider { display: none; }
 
   .gallery-grid,
   .feature-grid,

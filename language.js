@@ -6,11 +6,13 @@
   var defaultPages = {
     'index.html': 'index-en.html',
     'iron-grid-tactics.html': 'iron-grid-tactics-en.html',
+    'circuit-atlas.html': 'circuit-atlas-en.html',
     'impressum.html': 'impressum-en.html'
   };
   var englishPages = {
     'index-en.html': 'index.html',
     'iron-grid-tactics-en.html': 'iron-grid-tactics.html',
+    'circuit-atlas-en.html': 'circuit-atlas.html',
     'impressum-en.html': 'impressum.html'
   };
   var requested = new URLSearchParams(window.location.search).get('lang');
@@ -49,7 +51,7 @@
     return;
   }
 
-  if (file === 'index.html' || file === 'iron-grid-tactics.html' || file === 'impressum.html') {
+  if (defaultPages[file]) {
     if (language === 'en') {
       window.location.replace(defaultPages[file] + window.location.search + window.location.hash);
       return;
