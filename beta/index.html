@@ -1,143 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f4">
-  <title>Arcfield Beta — Iron Grid Tactics &amp; Circuit Atlas</title>
-  <meta name="description" content="Choose your game and sign up for the Android closed beta of Iron Grid Tactics or Circuit Atlas.">
-  <link rel="canonical" href="https://arcfield.studio/beta/">
-  <link rel="alternate" hreflang="en" href="https://arcfield.studio/beta/">
-  <link rel="alternate" hreflang="de" href="https://arcfield.studio/beta/?lang=de">
-  <link rel="alternate" hreflang="fr" href="https://arcfield.studio/beta/?lang=fr">
-  <link rel="alternate" hreflang="es" href="https://arcfield.studio/beta/?lang=es">
-  <link rel="alternate" hreflang="hi" href="https://arcfield.studio/beta/?lang=hi">
-  <link rel="alternate" hreflang="zh-Hans" href="https://arcfield.studio/beta/?lang=zh">
-  <link rel="alternate" hreflang="ja" href="https://arcfield.studio/beta/?lang=ja">
-  <link rel="alternate" hreflang="x-default" href="https://arcfield.studio/beta/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Arcfield Studio">
-  <meta property="og:title" content="Two Android games. One beta sign-up.">
-  <meta property="og:description" content="Iron Grid Tactics or Circuit Atlas: choose a game, enter your Google Play address and join the closed test.">
-  <meta property="og:url" content="https://arcfield.studio/beta/">
-  <meta property="og:image" content="https://arcfield.studio/gametest/iron-grid-tactics.jpg">
-  <meta property="og:image:alt" content="Iron Grid Tactics — tactical 3D battlefield">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Two Android games. One beta sign-up.">
-  <meta name="twitter:description" content="Choose Iron Grid Tactics or Circuit Atlas and sign up directly.">
-  <meta name="twitter:image" content="https://arcfield.studio/gametest/iron-grid-tactics.jpg">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="beta.css">
-  <script src="../app.js" defer></script>
-  <script src="beta.js" defer></script>
+  <meta http-equiv="refresh" content="0;url=../alpha/">
+  <link rel="canonical" href="https://arcfield.studio/alpha/">
+  <title>Arcfield Alpha</title>
+  <script>
+    (function () {
+      var target = new URL('../alpha/', window.location.href);
+      target.search = window.location.search;
+      target.hash = window.location.hash;
+      window.location.replace(target.href);
+    }());
+  </script>
 </head>
-<body class="beta-hub">
-  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="../index-en.html" aria-label="Arcfield — Home" data-i18n-aria-label="brandLabel" data-i18n-href="homeHref">
-        <img class="brand-logo" src="../assets/arcfield-logo.svg" alt="" width="24" height="24" aria-hidden="true">
-        <span>Arcfield</span>
-      </a>
-      <nav aria-label="Main navigation" data-i18n-aria-label="navLabel">
-        <ul class="nav-links">
-          <li><a href="../iron-grid-tactics-en.html" data-i18n-href="igtHref">Iron Grid Tactics</a></li>
-          <li><a href="../circuit-atlas-en.html" data-i18n-href="caHref">Circuit Atlas</a></li>
-          <li><a class="nav-cta" href="#beta-form" data-i18n="navSignup">Sign up ↓</a></li>
-          <li class="beta-hub-language-wrap">
-            <label class="sr-only" for="beta-language" data-i18n="languageLabel">Choose language</label>
-            <select id="beta-language" class="beta-hub-language" aria-label="Choose language" data-i18n-aria-label="languageLabel">
-              <option value="en">English</option>
-              <option value="de">Deutsch</option>
-              <option value="fr">Français</option>
-              <option value="es">Español</option>
-              <option value="hi">हिन्दी</option>
-              <option value="zh">中文</option>
-              <option value="ja">日本語</option>
-            </select>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="wrap beta-hub-main">
-    <div class="beta-hub-content">
-      <section class="beta-hub-intro" aria-labelledby="beta-hub-title">
-        <h1 id="beta-hub-title"><span data-i18n="headlineFirst">Two games.</span><br><em data-i18n="headlineSecond">One sign-up.</em></h1>
-        <p data-i18n="intro">Choose an Android game and enter your Google Play Gmail address. The invitation arrives by email.</p>
-      </section>
-
-      <section class="beta-hub-games" aria-label="The games" data-i18n-aria-label="gamesLabel">
-        <article class="beta-hub-game">
-          <a class="beta-hub-image" href="../iron-grid-tactics-en.html" data-i18n-href="igtHref">
-            <img src="../gametest/iron-grid-tactics.jpg" alt="Iron Grid Tactics: tactical 3D battlefield with tanks and a river" data-i18n-alt="igtAlt" width="2000" height="1125">
-          </a>
-          <div class="beta-hub-game-copy">
-            <p class="beta-hub-game-type" data-i18n="igtType">Turn-based 3D tactics</p>
-            <h2>Iron Grid Tactics</h2>
-            <p data-i18n="igtDescription">Five battlefields, a campaign and free skirmish. Play offline.</p>
-            <a href="../iron-grid-tactics-en.html" data-i18n-href="igtHref"><span data-i18n="gameInfo">Explore the game</span> <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="beta-hub-game">
-          <a class="beta-hub-image" href="../circuit-atlas-en.html" data-i18n-href="caHref">
-            <img src="../gametest/circuit-atlas.jpg" alt="Circuit Atlas: 3D race track with several cars" data-i18n-alt="caAlt" width="2000" height="1125">
-          </a>
-          <div class="beta-hub-game-copy">
-            <p class="beta-hub-game-type" data-i18n="caType">Motorsport team manager</p>
-            <h2>Circuit Atlas</h2>
-            <p data-i18n="caDescription">A racing season with 3D races, tyre strategy and weather.</p>
-            <a href="../circuit-atlas-en.html" data-i18n-href="caHref"><span data-i18n="gameInfo">Explore the game</span> <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-      </section>
-
-      <section class="beta-hub-signup" aria-labelledby="beta-signup-title">
-        <h2 id="beta-signup-title" data-i18n="formTitle">Join the beta</h2>
-        <p data-i18n="formIntro">Participation is free. Once approved, you’ll receive the Google Play link by email.</p>
-        <form id="beta-form" class="beta-form">
-          <input type="hidden" name="access_key" value="669e6ee3-7eea-47da-9ecd-73e93f398837">
-          <input type="hidden" name="subject" value="Arcfield Studio — Closed beta sign-up" data-i18n-value="formSubject">
-          <input type="hidden" name="from_name" value="Arcfield Studio Beta Form">
-          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-
-          <div class="field">
-            <label for="beta-game"><span data-i18n="gameField">Which game would you like to test?</span> <span class="req" aria-hidden="true">*</span></label>
-            <select id="beta-game" name="game" required>
-              <option value="" selected disabled data-i18n="gamePlaceholder">Choose a game</option>
-              <option value="IRON GRID TACTICS">Iron Grid Tactics</option>
-              <option value="CIRCUIT ATLAS">Circuit Atlas</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="beta-email"><span data-i18n="emailField">Google Play Gmail address</span> <span class="req" aria-hidden="true">*</span></label>
-            <input id="beta-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@gmail.com">
-          </div>
-
-          <div class="field checkbox-field">
-            <input id="beta-consent" name="consent" type="checkbox" required>
-            <label for="beta-consent"><span data-i18n="consentPrefix">I agree to the processing of my email address and game choice for beta invitations, as described in the </span><a href="../privacy.html#privacy-en" data-i18n="privacyLink" data-i18n-href="privacyHref">English privacy policy</a><span data-i18n="consentSuffix">.</span> <span class="req" aria-hidden="true">*</span></label>
-          </div>
-
-          <button class="btn btn-accent btn-full" type="submit" disabled><span data-i18n="submitButton">Send sign-up</span> →</button>
-          <p class="form-status" id="beta-status" aria-live="polite"></p>
-          <p class="sr-only" id="beta-live" role="status" aria-live="polite" aria-atomic="true"></p>
-          <noscript><p class="field-hint">Enable JavaScript to sign up, or <a href="mailto:hello@arcfield.studio">email us directly</a>.</p></noscript>
-        </form>
-        <p class="beta-hub-note"><span data-i18n="playNote">This form does not enrol you in the Google Play test. After receiving an invitation, you must opt in through Google Play.</span><span class="beta-hub-data-note" data-i18n="consentHint">You may withdraw consent by email at any time; data will be deleted no later than 30 days after the test ends.</span></p>
-      </section>
-    </div>
-  </main>
-
-  <footer class="beta-hub-footer">
-    <div class="wrap">
-      <a href="../privacy.html#privacy-en" data-i18n="footerPrivacy" data-i18n-href="privacyHref">Privacy</a>
-      <a href="../impressum-en.html" data-i18n="footerImprint" data-i18n-href="imprintHref">Imprint</a>
-      <span>Arcfield Studio</span>
-    </div>
-  </footer>
+<body>
+  <p>Weiter zu <a href="../alpha/">Arcfield Alpha</a>.</p>
 </body>
 </html>

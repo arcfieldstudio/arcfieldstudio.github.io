@@ -3,8 +3,8 @@
 
   var messages = {
     en: {
-      title: 'Arcfield Beta — Iron Grid Tactics & Circuit Atlas',
-      description: 'Choose your game and sign up for the Android closed beta of Iron Grid Tactics or Circuit Atlas.',
+      title: 'Arcfield Alpha — Iron Grid Tactics & Circuit Atlas',
+      description: 'Choose your game and sign up for the Android closed alpha of Iron Grid Tactics or Circuit Atlas.',
       skipLink: 'Skip to content',
       brandLabel: 'Arcfield — Home',
       navLabel: 'Main navigation',
@@ -21,14 +21,14 @@
       caType: 'Motorsport team manager',
       caDescription: 'A racing season with 3D races, tyre strategy and weather.',
       gameInfo: 'Explore the game',
-      formTitle: 'Join the beta',
+      formTitle: 'Join the alpha',
       formIntro: 'Free to join. The invitation arrives by email after approval.',
-      formSubject: 'Arcfield Studio — Closed beta sign-up',
+      formSubject: 'Arcfield Studio — Closed alpha sign-up',
       gameField: 'Which game would you like to test?',
       gamePlaceholder: 'Choose a game',
       emailField: 'Google Play Gmail address',
       emailHint: 'Use the address linked to your Google Play account.',
-      consentPrefix: 'I consent to using my email and game choice for beta invitations. See the ',
+      consentPrefix: 'I consent to using my email and game choice for alpha invitations. See the ',
       privacyLink: 'English privacy policy',
       consentSuffix: '.',
       consentHint: 'You may withdraw consent by email at any time; data will be deleted no later than 30 days after the test ends.',
@@ -43,8 +43,8 @@
       imprintHref: '../impressum-en.html'
     },
     de: {
-      title: 'Arcfield Beta — Iron Grid Tactics & Circuit Atlas',
-      description: 'Wähle dein Spiel und melde dich für die Android-Closed-Beta von Iron Grid Tactics oder Circuit Atlas an.',
+      title: 'Arcfield Alpha — Iron Grid Tactics & Circuit Atlas',
+      description: 'Wähle dein Spiel und melde dich für die Android-Closed-Alpha von Iron Grid Tactics oder Circuit Atlas an.',
       skipLink: 'Zum Inhalt springen',
       brandLabel: 'Arcfield — Startseite',
       navLabel: 'Hauptnavigation',
@@ -61,14 +61,14 @@
       caType: 'Motorsport-Teammanager',
       caDescription: 'Eine Rennsaison mit 3D-Rennen, Reifenstrategie und Wetter.',
       gameInfo: 'Spiel ansehen',
-      formTitle: 'Beta testen',
+      formTitle: 'Alpha testen',
       formIntro: 'Kostenlos. Der Einladungslink kommt nach Freigabe per E-Mail.',
-      formSubject: 'Arcfield Studio — Closed-Beta-Anmeldung',
+      formSubject: 'Arcfield Studio — Closed-Alpha-Anmeldung',
       gameField: 'Welches Spiel möchtest du testen?',
       gamePlaceholder: 'Spiel auswählen',
       emailField: 'Google-Play-Gmail-Adresse',
       emailHint: 'Nutze die Adresse, die mit deinem Google-Play-Konto verknüpft ist.',
-      consentPrefix: 'Ich stimme zu, dass E-Mail und Spielauswahl für Beta-Einladungen genutzt werden. Siehe ',
+      consentPrefix: 'Ich stimme zu, dass E-Mail und Spielauswahl für Alpha-Einladungen genutzt werden. Siehe ',
       privacyLink: 'Datenschutzerklärung',
       consentSuffix: '.',
       consentHint: 'Widerruf jederzeit per E-Mail; Löschung spätestens 30 Tage nach Ende des Tests.',
@@ -83,8 +83,8 @@
       imprintHref: '../impressum.html'
     },
     fr: {
-      title: 'Arcfield Beta — Iron Grid Tactics et Circuit Atlas',
-      description: 'Choisissez un jeu et inscrivez-vous à la bêta fermée Android de Iron Grid Tactics ou Circuit Atlas.',
+      title: 'Arcfield Alpha — Iron Grid Tactics et Circuit Atlas',
+      description: 'Choisissez un jeu et inscrivez-vous au test Alpha Android de Iron Grid Tactics ou Circuit Atlas.',
       skipLink: 'Aller au contenu',
       brandLabel: 'Arcfield — Accueil',
       navLabel: 'Navigation principale',
@@ -101,14 +101,14 @@
       caType: 'Gestion d’équipe de sport automobile',
       caDescription: 'Une saison de course avec courses 3D, stratégie des pneus et météo.',
       gameInfo: 'Découvrir le jeu',
-      formTitle: 'Rejoindre la bêta',
+      formTitle: 'Rejoindre l’Alpha',
       formIntro: 'Gratuit. Invitation par e-mail après validation.',
-      formSubject: 'Arcfield Studio — Inscription à la bêta fermée',
+      formSubject: 'Arcfield Studio — Inscription Alpha',
       gameField: 'Quel jeu souhaitez-vous tester ?',
       gamePlaceholder: 'Choisir un jeu',
       emailField: 'Adresse Gmail Google Play',
       emailHint: 'Utilisez l’adresse liée à votre compte Google Play.',
-      consentPrefix: 'J’accepte l’utilisation de mon e-mail et du jeu choisi pour les invitations bêta. Voir la ',
+      consentPrefix: 'J’accepte l’utilisation de mon e-mail et du jeu choisi pour les invitations Alpha. Voir la ',
       privacyLink: 'politique de confidentialité (en anglais)',
       consentSuffix: '.',
       consentHint: 'Vous pouvez retirer votre consentement par e-mail à tout moment. Les données seront supprimées au plus tard 30 jours après la fin du test.',
@@ -123,8 +123,8 @@
       imprintHref: '../impressum-en.html'
     },
     es: {
-      title: 'Arcfield Beta — Iron Grid Tactics y Circuit Atlas',
-      description: 'Elige un juego y apúntate a la beta cerrada para Android de Iron Grid Tactics o Circuit Atlas.',
+      title: 'Arcfield Alpha — Iron Grid Tactics y Circuit Atlas',
+      description: 'Elige un juego y apúntate a la alpha cerrada para Android de Iron Grid Tactics o Circuit Atlas.',
       skipLink: 'Saltar al contenido',
       brandLabel: 'Arcfield — Inicio',
       navLabel: 'Navegación principal',
@@ -141,14 +141,14 @@
       caType: 'Gestión de equipo de automovilismo',
       caDescription: 'Una temporada de carreras con pruebas 3D, estrategia de neumáticos y clima.',
       gameInfo: 'Descubrir el juego',
-      formTitle: 'Únete a la beta',
+      formTitle: 'Únete a la alpha',
       formIntro: 'Gratis. Invitación por correo tras la aprobación.',
-      formSubject: 'Arcfield Studio — Inscripción a la beta cerrada',
+      formSubject: 'Arcfield Studio — Inscripción a la alpha cerrada',
       gameField: '¿Qué juego quieres probar?',
       gamePlaceholder: 'Elige un juego',
       emailField: 'Gmail de Google Play',
       emailHint: 'Usa la dirección vinculada a tu cuenta de Google Play.',
-      consentPrefix: 'Acepto usar mi correo y el juego elegido para las invitaciones beta. Consulta la ',
+      consentPrefix: 'Acepto usar mi correo y el juego elegido para las invitaciones alpha. Consulta la ',
       privacyLink: 'política de privacidad (en inglés)',
       consentSuffix: '.',
       consentHint: 'Puedes retirar tu consentimiento por correo en cualquier momento. Los datos se eliminarán como máximo 30 días después de que termine la prueba.',
@@ -163,8 +163,8 @@
       imprintHref: '../impressum-en.html'
     },
     hi: {
-      title: 'Arcfield Beta — Iron Grid Tactics और Circuit Atlas',
-      description: 'Iron Grid Tactics या Circuit Atlas की Android क्लोज़्ड बीटा के लिए गेम चुनें और साइन अप करें।',
+      title: 'Arcfield Alpha — Iron Grid Tactics और Circuit Atlas',
+      description: 'Iron Grid Tactics या Circuit Atlas के Android Alpha टेस्ट के लिए गेम चुनें और साइन अप करें।',
       skipLink: 'मुख्य सामग्री पर जाएँ',
       brandLabel: 'Arcfield — होम',
       navLabel: 'मुख्य नेविगेशन',
@@ -181,14 +181,14 @@
       caType: 'मोटरस्पोर्ट टीम मैनेजर',
       caDescription: '3D रेस, टायर रणनीति और मौसम के साथ पूरा रेसिंग सीज़न।',
       gameInfo: 'गेम की जानकारी',
-      formTitle: 'बीटा में शामिल हों',
+      formTitle: 'Alpha में शामिल हों',
       formIntro: 'भागीदारी मुफ़्त। मंज़ूरी के बाद ईमेल से निमंत्रण।',
-      formSubject: 'Arcfield Studio — क्लोज़्ड बीटा साइन-अप',
+      formSubject: 'Arcfield Studio — Alpha साइन-अप',
       gameField: 'आप कौन-सा गेम टेस्ट करना चाहेंगे?',
       gamePlaceholder: 'गेम चुनें',
       emailField: 'Google Play Gmail पता',
       emailHint: 'अपने Google Play खाते से जुड़ा पता इस्तेमाल करें।',
-      consentPrefix: 'मैं बीटा निमंत्रण के लिए ईमेल और चुने गए गेम के उपयोग से सहमत हूँ। पढ़ें ',
+      consentPrefix: 'मैं Alpha निमंत्रण के लिए ईमेल और चुने गए गेम के उपयोग से सहमत हूँ। पढ़ें ',
       privacyLink: 'अंग्रेज़ी गोपनीयता नीति',
       consentSuffix: ' में है।',
       consentHint: 'आप ईमेल से कभी भी सहमति वापस ले सकते हैं। टेस्ट समाप्त होने के 30 दिनों के भीतर डेटा हटा दिया जाएगा।',
@@ -203,8 +203,8 @@
       imprintHref: '../impressum-en.html'
     },
     zh: {
-      title: 'Arcfield Beta — Iron Grid Tactics 与 Circuit Atlas',
-      description: '选择游戏并报名参加 Iron Grid Tactics 或 Circuit Atlas 的 Android 封闭测试。',
+      title: 'Arcfield Alpha — Iron Grid Tactics 与 Circuit Atlas',
+      description: '选择游戏并报名参加 Iron Grid Tactics 或 Circuit Atlas 的 Android Alpha 测试。',
       skipLink: '跳转到正文',
       brandLabel: 'Arcfield — 首页',
       navLabel: '主导航',
@@ -221,14 +221,14 @@
       caType: '赛车团队管理游戏',
       caDescription: '完整赛季，包含 3D 比赛、轮胎策略和天气变化。',
       gameInfo: '了解游戏',
-      formTitle: '报名参加测试',
+      formTitle: '报名参加 Alpha 测试',
       formIntro: '免费参加。通过审核后将收到邮件邀请。',
-      formSubject: 'Arcfield Studio — 封闭测试报名',
+      formSubject: 'Arcfield Studio — Alpha 测试报名',
       gameField: '您想测试哪款游戏？',
       gamePlaceholder: '选择游戏',
       emailField: 'Google Play Gmail 地址',
       emailHint: '请使用与 Google Play 账号关联的地址。',
-      consentPrefix: '我同意使用我的电子邮件和所选游戏信息发送测试邀请。请参阅',
+      consentPrefix: '我同意使用我的电子邮件和所选游戏信息发送 Alpha 测试邀请。请参阅',
       privacyLink: '英文隐私政策',
       consentSuffix: '。',
       consentHint: '您可随时通过电子邮件撤回同意。测试结束后最迟 30 天内删除数据。',
@@ -243,8 +243,8 @@
       imprintHref: '../impressum-en.html'
     },
     ja: {
-      title: 'Arcfield Beta — Iron Grid Tactics・Circuit Atlas',
-      description: 'Iron Grid Tactics または Circuit Atlas の Android クローズドベータに参加登録できます。',
+      title: 'Arcfield Alpha — Iron Grid Tactics・Circuit Atlas',
+      description: 'Iron Grid Tactics または Circuit Atlas の Android Alpha テストに参加登録できます。',
       skipLink: '本文へ移動',
       brandLabel: 'Arcfield — ホーム',
       navLabel: 'メインナビゲーション',
@@ -261,14 +261,14 @@
       caType: 'モータースポーツ・チーム運営',
       caDescription: '3Dレース、タイヤ戦略、天候を含むレーシングシーズン。',
       gameInfo: 'ゲームの詳細',
-      formTitle: 'ベータに参加する',
+      formTitle: 'Alpha テストに参加する',
       formIntro: '参加無料。承認後に招待メールをお送りします。',
-      formSubject: 'Arcfield Studio — クローズドベータ参加登録',
+      formSubject: 'Arcfield Studio — Alpha テスト参加登録',
       gameField: 'テストしたいゲームを選んでください',
       gamePlaceholder: 'ゲームを選択',
       emailField: 'Google Play の Gmail アドレス',
       emailHint: 'Google Play アカウントに登録したアドレスを入力してください。',
-      consentPrefix: 'ベータ招待のためメールアドレスと選択したゲーム情報を利用することに同意します。詳細は',
+      consentPrefix: 'Alpha テストの招待のためメールアドレスと選択したゲーム情報を利用することに同意します。詳細は',
       privacyLink: '英語のプライバシーポリシー',
       consentSuffix: 'をご確認ください。',
       consentHint: '同意はメールでいつでも撤回できます。テスト終了後、遅くとも30日以内にデータを削除します。',
@@ -284,7 +284,7 @@
     }
   };
 
-  var select = document.getElementById('beta-language');
+  var select = document.getElementById('alpha-language');
   if (!select) return;
 
   function applyLanguage(code, updateUrl) {
@@ -318,7 +318,7 @@
     });
 
     try {
-      localStorage.setItem('arcfield-beta-language', code);
+      localStorage.setItem('arcfield-alpha-language', code);
     } catch (error) {
       // The selected language remains active for this page view.
     }
@@ -336,7 +336,7 @@
   var requested = params.get('lang');
   var stored = '';
   try {
-    stored = localStorage.getItem('arcfield-beta-language') || '';
+    stored = localStorage.getItem('arcfield-alpha-language') || localStorage.getItem('arcfield-beta-language') || '';
   } catch (error) {
     stored = '';
   }

@@ -1,5 +1,5 @@
 /*
- * Arcfield Studio & Werk — Interaktive Topografie, Projekt-Bühne, Live-Status & Beta-Formular.
+ * Arcfield Studio & Werk — Interaktive Topografie, Projekt-Bühne, Live-Status & Alpha-Formular.
  * Reines Vanilla JS, keine externen Abhängigkeiten, 60fps & prefers-reduced-motion-sicher.
  */
 (function () {
@@ -11,8 +11,8 @@
       'konzept': 'Konzept',
       'prototyp': 'Prototyp',
       'alpha': 'Alpha',
-      'closed-beta': 'Closed Beta',
-      'closed-beta-pending': 'Closed-Test-Anmeldung',
+      'closed-beta': 'Alpha-Test',
+      'closed-beta-pending': 'Alpha-Test-Anmeldung',
       'store-release': 'Store-Release',
       'live': 'Live (Web)'
     },
@@ -20,8 +20,8 @@
       'konzept': 'Concept',
       'prototyp': 'Prototype',
       'alpha': 'Alpha',
-      'closed-beta': 'Closed beta',
-      'closed-beta-pending': 'Closed-test sign-up',
+      'closed-beta': 'Alpha test',
+      'closed-beta-pending': 'Alpha sign-up',
       'store-release': 'Store release',
       'live': 'Live (web)'
     }
@@ -44,7 +44,7 @@
       email: 'Bitte gib deine gültige Google-Play-Gmail-Adresse an.',
       consent: 'Bitte bestätige die Einwilligung gemäß Datenschutzerklärung.',
       sending: 'Anfrage wird gesendet …',
-      success: 'Anfrage erfasst. Der Beta-Link kommt per E-Mail von hello@arcfield.studio.',
+      success: 'Anfrage erfasst. Die Alpha-Einladung kommt per E-Mail von hello@arcfield.studio.',
       error: 'Fehler beim Senden',
       fallback: '. Alternativ gern direkt an hello@arcfield.studio schreiben.',
       rejected: 'Übermittlung abgelehnt'
@@ -54,7 +54,7 @@
       email: 'Enter the valid Gmail address linked to your Google Play account.',
       consent: 'Please confirm your consent as described in the privacy policy.',
       sending: 'Sending your request …',
-      success: 'Request received. The beta link will be sent by hello@arcfield.studio.',
+      success: 'Request received. The Alpha invitation will be sent by hello@arcfield.studio.',
       error: 'Unable to send your request',
       fallback: '. You can also email hello@arcfield.studio directly.',
       rejected: 'Submission rejected'
@@ -64,7 +64,7 @@
       email: 'Saisissez une adresse Gmail valide liée à votre compte Google Play.',
       consent: 'Veuillez confirmer votre consentement conformément à la politique de confidentialité.',
       sending: 'Envoi de votre demande…',
-      success: 'Demande reçue. Le lien bêta sera envoyé par hello@arcfield.studio.',
+      success: 'Demande reçue. L’invitation Alpha sera envoyée par hello@arcfield.studio.',
       error: 'Échec de l’envoi',
       fallback: '. Vous pouvez aussi écrire directement à hello@arcfield.studio.',
       rejected: 'Demande refusée'
@@ -74,7 +74,7 @@
       email: 'Introduce un Gmail válido vinculado a tu cuenta de Google Play.',
       consent: 'Confirma tu consentimiento según la política de privacidad.',
       sending: 'Enviando tu solicitud…',
-      success: 'Solicitud recibida. hello@arcfield.studio te enviará el enlace de la beta.',
+      success: 'Solicitud recibida. hello@arcfield.studio te enviará la invitación Alpha.',
       error: 'No se pudo enviar la solicitud',
       fallback: '. También puedes escribir directamente a hello@arcfield.studio.',
       rejected: 'Solicitud rechazada'
@@ -84,7 +84,7 @@
       email: 'अपने Google Play खाते से जुड़ा मान्य Gmail पता दर्ज करें।',
       consent: 'कृपया गोपनीयता नीति के अनुसार अपनी सहमति की पुष्टि करें।',
       sending: 'आपका अनुरोध भेजा जा रहा है…',
-      success: 'अनुरोध मिल गया। बीटा लिंक hello@arcfield.studio से ईमेल किया जाएगा।',
+      success: 'अनुरोध मिल गया। Alpha निमंत्रण hello@arcfield.studio से ईमेल किया जाएगा।',
       error: 'अनुरोध भेजा नहीं जा सका',
       fallback: '. आप सीधे hello@arcfield.studio पर ईमेल भी कर सकते हैं।',
       rejected: 'अनुरोध अस्वीकार किया गया'
@@ -104,11 +104,21 @@
       email: 'Google Play アカウントに登録した有効な Gmail アドレスを入力してください。',
       consent: 'プライバシーポリシーに基づく同意を確認してください。',
       sending: '参加登録を送信しています…',
-      success: '参加登録を受け付けました。ベータリンクを hello@arcfield.studio からメールでお送りします。',
+      success: '参加登録を受け付けました。Alpha テストの招待を hello@arcfield.studio からメールでお送りします。',
       error: '送信できませんでした',
       fallback: '。hello@arcfield.studio へ直接メールすることもできます。',
       rejected: '参加登録が拒否されました'
     }
+  };
+
+  var ALPHA_SUCCESS_MESSAGES = {
+    de: 'Anfrage erfasst. Die Alpha-Einladung kommt per E-Mail von hello@arcfield.studio.',
+    en: 'Request received. The Alpha invitation will be sent by hello@arcfield.studio.',
+    fr: 'Demande reçue. L’invitation Alpha sera envoyée par hello@arcfield.studio.',
+    es: 'Solicitud recibida. hello@arcfield.studio te enviará la invitación Alpha.',
+    hi: 'अनुरोध मिल गया। Alpha निमंत्रण hello@arcfield.studio से ईमेल किया जाएगा।',
+    zh: '已收到报名。Alpha 测试邀请将由 hello@arcfield.studio 通过电子邮件发送。',
+    ja: '参加登録を受け付けました。Alpha テストの招待を hello@arcfield.studio からメールでお送りします。'
   };
 
   document.addEventListener('arcfield:language-change', function (event) {
@@ -369,12 +379,12 @@
 
   /* ===================== 4. WEB3FORMS BETA SIGNUP ========================= */
   function initBetaForm() {
-    var form = document.getElementById('beta-form');
-    var statusEl = document.getElementById('beta-status');
+    var form = document.getElementById('beta-form') || document.getElementById('alpha-form');
+    var statusEl = document.getElementById('beta-status') || document.getElementById('alpha-status');
     if (!form || !statusEl) return;
 
     var submit = form.querySelector('button[type="submit"]');
-    var liveEl = document.getElementById('beta-live');
+    var liveEl = document.getElementById('beta-live') || document.getElementById('alpha-live');
     var keyField = form.querySelector('[name="access_key"]');
     var key = keyField ? String(keyField.value || '').trim() : '';
     var active = !!key && key !== 'YOUR_ACCESS_KEY_HERE' && !/PLATZHALTER|TODO/i.test(key);
@@ -430,7 +440,10 @@
           .then(function (result) {
             if (result && result.success === false) throw new Error(result.message || FORM_MESSAGES[language].rejected);
             form.reset();
-            message(FORM_MESSAGES[language].success, 'success');
+            var successMessage = document.body.classList.contains('alpha-hub')
+              ? ALPHA_SUCCESS_MESSAGES[language]
+              : FORM_MESSAGES[language].success;
+            message(successMessage || FORM_MESSAGES[language].success, 'success');
           })
           .catch(function (error) {
             var detail = error && error.message ? ' (' + error.message + ')' : '';
