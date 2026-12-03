@@ -58,8 +58,64 @@
       error: 'Unable to send your request',
       fallback: '. You can also email hello@arcfield.studio directly.',
       rejected: 'Submission rejected'
+    },
+    fr: {
+      inactive: 'Le formulaire d’inscription n’est pas encore disponible.',
+      email: 'Saisissez une adresse Gmail valide liée à votre compte Google Play.',
+      consent: 'Veuillez confirmer votre consentement conformément à la politique de confidentialité.',
+      sending: 'Envoi de votre demande…',
+      success: 'Demande reçue. Le lien bêta sera envoyé par hello@arcfield.studio.',
+      error: 'Échec de l’envoi',
+      fallback: '. Vous pouvez aussi écrire directement à hello@arcfield.studio.',
+      rejected: 'Demande refusée'
+    },
+    es: {
+      inactive: 'El formulario de inscripción aún no está disponible.',
+      email: 'Introduce un Gmail válido vinculado a tu cuenta de Google Play.',
+      consent: 'Confirma tu consentimiento según la política de privacidad.',
+      sending: 'Enviando tu solicitud…',
+      success: 'Solicitud recibida. hello@arcfield.studio te enviará el enlace de la beta.',
+      error: 'No se pudo enviar la solicitud',
+      fallback: '. También puedes escribir directamente a hello@arcfield.studio.',
+      rejected: 'Solicitud rechazada'
+    },
+    hi: {
+      inactive: 'साइन-अप फ़ॉर्म अभी उपलब्ध नहीं है।',
+      email: 'अपने Google Play खाते से जुड़ा मान्य Gmail पता दर्ज करें।',
+      consent: 'कृपया गोपनीयता नीति के अनुसार अपनी सहमति की पुष्टि करें।',
+      sending: 'आपका अनुरोध भेजा जा रहा है…',
+      success: 'अनुरोध मिल गया। बीटा लिंक hello@arcfield.studio से ईमेल किया जाएगा।',
+      error: 'अनुरोध भेजा नहीं जा सका',
+      fallback: '. आप सीधे hello@arcfield.studio पर ईमेल भी कर सकते हैं।',
+      rejected: 'अनुरोध अस्वीकार किया गया'
+    },
+    zh: {
+      inactive: '报名表暂不可用。',
+      email: '请输入与 Google Play 账号关联的有效 Gmail 地址。',
+      consent: '请确认您已阅读并同意隐私政策。',
+      sending: '正在发送报名信息…',
+      success: '已收到报名。测试链接将由 hello@arcfield.studio 通过电子邮件发送。',
+      error: '报名发送失败',
+      fallback: '。您也可以直接发送邮件至 hello@arcfield.studio。',
+      rejected: '报名未通过'
+    },
+    ja: {
+      inactive: '参加登録フォームは現在ご利用いただけません。',
+      email: 'Google Play アカウントに登録した有効な Gmail アドレスを入力してください。',
+      consent: 'プライバシーポリシーに基づく同意を確認してください。',
+      sending: '参加登録を送信しています…',
+      success: '参加登録を受け付けました。ベータリンクを hello@arcfield.studio からメールでお送りします。',
+      error: '送信できませんでした',
+      fallback: '。hello@arcfield.studio へ直接メールすることもできます。',
+      rejected: '参加登録が拒否されました'
     }
   };
+
+  document.addEventListener('arcfield:language-change', function (event) {
+    if (event.detail && Object.prototype.hasOwnProperty.call(FORM_MESSAGES, event.detail)) {
+      language = event.detail;
+    }
+  });
 
   function esc(value) {
     return String(value == null ? '' : value)

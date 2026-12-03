@@ -12,7 +12,8 @@ Statischer Portfolio-Hub und Google-Play-Closed-Beta-Auftritt für **Arcfield St
 | **Geschäfts-E-Mail** | `hello@arcfield.studio` (Zoho Mail Free) | Aktiver Kontakt auf allen Seiten |
 | **Hosting** | GitHub Pages (`arcfieldstudio/arcfieldstudio.github.io`, Branch `main`) | `CNAME` enthält `arcfield.studio`; *Enforce HTTPS* aktivieren |
 | **Beta-Formular** | Web3Forms (`https://api.web3forms.com/submit`) | Öffentlicher Form-Key: `669e6ee3-7eea-47da-9ecd-73e93f398837` |
-| **Kurz-URLs Betas** | https://arcfield.studio/gametest/ und https://arcfield.studio/circuit-atlas-beta/ | Sprachabhängige Links zu beiden Anmeldeseiten |
+| **Kurz-URL für beide Betas** | https://arcfield.studio/beta/ | Spiel wählen, Informationen zu beiden Spielen und direkt sichtbares Anmeldeformular |
+| **Bisherige Beta-Kurz-URLs** | https://arcfield.studio/gametest/ und https://arcfield.studio/circuit-atlas-beta/ | Bestehende spielbezogene Links bleiben verfügbar |
 | **Datenschutz-URL** | `https://arcfield.studio/privacy.html` | Verlinkt in Play Console und direkt im Hauptmenü von *Iron Grid Tactics* |
 | **Normwerk Web-App** | `https://normwerk.arcfield.studio/` | Eigenes GitHub-Pages-Repo `arcfieldstudio/normwerk` (`normwerk/dist` inkl. `CNAME`) |
 | **Android-Paket (IGT)** | com.local.irongridtactics · v1.1.0 · versionCode 7 | Google-Play-Closed-Test |
@@ -27,6 +28,7 @@ Statischer Portfolio-Hub und Google-Play-Closed-Beta-Auftritt für **Arcfield St
 - `assets/igt-v1.1/current-fortress.png` und `current-industrial-siege.png` — aktuelle Gameplay-Aufnahmen direkt aus dem laufenden Spiel-Build; ältere Werbegrafiken werden nicht als aktueller Spielstand verwendet.
 - `assets/circuit-atlas/weekend-briefing.png`, `race-diorama.png` und `weather-radar.png` — direkte Android-Screenshots aus Version 1.0.1 ohne nachträgliche Text-Overlays.
 - `gametest/index.html` — Sprachabhängige Kurz-URL-Weiterleitung zur Closed-Beta-Anmeldung.
+- `beta/index.html` / `beta/beta.js` — Englische Standardansicht und Sprachumschalter für Deutsch, Französisch, Spanisch, Hindi, Mandarin und Japanisch; gemeinsame Spielauswahl, Infoseiten und sichtbares Web3Forms-Anmeldeformular.
 - `normwerk/` — Gebaute statische Web-App von Normwerk (M1–M7: DIN-Normrechner, GeoJSON→CAD, 3D-Druck-STL, CAD-Aufräumen, STL-Crop/Repair).
 - `privacy.html` — Zweisprachige Datenschutzerklärung (DE / EN) für *Iron Grid Tactics*, *Circuit Atlas*, Beta-Anmeldung (Web3Forms) und GitHub Pages.
 - `impressum.html` / `impressum-en.html` — Deutsches Impressum gemäß § 5 DDG und englische Übersetzung.
