@@ -1,0 +1,282 @@
+.beta-hub .site-header {
+  position: relative;
+}
+
+.beta-hub-language {
+  min-height: 36px;
+  padding: 0.35rem 1.8rem 0.35rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper-pure);
+  color: var(--ink);
+  font: 500 0.8rem var(--sans);
+}
+
+.beta-hub-language:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.beta-hub-main {
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.beta-hub-intro {
+  max-width: 760px;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.beta-hub-intro h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+.beta-hub-intro h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.beta-hub-intro > p {
+  max-width: 54ch;
+  margin: 1.1rem 0 0;
+  color: var(--ink-2);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+}
+
+.beta-hub-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.8fr);
+  grid-template-areas:
+    "intro signup"
+    "games signup";
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.beta-hub-intro {
+  grid-area: intro;
+}
+
+.beta-hub-games {
+  grid-area: games;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.beta-hub-game {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.85fr) minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  background: var(--paper-pure);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.beta-hub-image {
+  display: block;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.beta-hub-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 205px;
+  object-fit: contain;
+}
+
+.beta-hub-game-copy {
+  align-self: center;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.beta-hub-game-type {
+  margin: 0 0 0.4rem;
+  color: var(--ink-3);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.beta-hub-game-copy h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.beta-hub-game-copy > p:not(.beta-hub-game-type) {
+  margin: 0.55rem 0 0.8rem;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.beta-hub-game-copy > a {
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.beta-hub-signup {
+  grid-area: signup;
+  position: sticky;
+  top: 1.25rem;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  background: var(--paper-pure);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.beta-hub-signup > h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+}
+
+.beta-hub-signup > p:not(.beta-hub-note) {
+  margin: 0.4rem 0 1.25rem;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.beta-hub-signup .beta-form h3 {
+  display: none;
+}
+
+.beta-hub-signup .field {
+  margin-bottom: 0.9rem;
+}
+
+.beta-hub-signup .field-hint {
+  font-size: 0.76rem;
+}
+
+.beta-hub-signup .checkbox-field label {
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.beta-hub-signup .checkbox-field .field-hint {
+  line-height: 1.4;
+}
+
+.beta-hub-signup .btn-full {
+  min-height: 48px;
+}
+
+.beta-hub-note {
+  margin: 1rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.beta-hub-data-note {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.beta-hub-footer {
+  border-top: 1px solid var(--line);
+}
+
+.beta-hub-footer > .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  min-height: 4rem;
+  color: var(--ink-3);
+  font-size: 0.82rem;
+}
+
+.beta-hub-footer > .wrap > span {
+  margin-left: auto;
+}
+
+.beta-hub-footer a {
+  color: inherit;
+}
+
+@media (max-width: 767px) {
+  .beta-hub-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "signup"
+      "games";
+  }
+
+  .beta-hub .nav-links > li:nth-child(-n+3) {
+    display: none;
+  }
+
+  .beta-hub-main {
+    padding-top: 1rem;
+  }
+
+  .beta-hub-intro {
+    margin-bottom: 1rem;
+  }
+
+  .beta-hub-signup {
+    position: static;
+    padding: 1rem;
+  }
+
+  .beta-hub-signup > p:not(.beta-hub-note) {
+    margin-bottom: 0.75rem;
+  }
+
+  .beta-hub-signup .field {
+    margin-bottom: 0.65rem;
+  }
+
+  .beta-hub-signup .checkbox-field label {
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .beta-hub-game {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+
+  .beta-hub-image img {
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 479px) {
+  .beta-hub-main {
+    width: min(100% - 32px, var(--max));
+  }
+
+  .beta-hub-game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beta-hub-image img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .beta-hub-game-copy {
+    padding: 1rem;
+  }
+}
