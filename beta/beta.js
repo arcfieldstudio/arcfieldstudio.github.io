@@ -70,7 +70,7 @@
       emailHint: 'Nutze die Adresse, die mit deinem Google-Play-Konto verknüpft ist.',
       consentPrefix: 'Ich stimme zu, dass E-Mail und Spielauswahl für Beta-Einladungen genutzt werden. Siehe ',
       privacyLink: 'Datenschutzerklärung',
-      consentSuffix: ' beschrieben.',
+      consentSuffix: '.',
       consentHint: 'Widerruf jederzeit per E-Mail; Löschung spätestens 30 Tage nach Ende des Tests.',
       submitButton: 'Anmeldung senden',
       playNote: 'Die Formularanmeldung allein ist noch kein Google-Play-Opt-in. Nach der Einladung musst du dem Test im Play Store beitreten.',
