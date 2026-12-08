@@ -354,8 +354,67 @@
     }
   }
 
+  function renderBentoBetas(betas) {
+    if (!betas || typeof betas !== 'object') return;
+    var map = [
+      { key: 'iron-grid-tactics', prefix: 'bento-igt' },
+      { key: 'circuit-atlas', prefix: 'bento-ca' }
+    ];
+    for (var i = 0; i < map.length; i++) {
+      var b = betas[map[i].key];
+      if (!b) continue;
+      var cur = Number(b.tester_aktuell) || 0;
+      var min = Number(b.tester_ziel_min) || 12;
+      var pct = Math.max(0, Math.min(100, Math.round((cur / min) * 100)));
+      var countEl = document.getElementById(map[i].prefix + '-count');
+      if (countEl) {
+        countEl.textContent = language === 'en'
+          ? cur + ' / ' + min + ' Testers'
+          : cur + ' / ' + min + ' Tester';
+      }
+      var barEl = document.getElementById(map[i].prefix + '-bar');
+      if (barEl) barEl.style.width = pct + '%';
+      var badgeEl = document.getElementById(map[i].prefix + '-badge');
+      if (badgeEl && (b.status || b.status_en)) {
+        badgeEl.textContent = language === 'en'
+          ? String(b.status_en || b.status)
+          : String(b.status || '');
+      }
+    }
+  }
+
+  function initBentoFilters() {
+    var grid = document.getElementById('workbench-bento');
+    var bar = document.querySelector('.wb-filters');
+    if (!grid || !bar) return;
+    var buttons = bar.querySelectorAll('[data-bento-filter]');
+    var cards = grid.querySelectorAll('[data-bento-cat]');
+
+    function applyFilter(cat) {
+      var isAll = !cat || cat === 'all';
+      grid.classList.toggle('is-filtered', !isAll);
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-bento-filter') === (isAll ? 'all' : cat)));
+      }
+      for (var j = 0; j < cards.length; j++) {
+        var cardCat = cards[j].getAttribute('data-bento-cat') || '';
+        cards[j].hidden = !isAll && cardCat.split(/\s+/).indexOf(cat) === -1;
+      }
+    }
+
+    for (var k = 0; k < buttons.length; k++) {
+      buttons[k].addEventListener('click', function () {
+        applyFilter(this.getAttribute('data-bento-filter'));
+      });
+    }
+  }
+
   function loadStatus() {
-    var needsStatus = document.getElementById('status-strip-items') || document.getElementById('beta-tester-value') || document.getElementById('play-optin-cta');
+    var needsStatus = document.getElementById('status-strip-items') ||
+      document.getElementById('beta-tester-value') ||
+      document.getElementById('play-optin-cta') ||
+      document.getElementById('bento-igt-count') ||
+      document.getElementById('bento-ca-count');
     if (!needsStatus) return;
 
     try {
@@ -365,6 +424,7 @@
           if (!data) return;
           updateStand(data.stand);
           if (Array.isArray(data.projekte)) renderStatusStrip(data.projekte);
+          if (data.betas) renderBentoBetas(data.betas);
           var betaKey = document.body && document.body.getAttribute('data-beta-key');
           var betaData = betaKey && data.betas && data.betas[betaKey] ? data.betas[betaKey] : data.beta;
           if (betaData) renderBetaProgress(betaData);
@@ -481,6 +541,7 @@
   function init() {
     initTopoCanvas();
     initHeroStage();
+    initBentoFilters();
     initReveal();
     loadStatus();
     initBetaForm();

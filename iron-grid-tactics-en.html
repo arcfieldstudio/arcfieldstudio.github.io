@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IRON GRID TACTICS — Project &amp; Google Play Alpha test · Arcfield Studio</title>
   <meta name="description" content="Explore Iron Grid Tactics v1.1.0, a turn-based Android tactics game with five handcrafted battlefields, campaign and Skirmish. Sign up for the 14-day Google Play Alpha test.">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://arcfield.studio/iron-grid-tactics-en.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Arcfield Studio">
@@ -14,6 +14,7 @@
   <meta property="og:url" content="https://arcfield.studio/iron-grid-tactics-en.html">
   <meta property="og:image" content="https://arcfield.studio/assets/igt-v1.1/current-fortress.png">
   <meta name="twitter:card" content="summary_large_image">
+  <script src="theme.js"></script>
   <script src="language.js"></script>
   <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-var-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,26 +24,40 @@
 <body id="top" class="page-igt" data-beta-key="iron-grid-tactics">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header wb-header">
     <div class="wrap nav">
-      <a class="brand" href="index-en.html" aria-label="Arcfield Studio — Home">
+      <a class="brand-stack" href="index-en.html" aria-label="Arcfield Studio — Home">
         <img class="brand-logo" src="assets/arcfield-logo.svg" alt="" width="24" height="24" aria-hidden="true">
-        <span>Arcfield</span>
+        <span class="brand-stack-text">
+          <span>ARCFIELD</span>
+          <span>STUDIO</span>
+        </span>
       </a>
       <nav aria-label="Main navigation">
-        <ul class="nav-links">
-          <li><a href="index-en.html#games">Games</a></li>
-          <li><a href="iron-grid-tactics-en.html" aria-current="page">Iron Grid Tactics</a></li>
-          <li><a href="https://normwerk.arcfield.studio/">Normwerk</a></li>
-          <li><a href="https://portfolio.arcfield.studio/">Portfolio</a></li>
-          <li><a href="https://horizons.arcfield.studio/">Horizons</a></li>
-          <li><a class="nav-cta" href="#beta-anmeldung">Join the Alpha →</a></li>
-          <li class="lang-switch-nav" aria-label="Choose language">
-            <a href="iron-grid-tactics.html" data-language-choice="de" lang="de">DE</a>
-            <a href="iron-grid-tactics-en.html" data-language-choice="en" lang="en" aria-current="page">EN</a>
-          </li>
+        <ul class="wb-nav-center">
+          <li><a href="index-en.html">Overview</a></li>
+          <li><a href="https://normwerk.arcfield.studio/">Tools (Normwerk)</a></li>
+          <li><a href="https://portfolio.arcfield.studio/en.html">Projects (Portfolio)</a></li>
+          <li><a href="wallpaper/index.html">Downloads &amp; Assets</a></li>
+          <li><a href="https://horizons.arcfield.studio/index-en.html">Horizons</a></li>
         </ul>
       </nav>
+      <div class="wb-nav-right">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search ecosystem (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <div class="lang-inline" aria-label="Choose language">
+          <a href="iron-grid-tactics.html" data-language-choice="de" lang="de">DE</a>
+          <span aria-hidden="true">/</span>
+          <a href="iron-grid-tactics-en.html" data-language-choice="en" lang="en" aria-current="page">EN</a>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -367,5 +382,6 @@
   </footer>
 
   <script src="app.js" defer></script>
+  <script src="search.js" defer></script>
 </body>
 </html>

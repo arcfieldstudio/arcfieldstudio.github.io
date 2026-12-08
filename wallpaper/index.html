@@ -3,193 +3,168 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wallpaper &amp; Windows-Icon-Sets — Arcfield Studio</title>
-  <meta name="description" content="Kuratierte Vorschau der vier Arcfield-Desktop-Stile: Brutalist, Cosmic Silver, Observatory und Obsidian – inklusive Windows-Icon-Sets und Cursor.">
-  <meta name="color-scheme" content="light">
+  <title>Wallpapers &amp; Windows-Icon-Sets — Arcfield Studio</title>
+  <meta name="description" content="Kuratierte Vorschau der vier Arcfield-Desktop-Stile für Windows 11: Brutalist, Cosmic Silver, Observatory und Obsidian — inklusive technischer Windows-Icon-Sets und Cursor.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://arcfield.studio/wallpaper/">
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../assets/arcfield-logo.svg" type="image/svg+xml">
   <style>
-    .wp-section { padding: clamp(2.5rem, 5vw, 4rem) 0; }
-    .wp-section--bordered { border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.38); }
-    .wp-overview { margin: 0; }
-    .wp-overview img {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-    }
-    .wp-overview figcaption {
-      margin-top: 0.7rem;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
-      color: var(--ink-3);
-    }
-    .wp-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-    .wp-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-      padding: 1rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      background: var(--glass-strong);
-      box-shadow: var(--shadow-xs);
-    }
-    .wp-card img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-    }
-    .wp-card h3 { margin: 0; font-size: 1.05rem; letter-spacing: -0.02em; }
-    .wp-card p { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); }
-    .wp-index { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--ink-3); }
-    .wp-note { margin-top: 1.5rem; }
-    .wp-note p { margin: 0; }
-    @media (max-width: 767px) {
-      .wp-grid { grid-template-columns: 1fr; }
-    }
+    .wp-page { padding: clamp(1.5rem, 3vw, 2.4rem) 0 clamp(2.5rem, 5vw, 4rem); }
+    .wp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+    .wp-head h1 { margin: 0.25rem 0 0; font-size: clamp(1.75rem, 3.2vw, 2.4rem); font-weight: 660; letter-spacing: -0.03em; line-height: 1.1; }
+    .wp-head p { margin: 0.45rem 0 0; max-width: 60ch; color: var(--ink-2); font-size: 0.94rem; }
+    .wp-overview { margin: 0 0 1.4rem; padding: 1.1rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; box-shadow: var(--shadow-xs); }
+    .wp-overview img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #0D1117; }
+    .wp-overview figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-top: 0.7rem; font-family: var(--mono); font-size: 0.74rem; color: var(--ink-3); }
+    .wp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-bottom: 1.4rem; }
+    .wp-card { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.1rem; border: 1px solid var(--card-border); border-radius: 14px; background: var(--card-bg); box-shadow: var(--shadow-xs); }
+    .wp-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; background: #0D1117; }
+    .wp-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .wp-card h2 { margin: 0; font-size: 1.04rem; font-weight: 640; letter-spacing: -0.015em; }
+    .wp-card p { margin: 0; font-size: 0.87rem; line-height: 1.55; color: var(--ink-2); }
+    .wp-icons-card { padding: 1.25rem; border: 1px solid var(--card-border); border-radius: 14px; background: var(--card-bg); box-shadow: var(--shadow-xs); }
+    .wp-icons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.7rem; margin-top: 1rem; }
+    .wp-icon-tile { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 0.65rem 0.4rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); text-align: center; }
+    .wp-icon-tile img { width: 44px; height: 44px; }
+    .wp-icon-tile span { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-2); }
+    @media (max-width: 767px) { .wp-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-  <header class="site-header">
+  <header class="site-header wb-header">
     <div class="wrap nav">
-      <a class="brand" href="../index.html" aria-label="Arcfield — Startseite">
+      <a class="brand-stack" href="../index.html" aria-label="Arcfield Studio — Startseite">
         <img class="brand-logo" src="../assets/arcfield-logo.svg" alt="" width="24" height="24" aria-hidden="true">
-        <span>Arcfield</span>
+        <span class="brand-stack-text">
+          <span>ARCFIELD</span>
+          <span>STUDIO</span>
+        </span>
       </a>
-      <nav aria-label="Seitennavigation">
-        <ul class="nav-links">
-          <li><a href="../index.html#projekte">Alle Projekte</a></li>
-          <li><a href="#stile">Stile</a></li>
-          <li><a href="../privacy.html">Datenschutz</a></li>
-          <li><a href="../impressum.html">Impressum</a></li>
+
+      <nav aria-label="Hauptnavigation">
+        <ul class="wb-nav-center">
+          <li><a href="../index.html">Übersicht</a></li>
+          <li><a href="https://normwerk.arcfield.studio/">Tools (Normwerk)</a></li>
+          <li><a href="https://portfolio.arcfield.studio/">Projekte (Portfolio)</a></li>
+          <li><a href="index.html" aria-current="page">Downloads &amp; Assets</a></li>
+          <li><a href="https://horizons.arcfield.studio/">Horizons</a></li>
         </ul>
       </nav>
+
+      <div class="wb-nav-right">
+        <button class="search-trigger" type="button" data-search-open aria-label="Ökosystem durchsuchen (Strg+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          <span>Suche</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Zum dunklen Design wechseln">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero-stage hero-compact" aria-labelledby="hero-title">
-      <div class="wrap">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Arcfield Studio · Design</p>
-        <h1 id="hero-title" class="hero-title">Wallpaper &amp; Windows-Icon-Sets</h1>
-        <p class="hero-claim">Vier Stile. Ein ruhiger Desktop.</p>
-        <p class="hero-lead">
-          Eine kuratierte Vorschau der monochrome Desktop-Suite für Windows 11: Wallpaper, passende Windows-Icon-Sets und Cursor gehören zu jedem Stil.
-          Diese Seite zeigt die Gestaltung – Downloads sind aktuell nur lokal verfügbar.
-        </p>
-        <div class="cta-group">
-          <a class="btn btn-primary" href="#stile">Die vier Stile ansehen ↓</a>
-          <a class="btn btn-glass" href="../index.html#projekte">Zurück zu den Projekten →</a>
+  <main id="main" class="wp-page">
+    <div class="wrap">
+      <div class="wp-head">
+        <div>
+          <span class="wb-pill">Windows 11 · 0 % Autostart · 100 % reversibel</span>
+          <h1>Wallpapers &amp; Windows-Icon-Sets</h1>
+          <p>Vier monochrome Desktop-Stile (Brutalist, Cosmic Silver, Observatory &amp; Obsidian) mit 21 technischen App-Icons (45°-Fasen, 1px-Haarlinien) und 14 Multi-DPI-Architektur-Cursorn.</p>
         </div>
+        <a class="wb-btn" href="../index.html">← Zur Übersicht</a>
       </div>
-    </section>
 
-    <section class="wp-section" aria-labelledby="uebersicht-title">
-      <div class="wrap">
-        <div class="section-bar">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>01 · Überblick</p>
-            <h2 id="uebersicht-title">Alle Stile im <em>Vergleich</em></h2>
+      <figure class="wp-overview">
+        <img src="../assets/wallpaper/overview.webp" alt="Übersicht der vier Desktop-Stile: Brutalist, Cosmic Silver, Observatory und Obsidian" width="1440" height="810" fetchpriority="high" decoding="async">
+        <figcaption>
+          <span>Übersicht aller vier Stile · Windows 11 Desktop-Suite</span>
+          <span>1080p / 1440p / 4K · ICO + SVG + CUR</span>
+        </figcaption>
+      </figure>
+
+      <section class="wp-grid" id="stile" aria-label="Die vier Desktop-Stile">
+        <article class="wp-card">
+          <img src="../assets/wallpaper/brutalist-mockup.webp" alt="Desktop-Mockup des Stils Brutalist" width="1280" height="720" loading="lazy" decoding="async">
+          <div class="wp-card-head">
+            <h2>01 · Brutalist</h2>
+            <span class="wb-pill">6 Motive · 21 Icons</span>
           </div>
-          <p class="section-sub">Die Übersichtsgrafik zeigt die vier Varianten nebeneinander – von architektonischem Brutalismus bis zu zurückhaltendem Obsidian.</p>
-        </div>
-        <figure class="wp-overview">
-          <img src="../assets/wallpaper/overview.png" alt="Übersicht der vier Desktop-Stile: Brutalist, Cosmic Silver, Observatory und Obsidian" loading="lazy">
-          <figcaption>Übersicht aller vier Stile · Desktop-Mockups 1920 × 1080</figcaption>
-        </figure>
-      </div>
-    </section>
+          <p>Architektur-Brutalismus in Schwarz/Weiß: Monolith, 3D-Topografie, Lichtschacht &amp; LiDAR — kombiniert mit technischen Kachel-Icons und CAD-Cursorn.</p>
+        </article>
 
-    <section class="wp-section wp-section--bordered" id="stile" aria-labelledby="stile-title">
-      <div class="wrap">
-        <div class="section-bar">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>02 · Die Sammlung</p>
-            <h2 id="stile-title">Vier <em>Charaktere</em></h2>
+        <article class="wp-card">
+          <img src="../assets/wallpaper/cosmic-silver-mockup.webp" alt="Desktop-Mockup des Stils Cosmic Silver" width="1280" height="720" loading="lazy" decoding="async">
+          <div class="wp-card-head">
+            <h2>02 · Cosmic Silver</h2>
+            <span class="wb-pill">Deep Space · Silber-Icons</span>
           </div>
-          <p class="section-sub">Jeder Stil bündelt Hintergrundbilder, Windows-Icons und passende Mauszeiger zu einem konsistenten System.</p>
+          <p>Monochrome Deep-Space-Fotografie kombiniert mit freigestellten Silber-Icons für einen ruhigen, kontraststarken Arbeitsplatz.</p>
+        </article>
+
+        <article class="wp-card">
+          <img src="../assets/wallpaper/observatory-mockup.webp" alt="Desktop-Mockup des Stils Observatory" width="1280" height="720" loading="lazy" decoding="async">
+          <div class="wp-card-head">
+            <h2>03 · Observatory</h2>
+            <span class="wb-pill">Black Paper · CAD-Linien</span>
+          </div>
+          <p>Sternwarte und dunkles Zeichenpapier mit präzisen CAD-Linien-Icons — technisch, aufgeräumt und augenschonend.</p>
+        </article>
+
+        <article class="wp-card">
+          <img src="../assets/wallpaper/obsidian-mockup.webp" alt="Desktop-Mockup des Stils Obsidian" width="1280" height="720" loading="lazy" decoding="async">
+          <div class="wp-card-head">
+            <h2>04 · Obsidian</h2>
+            <span class="wb-pill">98 % S/W · Champagner-Akzent</span>
+          </div>
+          <p>Tiefschwarze Taskleiste und Fenstertitel mit feinem Sternen-Champagner-Akzent für aktive Schalter und Fokus-Indikatoren.</p>
+        </article>
+      </section>
+
+      <section class="wp-icons-card" id="icons" aria-labelledby="icons-title">
+        <div class="wb-card-head">
+          <h2 id="icons-title" class="wb-card-title">Brutalist Windows-Icon-Set <span class="wb-tag">[Auszug · 12 von 21 SVG/ICO]</span></h2>
+          <span class="wb-pill">Multi-Res .ICO &amp; Vektor-SVG</span>
         </div>
-
-        <div class="wp-grid">
-          <article class="wp-card">
-            <img src="../assets/wallpaper/brutalist-mockup.png" alt="Desktop-Mockup des Stils Brutalist" loading="lazy">
-            <span class="wp-index">01 · Brutalist</span>
-            <h3>Brutalist</h3>
-            <p>Architektur-Brutalismus in Schwarz/Weiß: Monolith, 3D-Topografie und Lichtschacht – mit technischen Icons und Architektur-Cursorn.</p>
-          </article>
-
-          <article class="wp-card">
-            <img src="../assets/wallpaper/cosmic-silver-mockup.png" alt="Desktop-Mockup des Stils Cosmic Silver" loading="lazy">
-            <span class="wp-index">02 · Cosmic Silver</span>
-            <h3>Cosmic Silver</h3>
-            <p>Deep-Space-Fotografie in Schwarz/Weiß, kombiniert mit freigestellten Silber-Icons für einen klaren, kühlen Desktop.</p>
-          </article>
-
-          <article class="wp-card">
-            <img src="../assets/wallpaper/observatory-mockup.png" alt="Desktop-Mockup des Stils Observatory" loading="lazy">
-            <span class="wp-index">03 · Observatory</span>
-            <h3>Observatory</h3>
-            <p>Sternwarte und Black Paper mit feinen CAD-Linien-Icons – zurückhaltend, technisch und hochkontrastig.</p>
-          </article>
-
-          <article class="wp-card">
-            <img src="../assets/wallpaper/obsidian-mockup.png" alt="Desktop-Mockup des Stils Obsidian" loading="lazy">
-            <span class="wp-index">04 · Obsidian</span>
-            <h3>Obsidian</h3>
-            <p>98 % Schwarz/Weiß mit einem dezenten Sternen-Champagner-Akzent für Taskleiste, Fenster und Cursor.</p>
-          </article>
+        <p class="wb-card-desc" style="margin-top:0.4rem;">Jedes Icon besitzt 45°-Fasen, 1px-Haarlinien-Raster und klare Silhouetten für CAD-, 3D- und System-Verknüpfungen. Öffentliche ZIP-Pakete folgen.</p>
+        <div class="wp-icons-grid">
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/pc.svg" alt="PC Icon" width="44" height="44" loading="lazy"><span>Dieser PC</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/rhino.svg" alt="Rhino Icon" width="44" height="44" loading="lazy"><span>Rhino 3D</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/blender.svg" alt="Blender Icon" width="44" height="44" loading="lazy"><span>Blender</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/archicad.svg" alt="Archicad Icon" width="44" height="44" loading="lazy"><span>Archicad</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/folder.svg" alt="Ordner Icon" width="44" height="44" loading="lazy"><span>Ordner</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/browser.svg" alt="Browser Icon" width="44" height="44" loading="lazy"><span>Browser</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/git.svg" alt="Git Icon" width="44" height="44" loading="lazy"><span>Git</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/chip.svg" alt="Chip Icon" width="44" height="44" loading="lazy"><span>Hardware</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/disk.svg" alt="Laufwerk Icon" width="44" height="44" loading="lazy"><span>Laufwerk</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/settings.svg" alt="Einstellungen Icon" width="44" height="44" loading="lazy"><span>System</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/crosshair.svg" alt="CAD Fadenkreuz Icon" width="44" height="44" loading="lazy"><span>CAD</span></div>
+          <div class="wp-icon-tile"><img src="../assets/wallpaper/icons/bin.svg" alt="Papierkorb Icon" width="44" height="44" loading="lazy"><span>Papierkorb</span></div>
         </div>
-
-        <div class="notice wp-note">
-          <p><strong>Hinweis:</strong> Windows-Icon-Sets und Cursor sind Teil der vier Stile. Downloads sind aktuell ausschließlich lokal unter <code>04 code\wallpaper</code> verfügbar; auf dieser Seite gibt es bewusst keine Download-Links.</p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-col">
-        <p class="footer-title">Studio / Betreiber</p>
-        <p>Arcfield Studio · Arcfield Werk<br>Deutschland</p>
-      </div>
-      <div class="footer-col">
-        <p class="footer-title">Projekte</p>
-        <ul class="footer-links">
-          <li><a href="../index.html#projekte">Alle Projekte</a></li>
-          <li><a href="../index.html#wallpaper">Wallpaper &amp; Icon-Sets</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-title">Rechtliches</p>
-        <ul class="footer-links">
-          <li><a href="../privacy.html">Datenschutz</a></li>
-          <li><a href="../impressum.html">Impressum</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-title">Kontakt</p>
-        <ul class="footer-links">
-          <li><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
-      <p>© 2026 Arcfield Studio · Arcfield Werk</p>
-      <p class="mono">Kuratierte Vorschau · keine Downloads</p>
+  <footer class="wb-footer">
+    <div class="wrap wb-footer-inner">
+      <div class="wb-footer-status">ARCFIELD.STUDIO · WALLPAPERS &amp; ICON SETS · KURATIERTE VORSCHAU</div>
+      <nav class="wb-footer-links" aria-label="Rechtliches und Navigation">
+        <a href="../index.html">Übersicht</a>
+        <a href="../privacy.html">Datenschutz</a>
+        <a href="../impressum.html">Impressum</a>
+        <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a>
+      </nav>
     </div>
   </footer>
+
+  <script src="../search.js" data-search-index="../data/search-index.json" defer></script>
 </body>
 </html>

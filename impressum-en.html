@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Imprint — Arcfield Studio</title>
   <meta name="description" content="Imprint for the websites operated by Arcfield Studio / Arcfield Werk.">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
   <script src="language.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="assets/arcfield-logo.svg" type="image/svg+xml">
@@ -13,22 +14,34 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header wb-header">
     <div class="wrap nav">
-      <a class="brand" href="index-en.html" aria-label="Arcfield Studio — Home"><img class="brand-logo" src="assets/arcfield-logo.svg" alt="" width="24" height="24" aria-hidden="true"><span>Arcfield</span></a>
+      <a class="brand-stack" href="index-en.html" aria-label="Arcfield Studio — Home"><img class="brand-logo" src="assets/arcfield-logo.svg" alt="" width="24" height="24" aria-hidden="true"><span class="brand-stack-text"><span>ARCFIELD</span><span>STUDIO</span></span></a>
       <nav aria-label="Main navigation">
-        <ul class="nav-links">
-          <li><a href="index-en.html#games">Games</a></li>
-          <li><a href="https://normwerk.arcfield.studio/">Normwerk</a></li>
-          <li><a href="https://portfolio.arcfield.studio/">Portfolio</a></li>
-          <li><a href="https://horizons.arcfield.studio/">Horizons</a></li>
-          <li><a href="privacy.html#en">Privacy</a></li>
-          <li class="lang-switch-nav" aria-label="Choose language">
-            <a href="impressum.html" data-language-choice="de" lang="de">DE</a>
-            <a href="impressum-en.html" data-language-choice="en" lang="en" aria-current="page">EN</a>
-          </li>
+        <ul class="wb-nav-center">
+          <li><a href="index-en.html">Overview</a></li>
+          <li><a href="https://normwerk.arcfield.studio/">Tools (Normwerk)</a></li>
+          <li><a href="https://portfolio.arcfield.studio/en.html">Projects (Portfolio)</a></li>
+          <li><a href="wallpaper/index.html">Downloads &amp; Assets</a></li>
+          <li><a href="https://horizons.arcfield.studio/index-en.html">Horizons</a></li>
         </ul>
       </nav>
+      <div class="wb-nav-right">
+        <button class="search-trigger" type="button" data-search-open aria-label="Search ecosystem (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <div class="lang-inline" aria-label="Choose language">
+          <a href="impressum.html" data-language-choice="de" lang="de">DE</a>
+          <span aria-hidden="true">/</span>
+          <a href="impressum-en.html" data-language-choice="en" lang="en" aria-current="page">EN</a>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -118,5 +131,6 @@
       <p class="mono">Information as of: 2026-12-01</p>
     </div>
   </footer>
+  <script src="search.js" defer></script>
 </body>
 </html>
