@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pocket-core-v4';
+const CACHE_NAME = 'pocket-core-v5';
 
 function scopeUrl(path) {
   return new URL(path, self.location.href).href;

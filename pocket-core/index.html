@@ -7,6 +7,20 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <meta name="theme-color" content="#EDE5CE" />
+    <script>
+      try {
+        var p = JSON.parse(localStorage.getItem('pocketcore.prefs.v1') || '{}');
+        var m =
+          p.colorMode === 'dark' || p.colorMode === 'light'
+            ? p.colorMode
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.mode = m;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', m === 'dark' ? '#171512' : '#ede5ce');
+      } catch (e) {}
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -19,8 +33,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <title>Pocket Core — Arcfield Studio</title>
-    <script type="module" crossorigin src="./assets/index-Clkhmoym.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-U-79JmtD.css">
+    <script type="module" crossorigin src="./assets/index-0H0mMayb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DmbOzvw5.css">
   </head>
   <body>
     <div id="app"></div>
