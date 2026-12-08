@@ -24,7 +24,11 @@ Statischer Portfolio-Hub und Google-Play-Alpha-Auftritt für **Arcfield Studio**
 
 ## 2. Seitenstruktur
 
-- `index.html` / `index-en.html` — Deutscher und englischer Studio-Hub. Die bevorzugte Sprache wird aus der Browser-Sprache oder dem gespeicherten Sprachwunsch gewählt; der Sprachschalter bleibt jederzeit verfügbar.
+- `index.html` / `index-en.html` — Deutscher und englischer Studio-Hub als **kompakte Projektübersicht**: kleiner Hero mit Claim, Beschreibung und den CTAs „Projekte entdecken“ / „Alpha anmelden“, danach ein einheitliches Grid gleich großer Karten. Jede Karte zeigt Nummer, Name, Kategorie-Pill, einzeilige Beschreibung, Status und Link. Die frühere große Spiele-Bühne mit zwei überdimensionalen Game-Kacheln wurde bewusst entfernt; Spiele sind jetzt eine Kategorie unter vielen. Die bevorzugte Sprache wird weiterhin aus der Browser-Sprache oder dem gespeicherten Sprachwunsch gewählt; der Sprachschalter bleibt jederzeit verfügbar.
+  - Karten: Iron Grid Tactics, Circuit Atlas, Normwerk, Portfolio, Factual Horizons, Wallpaper & Windows-Icon-Sets, Pocketcore und Circuit Isles. Pocketcore und Circuit Isles sind **Vorschauen ohne Live-URL** (sichtbar `[LINK FOLGT]`, `aria-disabled="true"`); TODO: später echte URL eintragen.
+  - Der schmale Status-Streifen mit `data-stand` bleibt erhalten, damit `app.js` / `data/status.json` weiterhin funktionieren; `data/status.json` selbst wurde nicht verändert.
+- `wallpaper/index.html` — Kuratierte Vorschau der vier Desktop-Stile **Brutalist, Cosmic Silver, Observatory und Obsidian** inklusive Windows-Icon-Sets und Cursorn. Keine Downloads und keine externen Links; nur die kleine Übersichtsgrafik und die vier Mockups liegen unter `assets/wallpaper/`. Die große Wallpaper-Sammlung (ca. 510 MB) und alle Generierungs-Skripte bleiben bewusst außerhalb dieses Repos unter `04 code\wallpaper`.
+- `assets/pocketcore/icon-512.png` — Kleines Vorschaubild für die Pocketcore-Karte, kopiert aus `pocketcore/dist/icons/`. Kein `dist`-Build, keine spielbare PWA und keine erfundene URL auf der Startseite.
 - iron-grid-tactics.html / iron-grid-tactics-en.html — aktuelle v1.1.0-Screenshots, Roadmap, Play-Tracker und Anmeldung.
 - `assets/igt-v1.1/current-fortress.png` und `current-industrial-siege.png` — aktuelle Gameplay-Aufnahmen direkt aus dem laufenden Spiel-Build; ältere Werbegrafiken werden nicht als aktueller Spielstand verwendet.
 - `assets/circuit-atlas/weekend-briefing.png`, `race-diorama.png` und `weather-radar.png` — direkte Android-Screenshots aus Version 1.0.1 ohne nachträgliche Text-Overlays.
