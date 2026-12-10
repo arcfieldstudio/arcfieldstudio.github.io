@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#070a10" />
+    <meta name="description" content="NEON CORE - Center-Turret Wave Defense" />
+    <title>NEON CORE</title>
+    <script type="module" crossorigin src="./assets/index-DGtZkoxd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CnTLNEpj.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" width="540" height="960" aria-label="NEON CORE Spielfeld"></canvas>
+      <div id="ui">
+        <div id="hudbar" class="hidden">
+          <div id="topbar">
+            <button data-act="pause" class="small">II</button>
+            <button data-act="speed" class="small">1×</button>
+            <button data-act="mute" class="small">SOUND</button>
+          </div>
+          <div id="dock">
+            <button class="up" data-up="damage"></button>
+            <button class="up" data-up="fireRate"></button>
+            <button class="up" data-up="multishot"></button>
+            <button class="up" data-up="chain"></button>
+            <button class="up" data-up="range"></button>
+            <button class="up" data-up="shieldRegen"></button>
+          </div>
+        </div>
+        <section id="panel-title" class="panel">
+          <h1 class="title">NEON<br><span class="accent">CORE</span></h1>
+          <p class="tagline">CENTER-TURRET DEFENSE</p>
+          <div id="title-stats"></div>
+          <div id="meta-list"></div>
+          <button data-act="start" class="primary">START</button>
+          <div class="mini-actions"><button data-act="export" class="small">EXPORT</button><button data-act="import" class="small">IMPORT</button></div>
+        </section>
+        <section id="panel-pause" class="panel hidden">
+          <h2 class="title">PAUSE</h2>
+          <button data-act="resume" class="primary">WEITER</button>
+          <button data-act="quit">TITEL</button>
+        </section>
+        <section id="panel-gameover" class="panel hidden">
+          <h2 class="title danger">CORE<br>FALLEN</h2>
+          <div id="run-summary"></div>
+          <button data-act="retry" class="primary">NOCHMAL</button>
+          <button data-act="title">TITEL</button>
+        </section>
+        <div id="toast" class="hidden"></div>
+      </div>
+    </div>
+  </body>
+</html>

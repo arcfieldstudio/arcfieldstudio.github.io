@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060f" />
+    <meta name="description" content="NEON VOID - ein Neon-Vektor-Shoot-up" />
+    <title>NEON VOID</title>
+    <script type="module" crossorigin src="./assets/index-UUYCBu8N.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ccm1nlX8.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" width="540" height="960" aria-label="NEON VOID Spielfeld"></canvas>
+
+      <div id="ui">
+        <section id="panel-menu" class="panel">
+          <h1 class="title">NEON <span class="accent">VOID</span></h1>
+          <p class="tagline">SURVIVE THE VOID</p>
+          <div class="menu-actions">
+            <button data-act="start" class="primary">START</button>
+            <button data-act="hangar">HANGAR</button>
+            <button data-act="mute">SOUND: ON</button>
+          </div>
+          <p class="hint">POINTER / WASD · AUTOMATISCHES FEUER</p>
+        </section>
+
+        <section id="panel-hangar" class="panel hidden">
+          <h2 class="title">HANGAR</h2>
+          <p class="tagline">SCHROTT IN AUSRÜSTUNG INVESTIEREN</p>
+          <div id="hangar-list" class="hangar-list"></div>
+          <button data-act="back" class="primary">BACK</button>
+        </section>
+
+        <section id="panel-levelup" class="panel hidden">
+          <h2 class="title accent">LEVEL UP</h2>
+          <p class="tagline">WAHL EINES UPGRADES</p>
+          <div id="card-list" class="card-list"></div>
+        </section>
+
+        <section id="panel-gameover" class="panel hidden">
+          <h2 class="title danger">GAME OVER</h2>
+          <div id="run-summary" class="summary"></div>
+          <div class="menu-actions">
+            <button data-act="retry" class="primary">RETRY</button>
+            <button data-act="menu">MENU</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </body>
+</html>
