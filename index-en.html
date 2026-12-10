@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arcfield Studio — Tools, Architecture, Games &amp; Assets</title>
-  <meta name="description" content="arcfield.studio: curated overview of all Arcfield projects — Normwerk (16 local CAD/3D/colour tools), CEU 2147 3D showcase, Iron Grid Tactics, Circuit Atlas, Pocket Core, Windows icon sets &amp; wallpapers, and Factual Horizons.">
+  <meta name="description" content="arcfield.studio: curated overview of all Arcfield projects — Normwerk (17 local CAD/3D/colour tools), CEU 2147 3D showcase, Iron Grid Tactics, Circuit Atlas, Pocket Core, Windows icon sets &amp; wallpapers, and Factual Horizons.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://arcfield.studio/index-en.html">
   <link rel="alternate" hreflang="de" href="https://arcfield.studio/">
@@ -27,9 +27,10 @@
   <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hub.css">
   <link rel="icon" href="assets/arcfield-logo.svg" type="image/svg+xml">
 </head>
-<body id="top">
+<body id="top" class="hub-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header wb-header">
@@ -42,21 +43,12 @@
         </span>
       </a>
 
-      <nav aria-label="Main navigation">
-        <ul class="wb-nav-center">
-          <li><a href="index-en.html" aria-current="page">Overview</a></li>
-          <li><a href="https://normwerk.arcfield.studio/">Tools (Normwerk)</a></li>
-          <li><a href="https://portfolio.arcfield.studio/en.html">Projects (Portfolio)</a></li>
-          <li><a href="wallpaper/index.html">Wallpapers &amp; Icons</a></li>
-          <li><a href="https://horizons.arcfield.studio/index-en.html">Horizons</a></li>
-        </ul>
-      </nav>
-
       <div class="wb-nav-right">
+        <a class="hub-header-alpha" href="alpha/">Playtesting <span aria-hidden="true">↗</span></a>
         <button class="search-trigger" type="button" data-search-open aria-label="Search ecosystem (Ctrl+K)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
           <span>Search</span>
-          <kbd>⌘K</kbd>
+          <kbd aria-hidden="true">Ctrl K</kbd>
         </button>
 
         <div class="lang-inline" aria-label="Choose language">
@@ -73,260 +65,337 @@
     </div>
   </header>
 
-  <main id="main" class="wb-main">
-    <div class="wrap">
-      <div class="wb-toolbar">
-        <div class="wb-intro"><h1 class="wb-hero-title">Arcfield Studio</h1><p class="wb-hero-lead"> — Local web tools, 3D architecture, offline games, desktop packs &amp; essays. Architecture portfolio: <a href="https://portfolio.arcfield.studio/en.html">portfolio.arcfield.studio</a> · Contact: <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></p></div>
-        <div class="wb-filters" role="group" aria-label="Filter projects by category">
-          <button class="wb-filter-btn" type="button" data-bento-filter="all" aria-pressed="true">All</button>
-          <button class="wb-filter-btn" type="button" data-bento-filter="tools" aria-pressed="false">Web Tools</button>
-          <button class="wb-filter-btn" type="button" data-bento-filter="architecture" aria-pressed="false">Architecture &amp; 3D</button>
-          <button class="wb-filter-btn" type="button" data-bento-filter="games" aria-pressed="false">Games &amp; Apps</button>
-          <button class="wb-filter-btn" type="button" data-bento-filter="assets" aria-pressed="false">Wallpapers &amp; Icons</button>
-          <button class="wb-filter-btn" type="button" data-bento-filter="journal" aria-pressed="false">Journal</button>
-        </div>
-      </div>
-
-      <section class="wb-bento" id="workbench-bento" aria-label="Project overview">
-        <!-- 1. CEU 2147 (Left Feature 2-Row Span) -->
-        <article class="wb-card wb-span-6 wb-row-2" id="ceu-2147" data-bento-cat="architecture">
-          <div class="wb-card-head">
-            <h2 class="wb-card-title">CEU 2147 — Core Extractor Unit <span class="wb-tag">[3D LIVE]</span></h2>
-            <span class="wb-pill"><span class="wb-pill-dot" aria-hidden="true"></span>Studio · Exploded View · Section</span>
-          </div>
-          <a class="wb-media wb-media--tall" href="https://portfolio.arcfield.studio/ceu-2147/en.html" aria-label="Open interactive 3D showcase CEU 2147">
-            <img src="assets/bento/ceu-2147.webp" alt="3D studio render of Core Extractor Unit CEU 2147 with Regolith Geopolymer shell and GRX-810+ frame" width="1200" height="800" fetchpriority="high" decoding="async">
-          </a>
-          <p class="wb-card-desc">Interactive 3D architectural exhibit for Habitat 7 featuring 7 CAD assemblies, live section planes and original posters in the browser.</p>
-          <div class="wb-card-foot">
-            <span class="wb-card-foot-note">portfolio.arcfield.studio/ceu-2147</span>
-            <div class="wb-chips">
-              <a class="wb-btn" href="https://portfolio.arcfield.studio/en.html">Work index</a>
-              <a class="wb-btn wb-btn--primary" href="https://portfolio.arcfield.studio/ceu-2147/en.html">Launch 3D View →</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. IRON GRID TACTICS (Top Right) -->
-        <article class="wb-card wb-span-6" id="games" data-bento-cat="games">
-          <div class="wb-card-head">
-            <h2 class="wb-card-title">IRON GRID TACTICS <span class="wb-tag">[CLOSED BETA]</span></h2>
-            <span class="wb-pill"><span class="wb-pill-dot wb-pill-dot--blue" aria-hidden="true"></span><span id="bento-igt-badge">Sign-ups open</span></span>
-          </div>
-          <a class="wb-media wb-media--wide" href="iron-grid-tactics-en.html" aria-label="Open Iron Grid Tactics project page">
-            <img src="assets/bento/iron-grid-tactics.webp" alt="3D tactical diorama from Iron Grid Tactics showing ground units on an island grid" width="1200" height="520" decoding="async">
-          </a>
-          <p class="wb-card-desc">Turn-based 3D tactics for Android inspired by Advance Wars: 5 missions, skirmish mode, 100% offline, zero ads.</p>
-          <div class="wb-progress-row">
-            <div class="wb-progress-meta">
-              <div class="wb-progress-label">
-                <span id="bento-igt-count">0 / 12 Testers</span>
-                <span>Android · v1.1.0</span>
-              </div>
-              <div class="wb-progress-track" aria-hidden="true">
-                <div class="wb-progress-fill" id="bento-igt-bar" style="width: 4%;"></div>
-              </div>
-            </div>
-            <a class="wb-btn" href="iron-grid-tactics-en.html">Details</a>
-            <a class="wb-btn wb-btn--primary" href="alpha/">Apply for Alpha →</a>
-          </div>
-        </article>
-
-        <!-- 3. NORMWERK — CAD & 3D TOOLS (Mid Right) -->
-        <article class="wb-card wb-span-6" id="normwerk" data-bento-cat="tools">
-          <div class="wb-card-head">
-            <h2 class="wb-card-title">NORMWERK — CAD, 3D &amp; Colour Tools</h2>
-            <span class="wb-pill"><span class="wb-pill-dot wb-pill-dot--teal" aria-hidden="true"></span>16 Tools · 100% Local</span>
-          </div>
-          <div class="nw-visual-strip">
-            <a class="nw-mini-box" href="https://normwerk.arcfield.studio/dxf-viewer/" aria-label="Open DXF and SVG viewer">
-              <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
-                <path d="M12 72 L108 72 M12 52 L108 52 M12 32 L108 32 M36 14 L36 78 M60 14 L60 78 M84 14 L84 78" stroke-opacity="0.14"/>
-                <polygon points="60,16 90,32 60,48 30,32" fill="currentColor" fill-opacity="0.06"/>
-                <polygon points="30,32 60,48 60,76 30,60" fill="currentColor" fill-opacity="0.12"/>
-                <polygon points="90,32 60,48 60,76 90,60" fill="currentColor" fill-opacity="0.04"/>
-                <line x1="60" y1="16" x2="60" y2="76" stroke-dasharray="2.5 2.5" stroke-opacity="0.55"/>
-                <line x1="30" y1="32" x2="90" y2="60" stroke-opacity="0.35"/>
-                <line x1="90" y1="32" x2="30" y2="60" stroke-opacity="0.35"/>
-              </svg>
-            </a>
-            <a class="nw-mini-box" href="https://normwerk.arcfield.studio/stl-reparieren/" aria-label="Open STL viewer, repair and splitter">
-              <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                <polygon points="56,18 84,32 84,62 56,76 28,62 28,32" fill="currentColor" fill-opacity="0.06"/>
-                <polyline points="28,32 56,46 84,32"/>
-                <line x1="56" y1="46" x2="56" y2="76"/>
-                <polygon points="44,44 52,48 52,58 44,54" fill="currentColor" fill-opacity="0.18"/>
-                <line x1="94" y1="32" x2="94" y2="62" stroke-width="1" stroke-opacity="0.7"/>
-                <path d="M91 32 L97 32 M91 62 L97 62" stroke-width="1" stroke-opacity="0.7"/>
-              </svg>
-            </a>
-            <a class="nw-mini-box" href="https://normwerk.arcfield.studio/farbpalette/" aria-label="Open Color Palette, OKLCH, WCAG and RAL tool">
-              <div class="nw-palette-grid" aria-hidden="true">
-                <div class="nw-palette-top">
-                  <span class="nw-swatch" style="background:#1F2937;"></span>
-                  <span class="nw-swatch" style="background:#E6DFD3;"></span>
-                </div>
-                <div class="nw-palette-bot">
-                  <span class="nw-swatch" style="background:#0F1722;"></span>
-                  <span class="nw-swatch" style="background:#374151;"></span>
-                  <span class="nw-swatch" style="background:#0D6B76;"></span>
-                  <span class="nw-swatch" style="background:#9CA3AF;"></span>
-                  <span class="nw-swatch" style="background:#F7F7F4;"></span>
-                </div>
-              </div>
-            </a>
-          </div>
-          <p class="wb-card-desc">Free client-side browser utilities with zero uploads — jump straight into any tool:</p>
-          <div class="wb-chips">
-            <a class="wb-chip" href="https://normwerk.arcfield.studio/dxf-viewer/">DXF Viewer</a>
-            <a class="wb-chip" href="https://normwerk.arcfield.studio/stl-reparieren/">STL Repair</a>
-            <a class="wb-chip" href="https://normwerk.arcfield.studio/stl-teilen/">STL Splitter</a>
-            <a class="wb-chip" href="https://normwerk.arcfield.studio/farbpalette/">Color Palette &amp; WCAG</a>
-            <a class="wb-chip" href="https://normwerk.arcfield.studio/geojson-zu-dxf/">GeoJSON → DXF</a>
-            <a class="wb-chip" href="https://normwerk.arcfield.studio/treppenrechner-din-18065/">DIN 18065 Stairs</a>
-            <a class="wb-chip wb-chip--all" href="https://normwerk.arcfield.studio/">All 16 Tools →</a>
-          </div>
-        </article>
-
-        <!-- 4. WINDOWS ICON SETS & WALLPAPERS (Row 3 Left) -->
-        <article class="wb-card wb-span-4" id="wallpaper" data-bento-cat="assets">
-          <div class="wb-card-head">
-            <h2 class="wb-card-title">Windows Icon Sets &amp; Wallpapers</h2>
-            <span class="wb-pill">4 Styles · Win 11</span>
-          </div>
-          <div class="assets-collage">
-            <div class="icon-mini-grid" aria-label="Preview of Brutalist Windows icons">
-              <img src="assets/wallpaper/icons/pc.svg" alt="PC icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/rhino.svg" alt="Rhino icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/blender.svg" alt="Blender icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/archicad.svg" alt="Archicad icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/folder.svg" alt="Folder icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/browser.svg" alt="Browser icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/git.svg" alt="Git icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/chip.svg" alt="Chip icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/disk.svg" alt="Disk icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/settings.svg" alt="Settings icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/crosshair.svg" alt="CAD crosshair icon" width="36" height="36" loading="lazy">
-              <img src="assets/wallpaper/icons/bin.svg" alt="Recycle bin icon" width="36" height="36" loading="lazy">
-            </div>
-            <div class="wp-mini-grid">
-              <img src="assets/bento/wp-brutalist.webp" alt="Brutalist Monolith wallpaper" width="240" height="150" loading="lazy">
-              <img src="assets/bento/wp-topo.webp" alt="Brutalist 3D topography wallpaper" width="240" height="150" loading="lazy">
-              <img src="assets/bento/wp-cosmic.webp" alt="Cosmic Silver desktop style" width="240" height="150" loading="lazy">
-              <img src="assets/bento/wp-obsidian.webp" alt="Obsidian desktop style" width="240" height="150" loading="lazy">
-            </div>
-          </div>
-          <p class="wb-card-desc">Monochrome desktop suite (Brutalist, Cosmic Silver, Observatory, Obsidian) with technical icons &amp; cursors.</p>
-          <div class="wb-card-foot">
-            <span class="wb-card-foot-note">21 icons · 14 cursors</span>
-            <a class="wb-btn" href="wallpaper/index.html">Explore styles →</a>
-          </div>
-        </article>
-
-        <!-- 5. POCKET CORE (Row 3 Center) -->
-        <article class="wb-card wb-span-4" id="pocketcore" data-bento-cat="games">
-          <div class="wb-card-head">
-            <h2 class="wb-card-title">Pocket Core <span class="wb-tag">[Virtual Pet]</span></h2>
-            <span class="wb-pill"><span class="wb-pill-dot" aria-hidden="true"></span>3D PWA · Live</span>
-          </div>
-          <a class="pc-stage" href="pocket-core/" aria-label="Launch Pocket Core 3D virtual pet in browser">
-            <div class="pc-bezel">
-              <div class="pc-lcd">
-                <img src="assets/bento/pocketcore-icon.webp" alt="Pocket Core 1-bit monochrome creature" width="52" height="52" loading="lazy">
-                <div class="pc-lcd-meta">
-                  <span>64×48 LCD</span>
-                  <span>SERIES 96</span>
-                  <span>A · B · C</span>
-                </div>
-              </div>
-            </div>
-          </a>
-          <p class="wb-card-desc">Alternate-timeline 1996 3D handheld PWA with monochrome LCD, 11 creatures &amp; piezo sound — playable right now.</p>
-          <div class="wb-card-foot">
-            <span class="wb-card-foot-note">Browser &amp; Android PWA</span>
-            <a class="wb-btn wb-btn--primary" href="pocket-core/">Launch now →</a>
-          </div>
-        </article>
-
-        <!-- 6. CIRCUIT ATLAS (Row 3 Right) -->
-        <article class="wb-card wb-span-4" id="circuit-atlas" data-bento-cat="games">
-          <div class="wb-card-head">
-            <h2 class="wb-card-title">Circuit Atlas <span class="wb-tag">[CLOSED BETA]</span></h2>
-            <span class="wb-pill"><span class="wb-pill-dot wb-pill-dot--blue" aria-hidden="true"></span><span id="bento-ca-badge">Closed test active</span></span>
-          </div>
-          <a class="wb-media wb-media--card" href="circuit-atlas-en.html" aria-label="Open Circuit Atlas project page">
-            <img src="assets/bento/circuit-atlas.webp" alt="3D terrain racing circuit in Circuit Atlas" width="960" height="540" loading="lazy" decoding="async">
-          </a>
-          <p class="wb-card-desc">Motorsport team manager with 15 Rhino 3D terrain circuits, tyre strategy, pit stops &amp; live weather radar.</p>
-          <div class="wb-progress-row">
-            <div class="wb-progress-meta">
-              <div class="wb-progress-label">
-                <span id="bento-ca-count">0 / 12 Testers</span>
-                <span>v1.0.1</span>
-              </div>
-              <div class="wb-progress-track" aria-hidden="true">
-                <div class="wb-progress-fill" id="bento-ca-bar" style="width: 4%;"></div>
-              </div>
-            </div>
-            <a class="wb-btn" href="circuit-atlas-en.html">Details →</a>
-          </div>
-        </article>
-
-        <!-- 7. ARCHITECTURE PORTFOLIO (Row 4 Left) -->
-        <article class="wb-card wb-span-6" id="portfolio" data-bento-cat="architecture">
-          <div class="wb-card-head">
-            <h2 class="wb-card-title">Architecture &amp; Work Index <span class="wb-tag">[05 Projects]</span></h2>
-            <span class="wb-pill">portfolio.arcfield.studio</span>
-          </div>
-          <a class="wb-media wb-media--wide" href="https://portfolio.arcfield.studio/en.html" aria-label="Open Architecture Portfolio">
-            <img src="assets/bento/ew2-portfolio.webp" alt="Architectural visualization EW2 Above the Stream" width="960" height="540" loading="lazy" decoding="async">
-          </a>
-          <p class="wb-card-desc">Selected studies in structure, urban design, landscape &amp; material research — incl. EW2 Above the Stream, Flow &amp; Grow, Xenia and Riftgarden.</p>
-          <div class="wb-card-foot">
-            <div class="wb-chips">
-              <a class="wb-chip" href="https://portfolio.arcfield.studio/ew2/">EW2 – Above the Stream</a>
-              <a class="wb-chip" href="https://portfolio.arcfield.studio/ceu-2147/en.html">CEU 2147 (3D)</a>
-              <a class="wb-chip" href="https://portfolio.arcfield.studio/en.html#index">Work index</a>
-            </div>
-            <a class="wb-btn" href="https://portfolio.arcfield.studio/en.html">All Projects →</a>
-          </div>
-        </article>
-
-        <!-- 8. FACTUAL HORIZONS (Row 4 Right) -->
-        <article class="wb-card wb-span-6" id="horizons" data-bento-cat="journal">
-          <div class="wb-card-head">
-            <h2 class="wb-card-title">Factual Horizons <span class="wb-tag">[Journal · DE/EN]</span></h2>
-            <span class="wb-pill">horizons.arcfield.studio</span>
-          </div>
-          <p class="wb-card-desc">Bilingual essays and scenario analyses with transparent sourcing — zero ads, zero paywall.</p>
-          <ul class="hz-mini-list">
-            <li>
-              <a href="https://horizons.arcfield.studio/articles/between-utopia-and-control-state.html">
-                <span class="hz-mini-date">22 June 2026 · Scenario Essay</span>
-                <span class="hz-mini-title">Between Utopia and the Control State: The Demographic and Social Dilemma of 2200 →</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://horizons.arcfield.studio/articles/crisis-or-cosmos.html">
-                <span class="hz-mini-date">22 June 2026 · Analysis</span>
-                <span class="hz-mini-title">Crisis or cosmos? The debate over the global investment dilemma →</span>
-              </a>
-            </li>
+  <main id="main" class="wrap hub-main">
+    <header class="hub-intro">
+      <h1>Project index</h1>
+      <p>Tools for CAD and 3D printing, architecture projects, games, desktop designs and essays.</p>
+    </header>
+    <div class="hub-layout">
+      <div class="hub-rail">
+        <nav class="hub-jumps" aria-label="Sections">
+          <p aria-hidden="true">Sections</p>
+          <ul role="list">
+            <li><a href="#hub-normwerk">Normwerk</a></li>
+            <li><a href="#hub-portfolio">Architecture</a></li>
+            <li><a href="#hub-spiele">Games</a></li>
+            <li><a href="#hub-concept">Concepts</a></li>
+            <li><a href="#hub-wallpapers">Wallpapers &amp; Icons</a></li>
+            <li><a href="#hub-journal">Journal</a></li>
           </ul>
-          <div class="wb-card-foot">
-            <span class="wb-card-foot-note">DE / EN · Evidence-aware</span>
-            <a class="wb-btn" href="https://horizons.arcfield.studio/index-en.html">Read all articles →</a>
+        </nav>
+        <figure class="hub-preview" aria-hidden="true">
+          <div class="hub-preview-media"><img src="assets/bento/ceu-2147.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
+          <figcaption><span>Project preview</span><strong>CEU 2147</strong></figcaption>
+        </figure>
+      </div>
+      <div class="hub-directory">
+        <section class="hub-section" aria-labelledby="hub-normwerk" id="normwerk">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-normwerk">Normwerk</h2>
+              <p>CAD, 3D printing and colour. Your files stay in the browser.</p>
+            </div>
+            <div class="hub-head-end"><span>17 tools</span><a class="hub-section-link" href="https://normwerk.arcfield.studio/" aria-label="Open website: Normwerk"><span aria-hidden="true">↗</span></a></div>
+          </header>
+          <div class="hub-group">
+            <h3>Drawing &amp; maps</h3>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/dxf-viewer/" data-preview="assets/hub/normwerk-dxf-viewer-art.jpg">
+                  <span class="hub-row-name">DXF Viewer</span>
+                  <span class="hub-row-desc">Open, scale and clean up DXF and SVG files</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/geojson-zu-dxf/" data-preview="assets/hub/normwerk-geojson-zu-dxf-art.jpg">
+                  <span class="hub-row-name">GeoJSON → DXF</span>
+                  <span class="hub-row-desc">Convert site plans and maps</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/svg-tools/" data-preview="assets/hub/normwerk-svg-tools-art.jpg">
+                  <span class="hub-row-name">SVG Tools</span>
+                  <span class="hub-row-desc">Inspect paths, cut length and laser time</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
           </div>
-        </article>
-      </section>
+          <div class="hub-group">
+            <h3>3D printing &amp; fabrication</h3>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/stl-reparieren/" data-preview="assets/hub/normwerk-stl-reparieren-art.jpg">
+                  <span class="hub-row-name">STL Repair</span>
+                  <span class="hub-row-desc">Inspect and repair meshes, estimate print costs</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/stl-teilen/" data-preview="assets/hub/normwerk-stl-teilen-art.jpg">
+                  <span class="hub-row-name">STL Splitter</span>
+                  <span class="hub-row-desc">Split models to fit a print bed and add alignment pins</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/lasercutter-lehre/" data-preview="assets/hub/normwerk-lasercutter-lehre-art.jpg">
+                  <span class="hub-row-name">Laser Cutting Gauge</span>
+                  <span class="hub-row-desc">Check kerf and slot fit</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/parametrische-teile/" data-preview="assets/hub/normwerk-parametrische-teile-art.jpg">
+                  <span class="hub-row-name">Parametric Parts</span>
+                  <span class="hub-row-desc">Export brackets as STL or DXF</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/schrauben-passungen/" data-preview="assets/hub/normwerk-schrauben-passungen-art.jpg">
+                  <span class="hub-row-name">Screws &amp; Fits</span>
+                  <span class="hub-row-desc">M2–M8 clearance holes per ISO 273</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="hub-group">
+            <h3>Presentation &amp; colour</h3>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/praesentation/" data-preview="assets/hub/normwerk-praesentation-art.jpg">
+                  <span class="hub-row-name">Presentation &amp; Studio</span>
+                  <span class="hub-row-desc">Lay out models and plans on a portfolio sheet</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/farbpalette/" data-preview="assets/hub/normwerk-farbpalette-art.jpg">
+                  <span class="hub-row-name">Colour Palette &amp; RAL</span>
+                  <span class="hub-row-desc">OKLCH, WCAG contrast and RAL lookup</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/colors/" data-preview="assets/hub/normwerk-colors-art.jpg">
+                  <span class="hub-row-name">Colors</span>
+                  <span class="hub-row-desc">Generate palettes with Halftone Fluid</span>
+                  <span class="hub-row-end"><span class="hub-status">New</span><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="hub-group">
+            <h3>Planning &amp; calculations</h3>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/treppenrechner-din-18065/" data-preview="assets/hub/normwerk-treppenrechner-din-18065-art.jpg">
+                  <span class="hub-row-name">Stair Calculator</span>
+                  <span class="hub-row-desc">DIN 18065 stairs, ramps and roof pitch</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/gefaelle-rechner/" data-preview="assets/hub/normwerk-gefaelle-rechner-art.jpg">
+                  <span class="hub-row-name">Slope Calculator</span>
+                  <span class="hub-row-desc">Percent, degrees, 1:n and rafter length</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/teilungs-rechner/" data-preview="assets/hub/normwerk-teilungs-rechner-art.jpg">
+                  <span class="hub-row-name">Spacing Calculator</span>
+                  <span class="hub-row-desc">Grids, joints and hole patterns</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/flaechen-rechner/" data-preview="assets/hub/normwerk-flaechen-rechner-art.jpg">
+                  <span class="hub-row-name">Area Calculator</span>
+                  <span class="hub-row-desc">DIN 277, volume and material weight</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/koordinaten-rechner/" data-preview="assets/hub/normwerk-koordinaten-rechner-art.jpg">
+                  <span class="hub-row-name">Coordinate Calculator</span>
+                  <span class="hub-row-desc">WGS84, UTM and Gauss–Krüger</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/massstab-rechner/" data-preview="assets/hub/normwerk-massstab-rechner-art.jpg">
+                  <span class="hub-row-name">Scale Calculator</span>
+                  <span class="hub-row-desc">1:10 to 1:500 and slicer scaling</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="hub-section" aria-labelledby="hub-portfolio" id="portfolio">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-portfolio">Architecture</h2>
+              <p>Portfolio and interactive 3D exhibits</p>
+            </div>
+            <div class="hub-head-end"><a class="hub-section-link" href="https://portfolio.arcfield.studio/en.html" aria-label="Open website: Architecture"><span aria-hidden="true">↗</span></a></div>
+          </header>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://portfolio.arcfield.studio/ceu-2147/en.html" id="ceu-2147" data-preview="assets/bento/ceu-2147.webp">
+                  <span class="hub-row-name">CEU 2147</span>
+                  <span class="hub-row-desc">Core Extractor Unit, interactive 3D exhibit</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://portfolio.arcfield.studio/en.html" data-preview="assets/bento/ew2-portfolio.webp">
+                  <span class="hub-row-name">Architecture Portfolio</span>
+                  <span class="hub-row-desc">Selected work</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://portfolio.arcfield.studio/ew2/" data-preview="assets/bento/ew2-portfolio.webp">
+                  <span class="hub-row-name">EW2 — Above the Stream</span>
+                  <span class="hub-row-desc">Visitor centre at Duisburg’s Kultushafen</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://portfolio.arcfield.studio/flow-and-grow/">
+                  <span class="hub-row-name">Flow &amp; Grow</span>
+                  <span class="hub-row-desc">Temporary festival store for Rock am Ring · German</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+        </section>
+
+        <section class="hub-section" aria-labelledby="hub-spiele" id="games">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-spiele">Games</h2>
+              <p>For Android and the browser</p>
+            </div>
+            <div class="hub-head-end"><span>6 games</span></div>
+          </header>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="iron-grid-tactics-en.html" data-preview="assets/bento/iron-grid-tactics.webp">
+                  <span class="hub-row-name">Iron Grid Tactics</span>
+                  <span class="hub-row-desc">Offline 3D tactics for Android</span>
+                  <span class="hub-row-end"><span class="hub-status">Closed test</span><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="circuit-atlas-en.html" id="circuit-atlas" data-preview="assets/bento/circuit-atlas.webp">
+                  <span class="hub-row-name">Circuit Atlas</span>
+                  <span class="hub-row-desc">F1 team management across 15 circuits</span>
+                  <span class="hub-row-end"><span class="hub-status">Closed test</span><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="pocket-core/" id="pocketcore" data-preview="assets/bento/pocketcore-icon.webp">
+                  <span class="hub-row-name">Pocket Core</span>
+                  <span class="hub-row-desc">Virtual pet in 3D</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="apollo11-dsky/">
+                  <span class="hub-row-name">Apollo 11 DSKY</span>
+                  <span class="hub-row-desc">Lunar descent simulation with original AGC code</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="neon-void-runner/">
+                  <span class="hub-row-name">Neon Void Runner</span>
+                  <span class="hub-row-desc">Arcade shooter in the browser</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="neon-core-defense/">
+                  <span class="hub-row-name">Neon Core Defense</span>
+                  <span class="hub-row-desc">Survive waves of enemies</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            </ul>
+          <a class="hub-alpha-inline" href="alpha/">Sign up to playtest <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section class="hub-section" aria-labelledby="hub-concept">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-concept">Concepts</h2>
+              <p>3D work in progress</p>
+            </div>
+            <div class="hub-head-end"></div>
+          </header>
+            <ul class="hub-list" role="list">
+              <li>
+                <div class="hub-row" data-preview="assets/hub/f1-concept.jpg">
+                  <span class="hub-row-name">F1 Concept Cars 2030–2040</span>
+                  <span class="hub-row-desc">Museum exhibition concept in Blender and Rhino</span>
+                  <span class="hub-row-end"><span class="hub-status">In progress</span></span>
+                </div>
+              </li>
+            </ul>
+        </section>
+
+        <section class="hub-section" aria-labelledby="hub-wallpapers" id="wallpaper">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-wallpapers">Wallpapers &amp; Icons</h2>
+            </div>
+            <div class="hub-head-end"><a class="hub-section-link" href="wallpaper/index.html" aria-label="Open website: Wallpapers &amp; Icons"><span aria-hidden="true">→</span></a></div>
+          </header>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="wallpaper/index.html" data-preview="assets/bento/wp-brutalist.webp">
+                  <span class="hub-row-name">Windows 11 Suite</span>
+                  <span class="hub-row-desc">4 styles, 21 icons and 14 cursors</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            </ul>
+        </section>
+
+        <section class="hub-section" aria-labelledby="hub-journal" id="horizons">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-journal">Journal</h2>
+            </div>
+            <div class="hub-head-end"><a class="hub-section-link" href="https://horizons.arcfield.studio/index-en.html" aria-label="Open website: Journal"><span aria-hidden="true">↗</span></a></div>
+          </header>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://horizons.arcfield.studio/index-en.html">
+                  <span class="hub-row-name">Factual Horizons</span>
+                  <span class="hub-row-desc">Essays and analysis in German and English on society and technology</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+        </section>
+      </div>
     </div>
   </main>
 
   <footer class="wb-footer">
     <div class="wrap wb-footer-inner">
-      <div class="wb-footer-status">ARCFIELD.STUDIO · NORMWERK v1.4 LIVE · ALPHA TESTS ACTIVE</div>
+      <a class="hub-back" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       <nav class="wb-footer-links" aria-label="Legal and contact">
-        <a href="beta/">Beta Hub</a>
+        <a href="alpha/">Alpha Hub</a>
         <a href="privacy.html">Privacy</a>
         <a href="impressum-en.html">Imprint</a>
         <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a>
@@ -336,5 +405,6 @@
 
   <script src="app.js" defer></script>
   <script src="search.js" defer></script>
+  <script src="hub.js" defer></script>
 </body>
 </html>

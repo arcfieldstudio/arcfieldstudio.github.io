@@ -27,55 +27,10 @@
   <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <style>
-/* Hub (index) — page-specific, uses styles.css variables so theme toggle keeps working */
-.hub-intro { padding: 0.5rem 0 0.25rem; }
-.hub-eyebrow { margin: 0 0 0.6rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; }
-.hub-title { margin: 0; font-size: clamp(2.4rem, 6vw, 4.1rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
-.hub-lead { margin: 0.85rem 0 0; max-width: 40rem; font-size: clamp(1rem, 1.6vw, 1.13rem); line-height: 1.55; color: var(--ink-2); }
-.hub-section { margin-top: clamp(2.6rem, 5vw, 4.2rem); }
-.hub-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.6rem 2rem; padding-bottom: 0.9rem; border-bottom: 2px solid var(--ink); }
-.hub-head-left { display: flex; align-items: baseline; gap: 0.85rem; min-width: 0; }
-.hub-num { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
-.hub-section-title { margin: 0; font-size: clamp(1.85rem, 4.4vw, 3.1rem); line-height: 1.04; font-weight: 800; letter-spacing: -0.02em; }
-.hub-section-title a, .hub-section-title span { color: var(--ink); text-decoration: none; }
-.hub-section-title a:hover { color: var(--accent-dark); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.hub-head-arrow { font-size: 0.55em; vertical-align: super; color: var(--accent); margin-left: 0.18em; white-space: nowrap; }
-.hub-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.9rem; padding-bottom: 0.35rem; }
-.hub-sub { font-size: 0.92rem; line-height: 1.4; color: var(--ink-3); }
-.hub-chip, .hub-status { display: inline-flex; align-items: center; white-space: nowrap; font-family: var(--mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.22rem 0.55rem; line-height: 1.3; }
-.hub-chip--accent, .hub-status--accent { color: var(--accent-dark); background: var(--accent-soft); border-color: var(--accent); }
-.hub-list { margin-left: clamp(16px, 6vw, 84px); border-bottom: 1px solid var(--line); }
-.hub-row { display: grid; grid-template-columns: minmax(11rem, 16.5rem) 1fr auto; align-items: baseline; gap: 0.6rem 1.5rem; padding: 0.92rem 0.75rem; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background-color 0.16s ease, color 0.16s ease; }
-a.hub-row:hover, a.hub-row:focus-visible { background: var(--accent-soft); color: var(--ink); }
-.hub-row-name { font-weight: 700; font-size: 1.02rem; line-height: 1.3; color: var(--ink); }
-a.hub-row:hover .hub-row-name { color: var(--accent-dark); }
-.hub-row-desc { font-size: 0.95rem; line-height: 1.45; color: var(--ink-3); }
-.hub-row-right { display: inline-flex; align-items: center; gap: 0.65rem; justify-self: end; }
-.hub-arrow { font-size: 1rem; line-height: 1; color: var(--accent); transition: transform 0.16s ease; }
-a.hub-row:hover .hub-arrow { transform: translate(2px, -2px); }
-.hub-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-#hub-preview { position: fixed; left: 0; top: 0; width: 340px; height: 212px; z-index: 90; border-radius: 12px; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.18s ease; border: 1px solid var(--line-strong); background: var(--paper-pure); box-shadow: var(--shadow-md); }
-#hub-preview.is-visible { opacity: 1; }
-#hub-preview img { width: 100%; height: 100%; object-fit: cover; display: none; }
-#hub-preview.has-img img { display: block; }
-.hub-preview-tile { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.16em; line-height: 1.5; color: #fff; }
-#hub-preview.has-tile .hub-preview-tile { display: flex; }
-@media (max-width: 720px) {
-  .hub-row { grid-template-columns: 1fr auto; }
-  .hub-row-desc { display: none; }
-  .hub-head { align-items: flex-start; }
-}
-@media (hover: none) {
-  #hub-preview { display: none !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #hub-preview, .hub-row, .hub-arrow { transition: none; }
-}
-</style>
+  <link rel="stylesheet" href="hub.css">
   <link rel="icon" href="assets/arcfield-logo.svg" type="image/svg+xml">
 </head>
-<body id="top">
+<body id="top" class="hub-page">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="site-header wb-header">
@@ -88,21 +43,12 @@ a.hub-row:hover .hub-arrow { transform: translate(2px, -2px); }
         </span>
       </a>
 
-      <nav aria-label="Hauptnavigation">
-        <ul class="wb-nav-center">
-          <li><a href="index.html" aria-current="page">Übersicht</a></li>
-          <li><a href="https://normwerk.arcfield.studio/">Tools (Normwerk)</a></li>
-          <li><a href="https://portfolio.arcfield.studio/">Projekte (Portfolio)</a></li>
-          <li><a href="wallpaper/index.html">Wallpapers &amp; Icons</a></li>
-          <li><a href="https://horizons.arcfield.studio/">Horizons</a></li>
-        </ul>
-      </nav>
-
       <div class="wb-nav-right">
+        <a class="hub-header-alpha" href="alpha/">Spieltests <span aria-hidden="true">↗</span></a>
         <button class="search-trigger" type="button" data-search-open aria-label="Ökosystem durchsuchen (Strg+K)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
           <span>Suche</span>
-          <kbd>⌘K</kbd>
+          <kbd aria-hidden="true">Ctrl K</kbd>
         </button>
 
         <div class="lang-inline" aria-label="Sprache wählen">
@@ -119,129 +65,335 @@ a.hub-row:hover .hub-arrow { transform: translate(2px, -2px); }
     </div>
   </header>
 
-  <main id="main" class="wb-main">
-    <div class="wrap">
-      <header class="hub-intro">
-        <p class="hub-eyebrow">Index — alle Projekte</p>
-        <h1 class="hub-title">Arcfield Studio</h1>
-        <p class="hub-lead">Lokale CAD-, 3D- &amp; Farb-Tools, Architektur-Portfolio, Spiele, Desktop-Packs und Journal — alles an einem Ort.</p>
-      </header>
+  <main id="main" class="wrap hub-main">
+    <header class="hub-intro">
+      <h1>Projektindex</h1>
+      <p>Werkzeuge für CAD und 3D-Druck, Architekturprojekte, Spiele, Desktop-Designs und Essays.</p>
+    </header>
+    <div class="hub-layout">
+      <div class="hub-rail">
+        <nav class="hub-jumps" aria-label="Bereiche">
+          <p aria-hidden="true">Bereiche</p>
+          <ul role="list">
+            <li><a href="#hub-normwerk">Normwerk</a></li>
+            <li><a href="#hub-portfolio">Architektur</a></li>
+            <li><a href="#hub-spiele">Spiele</a></li>
+            <li><a href="#hub-concept">Konzepte</a></li>
+            <li><a href="#hub-wallpapers">Wallpapers &amp; Icons</a></li>
+            <li><a href="#hub-journal">Journal</a></li>
+          </ul>
+        </nav>
+        <figure class="hub-preview" aria-hidden="true">
+          <div class="hub-preview-media"><img src="assets/bento/ceu-2147.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
+          <figcaption><span>Projektvorschau</span><strong>CEU 2147</strong></figcaption>
+        </figure>
+      </div>
+      <div class="hub-directory">
+        <section class="hub-section" aria-labelledby="hub-normwerk" id="normwerk">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-normwerk">Normwerk</h2>
+              <p>CAD, 3D-Druck und Farbe. Die Dateien bleiben im Browser.</p>
+            </div>
+            <div class="hub-head-end"><span>17 Tools</span><a class="hub-section-link" href="https://normwerk.arcfield.studio/" aria-label="Webseite öffnen: Normwerk"><span aria-hidden="true">↗</span></a></div>
+          </header>
+          <div class="hub-group">
+            <h3>Zeichnung &amp; Karten</h3>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/dxf-viewer/" data-preview="assets/hub/normwerk-dxf-viewer-art.jpg">
+                  <span class="hub-row-name">DXF-Viewer</span>
+                  <span class="hub-row-desc">DXF/SVG öffnen, skalieren, bereinigen</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/geojson-zu-dxf/" data-preview="assets/hub/normwerk-geojson-zu-dxf-art.jpg">
+                  <span class="hub-row-name">GeoJSON → DXF</span>
+                  <span class="hub-row-desc">Lagepläne &amp; Karten umwandeln</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/svg-tools/" data-preview="assets/hub/normwerk-svg-tools-art.jpg">
+                  <span class="hub-row-name">SVG-Tools</span>
+                  <span class="hub-row-desc">Path-Analyse, Schnittlänge, Laserzeit</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="hub-group">
+            <h3>3D-Druck &amp; Fertigung</h3>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/stl-reparieren/" data-preview="assets/hub/normwerk-stl-reparieren-art.jpg">
+                  <span class="hub-row-name">STL reparieren</span>
+                  <span class="hub-row-desc">Viewer, Non-Manifold-Reparatur, Druckkosten</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/stl-teilen/" data-preview="assets/hub/normwerk-stl-teilen-art.jpg">
+                  <span class="hub-row-name">STL teilen</span>
+                  <span class="hub-row-desc">Druckbett-Splitter mit Passstiften</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/lasercutter-lehre/" data-preview="assets/hub/normwerk-lasercutter-lehre-art.jpg">
+                  <span class="hub-row-name">Lasercutter-Lehre</span>
+                  <span class="hub-row-desc">Kerf- &amp; Steckverbindungen testen</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/parametrische-teile/" data-preview="assets/hub/normwerk-parametrische-teile-art.jpg">
+                  <span class="hub-row-name">Parametrische Teile</span>
+                  <span class="hub-row-desc">Halterungen als STL/DXF</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/schrauben-passungen/" data-preview="assets/hub/normwerk-schrauben-passungen-art.jpg">
+                  <span class="hub-row-name">Schrauben &amp; Passungen</span>
+                  <span class="hub-row-desc">Bohrungen M2–M8 nach ISO 273</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="hub-group">
+            <h3>Präsentation &amp; Farbe</h3>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/praesentation/" data-preview="assets/hub/normwerk-praesentation-art.jpg">
+                  <span class="hub-row-name">Präsentation &amp; Studio</span>
+                  <span class="hub-row-desc">Modelle &amp; Pläne als Portfolio-Blatt</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/farbpalette/" data-preview="assets/hub/normwerk-farbpalette-art.jpg">
+                  <span class="hub-row-name">Farbpalette &amp; RAL</span>
+                  <span class="hub-row-desc">OKLCH, WCAG-Kontrast, RAL-Finder</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/colors/" data-preview="assets/hub/normwerk-colors-art.jpg">
+                  <span class="hub-row-name">Colors</span>
+                  <span class="hub-row-desc">Halftone Fluid Palettes, generativ</span>
+                  <span class="hub-row-end"><span class="hub-status">Neu</span><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="hub-group">
+            <h3>Planung &amp; Berechnung</h3>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/treppenrechner-din-18065/" data-preview="assets/hub/normwerk-treppenrechner-din-18065-art.jpg">
+                  <span class="hub-row-name">Treppenrechner</span>
+                  <span class="hub-row-desc">DIN 18065, Rampe, Dachneigung</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/gefaelle-rechner/" data-preview="assets/hub/normwerk-gefaelle-rechner-art.jpg">
+                  <span class="hub-row-name">Gefälle-Rechner</span>
+                  <span class="hub-row-desc">Prozent, Grad, 1:n, Sparrenlänge</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/teilungs-rechner/" data-preview="assets/hub/normwerk-teilungs-rechner-art.jpg">
+                  <span class="hub-row-name">Teilungs-Rechner</span>
+                  <span class="hub-row-desc">Raster, Fugen, Bohrbilder</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/flaechen-rechner/" data-preview="assets/hub/normwerk-flaechen-rechner-art.jpg">
+                  <span class="hub-row-name">Flächen-Rechner</span>
+                  <span class="hub-row-desc">DIN 277, Volumen, Baustoff-Gewicht</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/koordinaten-rechner/" data-preview="assets/hub/normwerk-koordinaten-rechner-art.jpg">
+                  <span class="hub-row-name">Koordinaten-Rechner</span>
+                  <span class="hub-row-desc">WGS84, UTM, Gauß-Krüger</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://normwerk.arcfield.studio/massstab-rechner/" data-preview="assets/hub/normwerk-massstab-rechner-art.jpg">
+                  <span class="hub-row-name">Maßstab-Rechner</span>
+                  <span class="hub-row-desc">1:10 bis 1:500, Slicer-Skalierung</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
 
-      <section class="hub-section" aria-labelledby="hub-normwerk">
-        <div class="hub-head">
-          <div class="hub-head-left">
-            <span class="hub-num" aria-hidden="true">01</span>
-            <h2 class="hub-section-title" id="hub-normwerk"><a href="https://normwerk.arcfield.studio/">Normwerk<span class="hub-head-arrow" aria-hidden="true">↗</span></a></h2>
-          </div>
-          <div class="hub-meta">
-            <span class="hub-sub">Lokale CAD-, 3D- &amp; Farb-Tools — 100% im Browser, ohne Upload</span>
-            <span class="hub-chip">17 Tools</span>
-          </div>
-        </div>
-        <div class="hub-list">
-          <a class="hub-row" href="https://normwerk.arcfield.studio/dxf-viewer/" data-preview="assets/hub/normwerk-dxf-viewer-art.jpg"><span class="hub-row-name">DXF-Viewer</span><span class="hub-row-desc">DXF/SVG öffnen, skalieren, bereinigen</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/stl-reparieren/" data-preview="assets/hub/normwerk-stl-reparieren-art.jpg"><span class="hub-row-name">STL reparieren</span><span class="hub-row-desc">Viewer, Non-Manifold-Reparatur, Druckkosten</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/stl-teilen/" data-preview="assets/hub/normwerk-stl-teilen-art.jpg"><span class="hub-row-name">STL teilen</span><span class="hub-row-desc">Druckbett-Splitter mit Passstiften</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/praesentation/" data-preview="assets/hub/normwerk-praesentation-art.jpg"><span class="hub-row-name">Präsentation &amp; Studio</span><span class="hub-row-desc">Modelle &amp; Pläne als Portfolio-Blatt</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/farbpalette/" data-preview="assets/hub/normwerk-farbpalette-art.jpg"><span class="hub-row-name">Farbpalette &amp; RAL</span><span class="hub-row-desc">OKLCH, WCAG-Kontrast, RAL-Finder</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/colors/" data-preview="assets/hub/normwerk-colors-art.jpg"><span class="hub-row-name">Colors</span><span class="hub-row-desc">Halftone Fluid Palettes, generativ</span><span class="hub-row-right"><span class="hub-status hub-status--accent">Neu</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/geojson-zu-dxf/" data-preview="assets/hub/normwerk-geojson-zu-dxf-art.jpg"><span class="hub-row-name">GeoJSON → DXF</span><span class="hub-row-desc">Lagepläne &amp; Karten umwandeln</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/svg-tools/" data-preview="assets/hub/normwerk-svg-tools-art.jpg"><span class="hub-row-name">SVG-Tools</span><span class="hub-row-desc">Path-Analyse, Schnittlänge, Laserzeit</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/lasercutter-lehre/" data-preview="assets/hub/normwerk-lasercutter-lehre-art.jpg"><span class="hub-row-name">Lasercutter-Lehre</span><span class="hub-row-desc">Kerf- &amp; Steckverbindungen testen</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/parametrische-teile/" data-preview="assets/hub/normwerk-parametrische-teile-art.jpg"><span class="hub-row-name">Parametrische Teile</span><span class="hub-row-desc">Halterungen als STL/DXF</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/schrauben-passungen/" data-preview="assets/hub/normwerk-schrauben-passungen-art.jpg"><span class="hub-row-name">Schrauben &amp; Passungen</span><span class="hub-row-desc">Bohrungen M2–M8 nach ISO 273</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/treppenrechner-din-18065/" data-preview="assets/hub/normwerk-treppenrechner-din-18065-art.jpg"><span class="hub-row-name">Treppenrechner</span><span class="hub-row-desc">DIN 18065, Rampe, Dachneigung</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/gefaelle-rechner/" data-preview="assets/hub/normwerk-gefaelle-rechner-art.jpg"><span class="hub-row-name">Gefälle-Rechner</span><span class="hub-row-desc">Prozent, Grad, 1:n, Sparrenlänge</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/teilungs-rechner/" data-preview="assets/hub/normwerk-teilungs-rechner-art.jpg"><span class="hub-row-name">Teilungs-Rechner</span><span class="hub-row-desc">Raster, Fugen, Bohrbilder</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/flaechen-rechner/" data-preview="assets/hub/normwerk-flaechen-rechner-art.jpg"><span class="hub-row-name">Flächen-Rechner</span><span class="hub-row-desc">DIN 277, Volumen, Baustoff-Gewicht</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/koordinaten-rechner/" data-preview="assets/hub/normwerk-koordinaten-rechner-art.jpg"><span class="hub-row-name">Koordinaten-Rechner</span><span class="hub-row-desc">WGS84, UTM, Gauß-Krüger</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://normwerk.arcfield.studio/massstab-rechner/" data-preview="assets/hub/normwerk-massstab-rechner-art.jpg"><span class="hub-row-name">Maßstab-Rechner</span><span class="hub-row-desc">1:10 bis 1:500, Slicer-Skalierung</span><span class="hub-row-right"><span class="hub-status">Tool</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-        </div>
-      </section>
+        <section class="hub-section" aria-labelledby="hub-portfolio" id="portfolio">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-portfolio">Architektur</h2>
+              <p>Portfolio und interaktive 3D-Exponate</p>
+            </div>
+            <div class="hub-head-end"><a class="hub-section-link" href="https://portfolio.arcfield.studio/" aria-label="Webseite öffnen: Architektur"><span aria-hidden="true">↗</span></a></div>
+          </header>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://portfolio.arcfield.studio/ceu-2147/" id="ceu-2147" data-preview="assets/bento/ceu-2147.webp">
+                  <span class="hub-row-name">CEU 2147</span>
+                  <span class="hub-row-desc">Core Extractor Unit, interaktives 3D-Exponat</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://portfolio.arcfield.studio/" data-preview="assets/bento/ew2-portfolio.webp">
+                  <span class="hub-row-name">Architektur-Portfolio</span>
+                  <span class="hub-row-desc">Werkverzeichnis</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://portfolio.arcfield.studio/ew2/" data-preview="assets/bento/ew2-portfolio.webp">
+                  <span class="hub-row-name">EW2 — Über dem Strom</span>
+                  <span class="hub-row-desc">Besucherzentrum am Kultushafen Duisburg</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="https://portfolio.arcfield.studio/flow-and-grow/">
+                  <span class="hub-row-name">Flow &amp; Grow</span>
+                  <span class="hub-row-desc">Temporärer Festivalstore für Rock am Ring</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+        </section>
 
-      <section class="hub-section" aria-labelledby="hub-portfolio">
-        <div class="hub-head">
-          <div class="hub-head-left">
-            <span class="hub-num" aria-hidden="true">02</span>
-            <h2 class="hub-section-title" id="hub-portfolio"><a href="https://portfolio.arcfield.studio/">Portfolio &amp; Architektur<span class="hub-head-arrow" aria-hidden="true">↗</span></a></h2>
-          </div>
-          <div class="hub-meta">
-            <span class="hub-sub">Architektur-Portfolio und 3D-Exponate</span>
-          </div>
-        </div>
-        <div class="hub-list">
-          <a class="hub-row" href="https://portfolio.arcfield.studio/ceu-2147/" data-preview="assets/bento/ceu-2147.webp"><span class="hub-row-name">CEU 2147</span><span class="hub-row-desc">Core Extractor Unit, interaktives 3D-Exponat</span><span class="hub-row-right"><span class="hub-status">Live</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="https://portfolio.arcfield.studio/" data-preview="assets/bento/ew2-portfolio.webp"><span class="hub-row-name">Architektur-Portfolio</span><span class="hub-row-desc">Werkverzeichnis</span><span class="hub-row-right"><span class="hub-status">Live</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-        </div>
-      </section>
+        <section class="hub-section" aria-labelledby="hub-spiele" id="games">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-spiele">Spiele</h2>
+              <p>Für Android und den Browser</p>
+            </div>
+            <div class="hub-head-end"><span>6 Titel</span></div>
+          </header>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="iron-grid-tactics.html" data-preview="assets/bento/iron-grid-tactics.webp">
+                  <span class="hub-row-name">Iron Grid Tactics</span>
+                  <span class="hub-row-desc">3D-Taktik, 100% offline, Android</span>
+                  <span class="hub-row-end"><span class="hub-status">Geschlossener Test</span><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="circuit-atlas.html" id="circuit-atlas" data-preview="assets/bento/circuit-atlas.webp">
+                  <span class="hub-row-name">Circuit Atlas</span>
+                  <span class="hub-row-desc">F1-Team-Manager, 15 Strecken</span>
+                  <span class="hub-row-end"><span class="hub-status">Geschlossener Test</span><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="pocket-core/" id="pocketcore" data-preview="assets/bento/pocketcore-icon.webp">
+                  <span class="hub-row-name">Pocket Core</span>
+                  <span class="hub-row-desc">Virtuelles Haustier als 3D-PWA</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="apollo11-dsky/">
+                  <span class="hub-row-name">Apollo 11 DSKY</span>
+                  <span class="hub-row-desc">Abstiegssimulation mit Original-AGC-Code</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="neon-void-runner/">
+                  <span class="hub-row-name">Neon Void Runner</span>
+                  <span class="hub-row-desc">Canvas-Shooter</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-row" href="neon-core-defense/">
+                  <span class="hub-row-name">Neon Core Defense</span>
+                  <span class="hub-row-desc">Wave-Defense</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            </ul>
+          <a class="hub-alpha-inline" href="alpha/">Für Spieltests anmelden <span aria-hidden="true">→</span></a>
+        </section>
 
-      <section class="hub-section" aria-labelledby="hub-spiele">
-        <div class="hub-head">
-          <div class="hub-head-left">
-            <span class="hub-num" aria-hidden="true">03</span>
-            <h2 class="hub-section-title" id="hub-spiele"><span>Spiele</span></h2>
-          </div>
-          <div class="hub-meta"><span class="hub-chip">6 Titel</span></div>
-        </div>
-        <div class="hub-list">
-          <a class="hub-row" href="iron-grid-tactics.html" data-preview="assets/bento/iron-grid-tactics.webp"><span class="hub-row-name">Iron Grid Tactics</span><span class="hub-row-desc">3D-Taktik, 100% offline, Android</span><span class="hub-row-right"><span class="hub-status">Closed Test</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="circuit-atlas.html" data-preview="assets/bento/circuit-atlas.webp"><span class="hub-row-name">Circuit Atlas</span><span class="hub-row-desc">F1-Team-Manager, 15 Strecken</span><span class="hub-row-right"><span class="hub-status">Closed Test</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="pocket-core/" data-preview="assets/bento/pocketcore-icon.webp"><span class="hub-row-name">Pocket Core</span><span class="hub-row-desc">Virtuelles Haustier als 3D-PWA</span><span class="hub-row-right"><span class="hub-status">Live</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="apollo11-dsky/" data-tile="A11 // DSKY" data-tile-bg="linear-gradient(135deg,#101820,#243447 55%,#0b3d5c)"><span class="hub-row-name">Apollo 11 DSKY</span><span class="hub-row-desc">Abstiegssimulation mit Original-AGC-Code</span><span class="hub-row-right"><span class="hub-status">Live</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="neon-void-runner/" data-tile="NEON VOID" data-tile-bg="linear-gradient(135deg,#12002b,#3b0a63 60%,#0e7490)"><span class="hub-row-name">Neon Void Runner</span><span class="hub-row-desc">Canvas-Shooter</span><span class="hub-row-right"><span class="hub-status">Live</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-          <a class="hub-row" href="neon-core-defense/" data-tile="NEON CORE" data-tile-bg="linear-gradient(135deg,#04150e,#0a3d2c 55%,#0f766e)"><span class="hub-row-name">Neon Core Defense</span><span class="hub-row-desc">Wave-Defense</span><span class="hub-row-right"><span class="hub-status">Live</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-        </div>
-      </section>
+        <section class="hub-section" aria-labelledby="hub-concept">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-concept">Konzepte</h2>
+              <p>3D-Entwürfe in Arbeit</p>
+            </div>
+            <div class="hub-head-end"></div>
+          </header>
+            <ul class="hub-list" role="list">
+              <li>
+                <div class="hub-row" data-preview="assets/hub/f1-concept.jpg">
+                  <span class="hub-row-name">F1 Concept Cars 2030–2040</span>
+                  <span class="hub-row-desc">Museumsausstellung in Blender &amp; Rhino</span>
+                  <span class="hub-row-end"><span class="hub-status">In Arbeit</span></span>
+                </div>
+              </li>
+            </ul>
+        </section>
 
-      <section class="hub-section" aria-labelledby="hub-concept">
-        <div class="hub-head">
-          <div class="hub-head-left">
-            <span class="hub-num" aria-hidden="true">04</span>
-            <h2 class="hub-section-title" id="hub-concept"><span>3D &amp; Concept</span></h2>
-          </div>
-          <div class="hub-meta"><span class="hub-chip">Konzepte</span></div>
-        </div>
-        <div class="hub-list">
-          <div class="hub-row" data-preview="assets/hub/f1-concept.jpg"><span class="hub-row-name">F1 Concept Cars 2030–2040</span><span class="hub-row-desc">Museumsausstellung in Blender &amp; Rhino</span><span class="hub-row-right"><span class="hub-status">In Arbeit</span></span></div>
-        </div>
-      </section>
+        <section class="hub-section" aria-labelledby="hub-wallpapers" id="wallpaper">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-wallpapers">Wallpapers &amp; Icons</h2>
+            </div>
+            <div class="hub-head-end"><a class="hub-section-link" href="wallpaper/index.html" aria-label="Webseite öffnen: Wallpapers &amp; Icons"><span aria-hidden="true">→</span></a></div>
+          </header>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="wallpaper/index.html" data-preview="assets/bento/wp-brutalist.webp">
+                  <span class="hub-row-name">Windows-11-Suite</span>
+                  <span class="hub-row-desc">4 Stile, 21 Icons, 14 Cursor</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            </ul>
+        </section>
 
-      <section class="hub-section" aria-labelledby="hub-wallpapers">
-        <div class="hub-head">
-          <div class="hub-head-left">
-            <span class="hub-num" aria-hidden="true">05</span>
-            <h2 class="hub-section-title" id="hub-wallpapers"><a href="wallpaper/index.html">Wallpapers &amp; Icons<span class="hub-head-arrow" aria-hidden="true">↗</span></a></h2>
-          </div>
-          <div class="hub-meta">
-            <span class="hub-sub">Desktop-Suite für Windows 11</span>
-          </div>
-        </div>
-        <div class="hub-list">
-          <a class="hub-row" href="wallpaper/index.html" data-preview="assets/bento/wp-brutalist.webp"><span class="hub-row-name">Windows-11-Suite</span><span class="hub-row-desc">4 Stile, 21 Icons, 14 Cursor</span><span class="hub-row-right"><span class="hub-status">Live</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-        </div>
-      </section>
-
-      <section class="hub-section" aria-labelledby="hub-journal">
-        <div class="hub-head">
-          <div class="hub-head-left">
-            <span class="hub-num" aria-hidden="true">06</span>
-            <h2 class="hub-section-title" id="hub-journal"><a href="https://horizons.arcfield.studio/">Journal<span class="hub-head-arrow" aria-hidden="true">↗</span></a></h2>
-          </div>
-          <div class="hub-meta">
-            <span class="hub-sub">Artikel und Essays, DE/EN</span>
-          </div>
-        </div>
-        <div class="hub-list">
-          <a class="hub-row" href="https://horizons.arcfield.studio/" data-tile="FACTUAL HORIZONS" data-tile-bg="linear-gradient(135deg,#1c1917,#44403c 55%,#78350f)"><span class="hub-row-name">Factual Horizons</span><span class="hub-row-desc">Lange Lesestücke ohne Eile</span><span class="hub-row-right"><span class="hub-status">Live</span><span class="hub-arrow" aria-hidden="true">↗</span></span></a>
-        </div>
-      </section>
+        <section class="hub-section" aria-labelledby="hub-journal" id="horizons">
+          <header class="hub-head">
+            <div>
+              <h2 id="hub-journal">Journal</h2>
+            </div>
+            <div class="hub-head-end"><a class="hub-section-link" href="https://horizons.arcfield.studio/" aria-label="Webseite öffnen: Journal"><span aria-hidden="true">↗</span></a></div>
+          </header>
+            <ul class="hub-list" role="list">
+              <li>
+                <a class="hub-row" href="https://horizons.arcfield.studio/">
+                  <span class="hub-row-name">Factual Horizons</span>
+                  <span class="hub-row-desc">Essays und Analysen zu Gesellschaft und Technik, auf Deutsch und Englisch</span>
+                  <span class="hub-row-end"><span class="hub-row-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+            </ul>
+        </section>
+      </div>
     </div>
-    <div id="hub-preview" aria-hidden="true"><img alt="" decoding="async"><div class="hub-preview-tile"></div></div>
   </main>
 
   <footer class="wb-footer">
     <div class="wrap wb-footer-inner">
-      <div class="wb-footer-status">ARCFIELD.STUDIO · NORMWERK v1.4 LIVE · ALPHA-TESTS AKTIV</div>
+      <a class="hub-back" href="#top">Nach oben <span aria-hidden="true">↑</span></a>
       <nav class="wb-footer-links" aria-label="Rechtliches und Kontakt">
         <a href="alpha/">Alpha-Hub</a>
         <a href="privacy.html">Datenschutz</a>
@@ -253,59 +405,6 @@ a.hub-row:hover .hub-arrow { transform: translate(2px, -2px); }
 
   <script src="app.js" defer></script>
   <script src="search.js" defer></script>
-  <script>
-(function () {
-  var preview = document.getElementById('hub-preview');
-  if (!preview) return;
-  if (window.matchMedia('(hover: none)').matches) return;
-  var img = preview.querySelector('img');
-  var tile = preview.querySelector('.hub-preview-tile');
-  var main = document.getElementById('main');
-  function move(e) {
-    var w = 340, h = 212, gap = 24, pad = 12;
-    var x = e.clientX + gap;
-    if (x + w > window.innerWidth - pad) x = e.clientX - w - gap;
-    if (x < pad) x = pad;
-    var y = e.clientY - h / 2;
-    if (y < pad) y = pad;
-    if (y + h > window.innerHeight - pad) y = window.innerHeight - h - pad;
-    preview.style.left = x + 'px';
-    preview.style.top = y + 'px';
-  }
-  function show(row) {
-    var src = row.getAttribute('data-preview');
-    var txt = row.getAttribute('data-tile');
-    if (src) {
-      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
-      preview.classList.add('has-img');
-      preview.classList.remove('has-tile');
-    } else if (txt) {
-      tile.textContent = txt;
-      tile.style.background = row.getAttribute('data-tile-bg') || '';
-      preview.classList.add('has-tile');
-      preview.classList.remove('has-img');
-    } else {
-      return;
-    }
-    preview.classList.add('is-visible');
-  }
-  function hide() { preview.classList.remove('is-visible'); }
-  document.querySelectorAll('[data-preview], [data-tile]').forEach(function (row) {
-    row.addEventListener('mouseenter', function (e) { show(row); move(e); });
-  });
-  if (main) main.addEventListener('mousemove', move);
-  document.querySelectorAll('.hub-list').forEach(function (list) {
-    list.addEventListener('mouseleave', hide);
-  });
-  window.addEventListener('load', function () {
-    setTimeout(function () {
-      document.querySelectorAll('[data-preview]').forEach(function (row) {
-        var pre = new Image();
-        pre.src = row.getAttribute('data-preview');
-      });
-    }, 600);
-  });
-})();
-</script>
+  <script src="hub.js" defer></script>
 </body>
 </html>
