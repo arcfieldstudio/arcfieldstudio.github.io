@@ -35,8 +35,28 @@
     <title>Pocket Core — Arcfield Studio</title>
     <script type="module" crossorigin src="./assets/index-0H0mMayb.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DmbOzvw5.css">
-  </head>
+  <style>/* Arcfield-Leiste */
+.nw-af-strip{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;gap:28px;height:44px;padding:0 16px;color:#ECECE6;background:#0F0F10;border-bottom:1px solid rgba(255,255,255,.16);font-family:Inter,system-ui,sans-serif}
+.nw-af-brand{display:flex;flex:0 0 auto;align-items:center;gap:9px;color:#ECECE6;text-decoration:none}
+.nw-af-brand img{display:block;width:22px;height:22px;filter:invert(1)}
+.nw-af-brand-text{display:flex;flex-direction:column;font-size:10px;font-weight:700;line-height:1.08;letter-spacing:.24em}
+.nw-af-nav{display:flex;align-items:center;min-width:0;gap:20px}
+.nw-af-nav a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#9A978D;text-decoration:none}
+.nw-af-nav a:hover,.nw-af-nav a[aria-current="page"]{color:#ECECE6}
+.nw-af-tools{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.nw-af-search{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:transparent;color:#ECECE6;cursor:pointer;padding:0;text-decoration:none}
+.nw-af-search:hover{border-color:rgba(255,255,255,.55)}
+.nw-af-search svg{width:14px;height:14px}
+.nw-af-lang{height:28px;background:#0F0F10;color:#ECECE6;border:1px solid rgba(255,255,255,.22);border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.06em;padding:0 4px;cursor:pointer;max-width:118px}
+@media(max-width:760px){.nw-af-strip{gap:14px;padding:0 12px}.nw-af-nav{gap:14px}.nw-hide-s{display:none}}
+</style>
+</head>
   <body>
+<div class="nw-af-strip">
+<a class="nw-af-brand" href="https://arcfield.studio/"><img src="https://arcfield.studio/assets/arcfield-logo.svg" width="22" height="22" alt="" aria-hidden="true"><span class="nw-af-brand-text"><span>ARCFIELD</span><span>STUDIO</span></span></a>
+<nav class="nw-af-nav" aria-label="Main navigation"><a href="https://arcfield.studio/" aria-current="page">Overview</a><a href="https://normwerk.arcfield.studio/" class="nw-hide-s">Tools</a><a href="https://portfolio.arcfield.studio/" class="nw-hide-s">Projects</a><a href="https://horizons.arcfield.studio/" class="nw-hide-s">Horizons</a></nav>
+<span class="nw-af-tools"><a class="nw-af-search" href="https://arcfield.studio/" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a><select class="nw-af-lang" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option></select></span>
+</div>
     <div id="app"></div>
-  </body>
+  <script>(function(){var K="arcfield-language",A="arcfield-alpha-language",L=["en","de","fr","es","hi","zh","ja"];function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}var q=new URLSearchParams(location.search).get("lang");var cur=L.indexOf(q)>-1?q:(L.indexOf(g(K))>-1?g(K):(L.indexOf(g(A))>-1?g(A):"en"));var sel=document.querySelector(".nw-af-lang");if(sel){sel.value=cur;sel.addEventListener("change",function(){var v=sel.value;s(K,v);s(A,v);var p=new URLSearchParams(location.search);p.set("lang",v);location.search=p.toString();});}})();</script></body>
 </html>
