@@ -179,3 +179,9 @@
   .af-figures { grid-template-columns: 1fr 1fr; gap: .85rem; }
   .af-figures a:first-child { grid-column: 1 / -1; }
 }
+
+.af-plain-list a > .af-thumb { flex:none; }
+.af-games { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem; }
+.af-games .af-thumb img { width:48px; height:48px; }
+.af-games li a { height:100%; padding-block:1.25rem; }
+@media (max-width:760px) { .af-games { grid-template-columns:1fr; } }
