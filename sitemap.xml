@@ -2,14 +2,48 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://arcfield.studio/</loc></url>
   <url><loc>https://arcfield.studio/index-en.html</loc></url>
-  <url><loc>https://arcfield.studio/iron-grid-tactics.html</loc></url>
-  <url><loc>https://arcfield.studio/iron-grid-tactics-en.html</loc></url>
-  <url><loc>https://arcfield.studio/circuit-atlas.html</loc></url>
-  <url><loc>https://arcfield.studio/circuit-atlas-en.html</loc></url>
-  <url><loc>https://arcfield.studio/wallpaper/</loc></url>
-  <url><loc>https://arcfield.studio/pocket-core/</loc></url>
-  <url><loc>https://arcfield.studio/alpha/</loc></url>
+  <url><loc>https://arcfield.studio/play/</loc></url>
+  <url><loc>https://arcfield.studio/play/en.html</loc></url>
+  <url><loc>https://arcfield.studio/downloads/</loc></url>
+  <url><loc>https://arcfield.studio/downloads/en.html</loc></url>
+  <url><loc>https://arcfield.studio/benchmark/</loc></url>
+  <url><loc>https://arcfield.studio/benchmark/en.html</loc></url>
+  <url><loc>https://arcfield.studio/play/iron-grid-tactics/</loc></url>
+  <url><loc>https://arcfield.studio/play/iron-grid-tactics/en.html</loc></url>
+  <url><loc>https://arcfield.studio/play/circuit-atlas/</loc></url>
+  <url><loc>https://arcfield.studio/play/circuit-atlas/en.html</loc></url>
+  <url><loc>https://arcfield.studio/play/pocket-core/</loc></url>
+  <url><loc>https://arcfield.studio/works/ceu-2147/en.html</loc></url>
+  <url><loc>https://arcfield.studio/works/ceu-2147/</loc></url>
+  <url><loc>https://arcfield.studio/works/en.html</loc></url>
+  <url><loc>https://arcfield.studio/works/ew2/</loc></url>
+  <url><loc>https://arcfield.studio/works/flow-and-grow/</loc></url>
+  <url><loc>https://arcfield.studio/works/</loc></url>
+  <url><loc>https://arcfield.studio/journal/articles/between-utopia-and-control-state.html</loc></url>
+  <url><loc>https://arcfield.studio/journal/articles/crisis-or-cosmos.html</loc></url>
+  <url><loc>https://arcfield.studio/journal/articles/krise-oder-kosmos.html</loc></url>
+  <url><loc>https://arcfield.studio/journal/articles/zwischen-utopie-und-kontrollstaat.html</loc></url>
+  <url><loc>https://arcfield.studio/journal/index-en.html</loc></url>
+  <url><loc>https://arcfield.studio/journal/</loc></url>
+  <url><loc>https://arcfield.studio/tools/colors/</loc></url>
+  <url><loc>https://arcfield.studio/tools/dxf-viewer/</loc></url>
+  <url><loc>https://arcfield.studio/tools/farbpalette/</loc></url>
+  <url><loc>https://arcfield.studio/tools/flaechen-rechner/</loc></url>
+  <url><loc>https://arcfield.studio/tools/gefaelle-rechner/</loc></url>
+  <url><loc>https://arcfield.studio/tools/geojson-zu-dxf/</loc></url>
+  <url><loc>https://arcfield.studio/tools/</loc></url>
+  <url><loc>https://arcfield.studio/tools/koordinaten-rechner/</loc></url>
+  <url><loc>https://arcfield.studio/tools/lasercutter-lehre/</loc></url>
+  <url><loc>https://arcfield.studio/tools/massstab-rechner/</loc></url>
+  <url><loc>https://arcfield.studio/tools/parametrische-teile/</loc></url>
+  <url><loc>https://arcfield.studio/tools/praesentation/</loc></url>
+  <url><loc>https://arcfield.studio/tools/schrauben-passungen/</loc></url>
+  <url><loc>https://arcfield.studio/tools/stl-reparieren/</loc></url>
+  <url><loc>https://arcfield.studio/tools/stl-teilen/</loc></url>
+  <url><loc>https://arcfield.studio/tools/svg-tools/</loc></url>
+  <url><loc>https://arcfield.studio/tools/teilungs-rechner/</loc></url>
+  <url><loc>https://arcfield.studio/tools/treppenrechner-din-18065/</loc></url>
+  <url><loc>https://arcfield.studio/privacy.html</loc></url>
   <url><loc>https://arcfield.studio/impressum.html</loc></url>
   <url><loc>https://arcfield.studio/impressum-en.html</loc></url>
-  <url><loc>https://arcfield.studio/privacy.html</loc></url>
 </urlset>

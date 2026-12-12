@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colors — Halftone Fluid Palettes · Normwerk</title>
+<style>
+  :root{
+    --sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    --bg:#0F0F10;
+    --card:#171719;
+    --ink:#ECECE6;
+    --ink-soft:#C9C7BE;
+    --muted:#9A978D;
+    --hair:rgba(236,236,230,.10);
+    --hair-dark:rgba(236,236,230,.24);
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;
+    height:100dvh;
+    overflow:hidden;
+  }
+  body.light{
+    --bg:#EDEAE3;
+    --card:#FBFAF6;
+    --ink:#1A1917;
+    --ink-soft:#3D3A35;
+    --muted:#6E6A5F;
+    --hair:#DDD9CE;
+    --hair-dark:#C9C5B8;
+  }
+  ::selection{background:var(--ink);color:var(--bg)}
+  /* ---------- Einheitlicher Arcfield-Header ---------- */
+  .af-header{
+    display:flex;align-items:center;gap:28px;
+    height:46px;padding:0 16px;flex:0 0 auto;
+    border-bottom:1px solid var(--hair);
+    background:color-mix(in srgb, var(--bg) 84%, transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    position:relative;z-index:30;
+  }
+  .af-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+  .af-brand img{width:24px;height:24px;display:block}
+  .af-brand-text{display:flex;flex-direction:column;line-height:1.08;font-size:10.5px;font-weight:700;letter-spacing:.24em}
+  .af-nav{display:flex;gap:20px;align-items:center;min-width:0}
+  .af-nav a{
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;white-space:nowrap;
+  }
+  .af-nav a:hover,.af-nav a[aria-current="page"]{color:var(--ink)}
+  .af-crumb{
+    margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+    color:var(--muted);text-transform:uppercase;white-space:nowrap;flex:0 0 auto;
+  }
+  .af-crumb b{color:var(--ink);font-weight:600}
+  @media (max-width:860px){.af-hide-s{display:none}.af-nav{gap:14px}}
+
+  .topbar{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+    padding:14px 20px 12px;border-bottom:1px solid var(--hair);flex:0 0 auto;
+  }
+  .brand{display:flex;align-items:baseline;gap:16px;min-width:0}
+  .brand h1{font-size:17px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+  .brand .sub{
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .topbar .meta{
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);
+    text-transform:uppercase;text-align:right;white-space:nowrap;line-height:1.7;
+  }
+  .topbar .meta b{color:var(--ink);font-weight:600}
+  .controls{
+    display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+    padding:10px 20px;border-bottom:1px solid var(--hair);flex:0 0 auto;
+  }
+  .ctl-spec{
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .ctl-spec b{color:var(--ink);font-weight:600}
+  .btn-reset{
+    margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;
+    background:transparent;color:var(--ink);
+    border:1px solid var(--hair-dark);border-radius:0;
+    padding:8px 14px;cursor:pointer;white-space:nowrap;
+  }
+  .btn-reset:hover{border-color:var(--ink)}
+  .btn-random{
+    font-family:var(--mono);font-size:10px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;
+    background:var(--ink);color:var(--bg);
+    border:1px solid var(--ink);border-radius:0;
+    padding:8px 14px;cursor:pointer;white-space:nowrap;
+  }
+  .btn-random:hover{background:var(--paper);color:var(--ink)}
+  .btn-random:active{transform:translateY(1px)}
+
+  /* ---------- Strip & cards ---------- */
+  .strip{
+    flex:1 1 auto;min-height:0;
+    display:grid;padding:12px;gap:12px;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+  .card{
+    display:flex;flex-direction:column;min-height:0;min-width:0;
+    border:1px solid var(--hair);border-radius:10px;overflow:hidden;
+    background:var(--card);
+  }
+  .card-head{padding:14px 16px 12px;border-bottom:1px solid var(--hair);flex:0 0 auto}
+  .card-head .row1{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-bottom:10px;
+  }
+  .index{
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .index b{color:var(--ink);font-weight:600}
+  .pill{
+    font-family:var(--mono);font-size:8.5px;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;
+    border:1px solid var(--ink);border-radius:999px;
+    padding:3px 9px;color:var(--ink);white-space:nowrap;
+  }
+  .card-head h2{font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.15}
+  .tag{
+    font-family:var(--mono);font-size:10.5px;color:var(--muted);
+    margin-top:4px;letter-spacing:.02em;
+  }
+  .canvas-wrap{position:relative;flex:1 1 auto;min-height:240px;background:var(--hair)}
+  .canvas-wrap canvas{
+    position:absolute;inset:0;width:100%;height:100%;display:block;cursor:zoom-in;
+  }
+  .fallback-msg{
+    position:absolute;inset:auto 0 0 0;padding:8px 12px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+    color:var(--paper);background:rgba(26,25,23,.85);text-transform:uppercase;
+  }
+
+  /* ---------- Card footer ---------- */
+  .card-foot{flex:0 0 auto;border-top:1px solid var(--hair)}
+  .spec-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 12px 9px 16px;border-bottom:1px solid var(--hair);
+  }
+  .spec{
+    font-family:var(--mono);font-size:9px;letter-spacing:.12em;
+    color:var(--muted);text-transform:uppercase;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .spec b{color:var(--ink);font-weight:600}
+  .exports{display:flex;gap:5px}
+  .btn-export{
+    font-family:var(--mono);font-size:9px;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;
+    background:transparent;color:var(--ink);
+    border:1px solid var(--hair-dark);border-radius:0;
+    padding:4px 8px;cursor:pointer;white-space:nowrap;
+  }
+  .btn-export:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+  .swatches{list-style:none}
+  .swatch{
+    display:flex;align-items:center;justify-content:space-between;
+    height:34px;padding:0 14px;
+    border-top:1px solid rgba(0,0,0,.08);
+    font-variant-numeric:tabular-nums;
+  }
+  .swatch .hex{
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.05em;
+  }
+  .swatch .oklch{
+    font-family:var(--mono);font-size:10px;letter-spacing:.02em;opacity:.85;
+    white-space:nowrap;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1240px){
+    .strip{grid-template-columns:repeat(5,minmax(230px,1fr));overflow-x:auto}
+  }
+  @media (max-width:720px){
+    body{height:auto;min-height:100dvh;overflow:visible}
+    .strip{grid-template-columns:minmax(0,1fr);overflow-x:visible}
+    .canvas-wrap{min-height:420px;flex:none;height:56vh}
+    .brand .sub{display:none}
+    .topbar .meta{display:none}
+    .btn-random{margin-left:0}
+  }
+  /* ---------- Theme toggle & ziehbare Parameter ---------- */
+  .btn-theme{
+    font-family:var(--mono);font-size:9.5px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;
+    background:transparent;color:var(--ink-soft);
+    border:1px solid var(--hair-dark);border-radius:8px;
+    padding:6px 11px;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+  }
+  .btn-theme:hover{border-color:var(--ink);color:var(--ink)}
+  .topbar-right{display:flex;align-items:flex-end;gap:16px}
+  .param{cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+  .param b{border-bottom:1px dotted transparent;padding-bottom:1px}
+  .param:hover b{border-bottom-color:currentColor}
+
+  /* ---------- Fullscreen-Inspect ---------- */
+  .inspect{
+    position:fixed;inset:0;z-index:60;background:#0F0F10;
+  }
+  .inspect[hidden]{display:none}
+  .inspect canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .inspect-bar{
+    position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;
+    max-width:calc(100vw - 32px);
+    background:rgba(18,18,20,.55);
+    -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+    border:1px solid rgba(255,255,255,.14);border-radius:16px;
+    padding:12px 18px;color:#ECECE6;
+    transition:opacity .25s ease;
+  }
+  .inspect-title{
+    font-family:var(--mono);font-size:10px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:#ECECE6;white-space:nowrap;
+  }
+  .ictl{display:flex;align-items:center;gap:8px}
+  .ictl label{
+    font-family:var(--mono);font-size:9px;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;color:rgba(236,236,230,.65);white-space:nowrap;
+  }
+  .ictl output{
+    font-family:var(--mono);font-size:10px;color:#ECECE6;min-width:36px;text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  .ictl input[type=range]{
+    -webkit-appearance:none;appearance:none;width:84px;height:16px;background:transparent;cursor:pointer;
+  }
+  .ictl input[type=range]::-webkit-slider-runnable-track{height:1px;background:rgba(255,255,255,.3)}
+  .ictl input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:11px;height:11px;margin-top:-5px;
+    background:#ECECE6;border:none;border-radius:50%;
+  }
+  .ictl input[type=range]::-moz-range-track{height:1px;background:rgba(255,255,255,.3)}
+  .ictl input[type=range]::-moz-range-thumb{
+    width:11px;height:11px;background:#ECECE6;border:none;border-radius:50%;
+  }
+  .ibtn{
+    font-family:var(--mono);font-size:9.5px;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(255,255,255,.08);color:#ECECE6;
+    border:1px solid rgba(255,255,255,.18);border-radius:9px;
+    padding:7px 12px;cursor:pointer;white-space:nowrap;
+  }
+  .ibtn:hover{background:#ECECE6;color:#141415;border-color:#ECECE6}
+  .inspect.hide-ui .inspect-bar{opacity:0;pointer-events:none}
+  .inspect.hide-ui{cursor:none}
+  .inspect-hint{
+    position:absolute;top:16px;right:18px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+    color:rgba(236,236,230,.55);text-transform:uppercase;transition:opacity .25s ease;
+  }
+  .inspect.hide-ui .inspect-hint{opacity:0}
+
+  /* ---------- PNG-Export-Popover ---------- */
+  .png-pop{
+    position:fixed;z-index:80;width:252px;
+    background:rgba(22,22,24,.92);
+    -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+    border:1px solid rgba(255,255,255,.14);border-radius:14px;
+    padding:16px;color:#ECECE6;
+    box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  .png-pop[hidden]{display:none}
+  .pop-title{
+    font-family:var(--mono);font-size:9.5px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:rgba(236,236,230,.55);
+    margin-bottom:14px;
+  }
+  .pop-label{
+    font-size:12.5px;font-weight:600;letter-spacing:.01em;margin-bottom:8px;
+  }
+  .pop-hint{font-size:11px;color:rgba(236,236,230,.6);margin-bottom:10px;line-height:1.45}
+  .pop-seg{display:flex;gap:6px;margin-bottom:10px}
+  .pop-res{
+    flex:1;font-family:var(--mono);font-size:10px;font-weight:600;
+    background:transparent;color:#ECECE6;
+    border:1px solid rgba(255,255,255,.2);border-radius:8px;
+    padding:7px 0;cursor:pointer;font-variant-numeric:tabular-nums;
+  }
+  .pop-res.active{background:#ECECE6;color:#141415;border-color:#ECECE6}
+  .pop-check{
+    display:flex;align-items:center;gap:8px;
+    font-size:11.5px;color:rgba(236,236,230,.85);cursor:pointer;margin-bottom:12px;
+    user-select:none;
+  }
+  .pop-check input{accent-color:#ECECE6;width:14px;height:14px;cursor:pointer}
+  .pop-action{
+    width:100%;font-family:var(--mono);font-size:10px;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;
+    background:#ECECE6;color:#141415;border:1px solid #ECECE6;border-radius:9px;
+    padding:9px 0;cursor:pointer;
+  }
+  .pop-action:hover{opacity:.88}
+  .pop-action.ghost{background:transparent;color:#ECECE6;border-color:rgba(255,255,255,.25)}
+  .pop-action.ghost:hover{border-color:#ECECE6}
+  .pop-sep{height:1px;background:rgba(255,255,255,.12);margin:16px 0}
+
+  @media (prefers-reduced-motion:reduce){
+    .btn-random:active{transform:none}
+  }
+</style>
+<style>
+/* Arcfield-Leiste (einheitlich) */
+.nw-af-strip{box-sizing:border-box;font-size:10px;line-height:1.2;position:sticky;top:0;z-index:90;display:flex;align-items:center;gap:28px;height:44px;padding:0 16px;color:#ECECE6;background:#0F0F10;border-bottom:1px solid rgba(255,255,255,.16);font-family:Inter,system-ui,sans-serif}
+.nw-af-brand{display:flex;flex:0 0 auto;align-items:center;gap:9px;color:#ECECE6;text-decoration:none}
+.nw-af-brand img{display:block;width:22px;height:22px;filter:invert(1)}
+.nw-af-brand-text{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;font-size:10px;font-weight:700;line-height:1.08;letter-spacing:.24em}
+.nw-af-nav{display:flex;align-items:center;min-width:0;gap:20px}
+.nw-af-nav a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#9A978D;text-decoration:none}
+.nw-af-nav a:hover,.nw-af-nav a[aria-current="page"]{color:#ECECE6}
+.nw-af-tools{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.nw-af-search{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:transparent;color:#ECECE6;cursor:pointer;padding:0;text-decoration:none}
+.nw-af-search:hover{border-color:rgba(255,255,255,.55)}
+.nw-af-search svg{width:14px;height:14px}
+.nw-af-lang{height:28px;background:#0F0F10;color:#ECECE6;border:1px solid rgba(255,255,255,.22);border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.06em;padding:0 4px;cursor:pointer;max-width:118px}
+@media(max-width:760px){.nw-af-strip{gap:14px;padding:0 12px}.nw-af-nav{gap:14px}.nw-hide-s{display:none}}
+</style>
+<link rel="stylesheet" href="/assets/arcfield.css">
+<script src="/assets/arcfield.js" defer></script>
+<script type="module" src="/assets/normwerk-handoff.js"></script>
+</head>
+<body>
+  <header class="af-header" data-af-de="" data-af-en="" data-af-language="inline" data-af-theme="normwerk">
+  <a class="af-brand" href="/"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23">ARCFIELD</a>
+  <nav class="af-nav" aria-label="Hauptnavigation">
+    <a href="/tools/" aria-current="page">Tools</a>
+    <a href="/works/">Works</a>
+    <a href="/play/" data-af-play>Spiele & Apps</a>
+    <a href="/downloads/">Downloads</a>
+  </nav>
+  <div class="af-controls"></div>
+</header>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Halftone Fluid Color Palettes</h1>
+      <span class="sub">NORMWERK / HALFTONE</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-theme" id="btn-theme" type="button">Light</button>
+      <p class="meta"><b>001—005</b> · WebGL2 · OKLCH · Seamless Loop</p>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Feste Shader-Parameter">
+    <p class="ctl-spec" aria-label="Parameter per Drag verstellbar"><span class="param" data-param="dot" title="Ziehen zum Aendern">Dot-Size <b id="val-dot">3px</b></span> · <span class="param" data-param="rot" title="Ziehen zum Aendern">Grid-Rotation <b id="val-rot">11°</b></span> · <span class="param" data-param="speed" title="Ziehen zum Aendern">Flow-Speed <b id="val-speed">40%</b></span> · <span class="param" data-param="contrast" title="Ziehen zum Aendern">Contrast <b id="val-contrast">85%</b></span></p>
+    <button class="btn-reset" id="btn-reset" type="button">Reset Presets</button>
+    <button class="btn-random" id="btn-random" type="button">Randomize OKLCH Harmony</button>
+  </section>
+
+  <main class="strip" id="strip" aria-label="Fünf Halftone-Paletten"></main>
+
+  <!-- PNG-Export-Popover -->
+  <div class="png-pop" id="png-pop" hidden>
+    <p class="pop-title" id="pop-title">PNG Export</p>
+    <p class="pop-label">Wallpaper / Artwork</p>
+    <div class="pop-seg">
+      <button type="button" class="pop-res active" data-res="1920x1080">1920 × 1080</button>
+      <button type="button" class="pop-res" data-res="2560x1440">2560 × 1440</button>
+    </div>
+    <label class="pop-check"><input type="checkbox" id="pop-overlay" checked> Spec-Overlay in Ecke</label>
+    <button type="button" class="pop-action" id="pop-wallpaper">Export Wallpaper</button>
+    <div class="pop-sep"></div>
+    <p class="pop-label">Spec Card</p>
+    <p class="pop-hint">Vertikale Karte mit Header, Shader und vollflächigen Farbbalken, hochauflösend.</p>
+    <button type="button" class="pop-action ghost" id="pop-speccard">Export Spec Card</button>
+  </div>
+
+  <!-- Fullscreen-Inspect -->
+  <div class="inspect" id="inspect" hidden>
+    <canvas id="inspect-canvas" aria-label="Fullscreen-Shader-Ansicht"></canvas>
+    <p class="inspect-hint">[H] UI ausblenden · [Esc] schliessen</p>
+    <div class="inspect-bar" id="inspect-bar">
+      <span class="inspect-title" id="inspect-title"></span>
+      <div class="ictl">
+        <label for="i-dot">Dot</label>
+        <input type="range" id="i-dot" min="1.5" max="16" step="0.5" value="3">
+        <output id="i-dot-o">3px</output>
+      </div>
+      <div class="ictl">
+        <label for="i-rot">Rot</label>
+        <input type="range" id="i-rot" min="0" max="45" step="1" value="11">
+        <output id="i-rot-o">11°</output>
+      </div>
+      <div class="ictl">
+        <label for="i-speed">Flow</label>
+        <input type="range" id="i-speed" min="0" max="200" step="1" value="40">
+        <output id="i-speed-o">40%</output>
+      </div>
+      <div class="ictl">
+        <label for="i-contrast">Contrast</label>
+        <input type="range" id="i-contrast" min="40" max="200" step="1" value="85">
+        <output id="i-contrast-o">85%</output>
+      </div>
+      <button type="button" class="ibtn" id="i-export">Export</button>
+      <button type="button" class="ibtn" id="i-close">Close</button>
+    </div>
+  </div>
+
+<script>
+"use strict";
+/* ============================================================
+   Paletten-Presets — definiert in OKLCH [L, C, H°], 5 Farben je Karte
+   ============================================================ */
+const PRESETS = [
+  {
+    name: "Night Halftone", tag: "<NightHalftone />", loop: 12, seed: 0.13,
+    colors: [
+      [0.22, 0.050, 264], [0.38, 0.090, 270], [0.55, 0.110, 255],
+      [0.72, 0.080, 228], [0.89, 0.035,  95]
+    ]
+  },
+  {
+    name: "Sage Halftone", tag: "<HalftoneSage />", loop: 10, seed: 1.71,
+    colors: [
+      [0.28, 0.040, 162], [0.45, 0.060, 156], [0.62, 0.070, 150],
+      [0.78, 0.050, 138], [0.92, 0.020, 112]
+    ]
+  },
+  {
+    name: "Halftone Forest", tag: "<HalftoneForest />", loop: 14, seed: 3.37,
+    colors: [
+      [0.20, 0.050, 146], [0.34, 0.080, 150], [0.50, 0.100, 142],
+      [0.66, 0.090, 128], [0.85, 0.050,  96]
+    ]
+  },
+  {
+    name: "Halftone Mono", tag: "<HalftoneMono />", loop: 8, seed: 5.03, mono: true,
+    colors: [
+      [0.16, 0.000,   0], [0.32, 0.000,   0], [0.52, 0.000,   0],
+      [0.72, 0.000,   0], [0.92, 0.000,   0]
+    ]
+  },
+  {
+    name: "Dot Screen", tag: "<DotScreen />", loop: 11, seed: 7.29,
+    colors: [
+      [0.30, 0.060,  32], [0.48, 0.130,  36], [0.62, 0.140,  55],
+      [0.78, 0.100,  80], [0.93, 0.030,  95]
+    ]
+  }
+];
+
+/* Tiefkopie der Original-Presets fuer "Reset Presets" */
+const PRESET_ORIGINALS = JSON.parse(JSON.stringify(PRESETS));
+
+/* Feste Shader-Parameter (nicht veraenderbar) */
+const PARAMS = { dotSize: 3, rotation: 11, speed: 0.4, contrast: 0.85 };
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- OKLCH -> sRGB ---------- */
+function oklchToRgb(L, C, Hdeg) {
+  const h = Hdeg * Math.PI / 180;
+  const a = C * Math.cos(h), b = C * Math.sin(h);
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+  const l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+  const lin = [
+     4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+  ];
+  return lin.map(function (v) {
+    v = Math.max(0, Math.min(1, v));
+    return v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+  });
+}
+function rgbToHex(rgb) {
+  return "#" + rgb.map(function (v) {
+    const n = Math.round(Math.max(0, Math.min(1, v)) * 255);
+    return (n < 16 ? "0" : "") + n.toString(16);
+  }).join("").toUpperCase();
+}
+function fmtOklch(c) {
+  return "oklch(" + c[0].toFixed(2) + " " + c[1].toFixed(3).replace(/0$/, "") + " " + Math.round(c[2]) + ")";
+}
+function rand(min, max) { return min + Math.random() * (max - min); }
+function clampHue(h) { return ((h % 360) + 360) % 360; }
+
+/* ============================================================
+   WebGL2-Shader — nahtlos loopender Fluid-Gradient + Halftone-Pass
+   Die Loop-Zeit (u_phase 0..1) geht nur über sin/cos ein, daher
+   ist der Zustand bei Phase 0 und 1 identisch (seamless Loop).
+   ============================================================ */
+const VS_SRC = [
+  "#version 300 es",
+  "void main() {",
+  "  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));",
+  "  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);",
+  "}"
+].join("\n");
+
+const FS_SRC = [
+  "#version 300 es",
+  "precision highp float;",
+  "uniform vec2 u_resolution;",
+  "uniform float u_phase;      // 0..1, eine volle Schleife",
+  "uniform vec3 u_colors[5];   // Palettenfarben, sRGB 0..1",
+  "uniform float u_dotSize;    // Zellgroesse in px",
+  "uniform float u_rotation;   // Gitterrotation, Radiant",
+  "uniform float u_contrast;   // Luminanz-Kontrast",
+  "uniform float u_seed;",
+  "out vec4 frag;",
+  "",
+  "float hash(vec2 p) {",
+  "  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);",
+  "}",
+  "float noise(vec2 p) {",
+  "  vec2 i = floor(p), f = fract(p);",
+  "  f = f * f * (3.0 - 2.0 * f);",
+  "  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),",
+  "             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);",
+  "}",
+  "float fbm(vec2 p) {",
+  "  float v = 0.0, a = 0.5;",
+  "  for (int i = 0; i < 4; i++) {",
+  "    v += a * noise(p);",
+  "    p = p * 2.03 + vec2(17.3, 9.1);",
+  "    a *= 0.5;",
+  "  }",
+  "  return v;",
+  "}",
+  "float fbm3(vec2 p) {",
+  "  float v = 0.0, a = 0.5;",
+  "  for (int i = 0; i < 3; i++) {",
+  "    v += a * noise(p);",
+  "    p = p * 2.11 + vec2(13.7, 7.9);",
+  "    a *= 0.5;",
+  "  }",
+  "  return v;",
+  "}",
+  "vec3 palette(float t) {",
+  "  t = clamp(t, 0.0, 1.0) * 4.0;",
+  "  int i = int(floor(t));",
+  "  float f = fract(t);",
+  "  f = f * f * (3.0 - 2.0 * f);",
+  "  vec3 a = u_colors[max(i, 0)];",
+  "  vec3 b = u_colors[min(i + 1, 4)];",
+  "  return mix(a, b, f);",
+  "}",
+  "void main() {",
+  "  vec2 uv = gl_FragCoord.xy / u_resolution;",
+  "  float aspect = u_resolution.x / u_resolution.y;",
+  "  vec2 p = vec2(uv.x * aspect, uv.y) * 2.4 + u_seed * 7.13;",
+  "  float t = u_phase * 6.28318530718;",
+  "  // Stroemung: UVs diagonal rotieren und extrem entlang einer Achse",
+  "  // stauchen, sodass langgezogene Baender statt runder Wolken entstehen.",
+  "  float fang = -0.62 + sin(u_seed * 12.9898) * 0.14;",
+  "  mat2 frot = mat2(cos(fang), -sin(fang), sin(fang), cos(fang));",
+  "  vec2 fp = frot * p;",
+  "  fp = vec2(fp.x * 0.9, fp.y * 3.0);",
+  "  // Dreifaches Domain Warping: fbm(p + fbm(p + fbm(p))), periodisch in t.",
+  "  vec2 w1 = vec2(",
+  "    fbm3(fp + vec2(cos(t) * 0.7, sin(t) * 0.7)),",
+  "    fbm3(fp + vec2(5.2, 1.3) + vec2(sin(t + 1.3) * 0.7, cos(t + 1.3) * 0.7)));",
+  "  vec2 w2 = vec2(",
+  "    fbm3(fp + 1.8 * w1 + vec2(sin(t + 2.1) * 0.6, cos(t + 2.1) * 0.6)),",
+  "    fbm3(fp + 1.8 * w1 + vec2(8.3, 2.8) + vec2(cos(t + 0.7) * 0.6, sin(t + 0.7) * 0.6)));",
+  "  float n = fbm(fp + 2.2 * w2);",
+  "  // Kontrast der Noise-Map vor dem Raster deutlich auseinanderziehen.",
+  "  float m = clamp((n - 0.5) * 1.5 + 0.5, 0.0, 1.0);",
+  "  vec3 col = palette(m);",
+  "  // Halftone/Dot-Screen: Luminanz -> Punktradius auf rotiertem Gitter.",
+  "  float lum = dot(col, vec3(0.299, 0.587, 0.114));",
+  "  lum = clamp((lum - 0.5) * u_contrast + 0.5, 0.0, 1.0);",
+  "  lum = smoothstep(0.04, 0.96, lum);",
+  "  // Papier-Durchbruch: helle Bereiche laufen gegen Off-White aus.",
+  "  col = mix(col, vec3(0.9686, 0.9608, 0.9451), smoothstep(0.62, 0.97, lum) * 0.75);",
+  "  float ca = cos(u_rotation), sa = sin(u_rotation);",
+  "  mat2 rot = mat2(ca, -sa, sa, ca);",
+  "  vec2 gp = rot * gl_FragCoord.xy;",
+  "  float cell = max(u_dotSize, 2.0);",
+  "  vec2 grid = fract(gp / cell) - 0.5;",
+  "  float dist = length(grid) * cell;",
+  "  // Helle Bereiche: Radius 0, keine Punkte. Dunkle: Radius bis",
+  "  // 0.85 * Zelle, Punkte ueberlappen und bilden geschlossene Flaechen.",
+  "  float radius = pow(clamp(1.0 - lum * 1.18, 0.0, 1.0), 1.5) * cell * 0.85;",
+  "  float aa = fwidth(dist) * 1.1 + 0.35;",
+  "  float mask = 1.0 - smoothstep(radius - aa, radius + aa, dist);",
+  "  vec3 ink = col * 0.32;",
+  "  col = mix(col, ink, mask * mix(0.92, 1.0, 1.0 - lum));",
+  "  frag = vec4(col, 1.0);",
+  "}"
+].join("\n");
+
+/* ============================================================
+   WebGL2-Setup pro Karte
+   ============================================================ */
+function compileShader(gl, type, src) {
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    console.error(gl.getShaderInfoLog(sh));
+    return null;
+  }
+  return sh;
+}
+function createProgram(gl) {
+  const vs = compileShader(gl, gl.VERTEX_SHADER, VS_SRC);
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, FS_SRC);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    console.error(gl.getProgramInfoLog(prog));
+    return null;
+  }
+  const u = {};
+  ["u_resolution", "u_phase", "u_colors[0]", "u_dotSize",
+   "u_rotation", "u_contrast", "u_seed"].forEach(function (name) {
+    u[name] = gl.getUniformLocation(prog, name);
+  });
+  return { gl: gl, prog: prog, u: u };
+}
+function paletteUniforms(preset) {
+  const arr = new Float32Array(15);
+  preset.colors.forEach(function (c, i) {
+    const rgb = oklchToRgb(c[0], c[1], c[2]);
+    arr[i * 3] = rgb[0]; arr[i * 3 + 1] = rgb[1]; arr[i * 3 + 2] = rgb[2];
+  });
+  return arr;
+}
+function drawCard(card) {
+  const g = card.glctx;
+  if (!g) return;
+  const gl = g.gl;
+  gl.viewport(0, 0, card.canvas.width, card.canvas.height);
+  gl.useProgram(g.prog);
+  gl.uniform2f(g.u.u_resolution, card.canvas.width, card.canvas.height);
+  gl.uniform1f(g.u.u_phase, card.phase);
+  gl.uniform3fv(g.u["u_colors[0]"], paletteUniforms(card.preset));
+  gl.uniform1f(g.u.u_dotSize, PARAMS.dotSize * card.pixelRatio);
+  gl.uniform1f(g.u.u_rotation, PARAMS.rotation * Math.PI / 180);
+  gl.uniform1f(g.u.u_contrast, PARAMS.contrast);
+  gl.uniform1f(g.u.u_seed, card.preset.seed);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* ============================================================
+   Karten aufbauen (Header / Canvas / Footer + Swatches)
+   ============================================================ */
+const cards = [];
+const stripEl = document.getElementById("strip");
+
+PRESETS.forEach(function (preset, i) {
+  const num = ("0" + (i + 1)).slice(-2);
+  const card = {
+    preset: preset, phase: (i * 0.17) % 1, pixelRatio: 1, index: i,
+    canvas: null, wrap: null, glctx: null, swatchList: null,
+    headEl: null, footEl: null, titleEl: null, tagEl: null
+  };
+
+  const el = document.createElement("article");
+  el.className = "card";
+  el.innerHTML =
+    '<header class="card-head">' +
+      '<div class="row1">' +
+        '<span class="index"><b>' + num + '</b> / 05</span>' +
+        '<span class="pill">Halftone</span>' +
+      '</div>' +
+      '<h2>' + preset.name + '</h2>' +
+      '<p class="tag">' + preset.tag + '</p>' +
+    '</header>' +
+    '<div class="canvas-wrap"><canvas aria-label="Generativer Halftone-Fluid-Verlauf: ' + preset.name + '"></canvas></div>' +
+    '<footer class="card-foot">' +
+      '<div class="spec-row">' +
+        '<span class="spec">Loop <b>' + preset.loop.toFixed(1) + 's</b></span>' +
+        '<span class="exports">' +
+          '<button type="button" class="btn-export" data-export="png">PNG</button>' +
+          '<button type="button" class="btn-export" data-export="glsl">GLSL</button>' +
+          '<button type="button" class="btn-export" data-export="json">JSON</button>' +
+        '</span>' +
+      '</div>' +
+      '<ul class="swatches"></ul>' +
+    '</footer>';
+
+  card.titleEl = el.querySelector("h2");
+  card.tagEl = el.querySelector(".tag");
+  card.tagEl.textContent = preset.tag;
+  card.canvas = el.querySelector("canvas");
+  card.wrap = el.querySelector(".canvas-wrap");
+  card.swatchList = el.querySelector(".swatches");
+  card.headEl = el.querySelector(".card-head");
+  card.footEl = el.querySelector(".card-foot");
+  card.canvas.addEventListener("click", function () { openInspect(card); });
+  el.querySelectorAll(".btn-export").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.dataset.export === "png") { openPop(card, btn); return; }
+      flashButton(btn);
+      if (btn.dataset.export === "glsl") exportGLSL(card);
+      else exportJSON(card);
+    });
+  });
+
+  stripEl.appendChild(el);
+  renderSwatches(card);
+  initCardGL(card);
+  cards.push(card);
+});
+
+function renderSwatches(card) {
+  const hexes = card.preset.colors.map(function (c) {
+    return rgbToHex(oklchToRgb(c[0], c[1], c[2]));
+  });
+  card.hexes = hexes;
+  // Volle Farbbalken, hell nach dunkel sortiert, Text mit Auto-Kontrast
+  const display = card.preset.colors.map(function (c, i) {
+    return { c: c, hex: hexes[i] };
+  }).sort(function (a, b) { return b.c[0] - a.c[0]; });
+  card.displayColors = display;
+  card.swatchList.innerHTML = display.map(function (d) {
+    const fg = d.c[0] >= 0.62 ? "#161511" : "#F5F3EC";
+    return '<li class="swatch" style="background:' + d.hex + ';color:' + fg + '">' +
+      '<span class="hex">' + d.hex + '</span>' +
+      '<span class="oklch">' + fmtOklch(d.c) + '</span>' +
+    '</li>';
+  }).join("");
+  // CSS-Fallback hinter dem Canvas (falls WebGL2 fehlt)
+  card.wrap.style.background =
+    "linear-gradient(160deg," + hexes.join(",") + ")";
+}
+
+function initCardGL(card) {
+  const gl = card.canvas.getContext("webgl2", {
+    preserveDrawingBuffer: true, antialias: false, depth: false, stencil: false
+  });
+  if (!gl) {
+    const msg = document.createElement("div");
+    msg.className = "fallback-msg";
+    msg.textContent = "WebGL2 nicht verfügbar — Palette als Verlauf";
+    card.wrap.appendChild(msg);
+    return;
+  }
+  card.glctx = createProgram(gl);
+}
+
+/* ============================================================
+   Resize + Render-Loop
+   ============================================================ */
+function resizeCard(card) {
+  const w = card.wrap.clientWidth, h = card.wrap.clientHeight;
+  if (!w || !h) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  card.pixelRatio = dpr;
+  const targetW = Math.round(w * dpr), targetH = Math.round(h * dpr);
+  if (card.canvas.width !== targetW || card.canvas.height !== targetH) {
+    card.canvas.width = targetW;
+    card.canvas.height = targetH;
+  }
+}
+const resizeObserver = new ResizeObserver(function () {
+  cards.forEach(resizeCard);
+});
+cards.forEach(function (card) { resizeObserver.observe(card.wrap); });
+cards.forEach(resizeCard);
+
+let lastTs = performance.now();
+function frame(ts) {
+  const dt = Math.min((ts - lastTs) / 1000, 0.1);
+  lastTs = ts;
+  cards.forEach(function (card) {
+    if (!REDUCED) {
+      card.phase = (card.phase + dt * PARAMS.speed / card.preset.loop) % 1;
+    }
+    drawCard(card);
+  });
+  if (inspectCard) {
+    if (!REDUCED) {
+      inspectPhase = (inspectPhase + dt * PARAMS.speed / inspectCard.preset.loop) % 1;
+    }
+    drawInspect();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* Kartenname aus dem dominanten Hue-Winkel ableiten */
+function hueFamily(h) {
+  if (h < 15 || h >= 345) return "Crimson";
+  if (h < 38) return "Ember";
+  if (h < 58) return "Amber";
+  if (h < 82) return "Golden";
+  if (h < 108) return "Chartreuse";
+  if (h < 142) return "Verdant";
+  if (h < 172) return "Sage";
+  if (h < 198) return "Teal";
+  if (h < 228) return "Azure";
+  if (h < 258) return "Cobalt";
+  if (h < 288) return "Violet";
+  if (h < 318) return "Iris";
+  return "Fuchsia";
+}
+function applyPresetName(card, name, tag) {
+  card.preset.name = name;
+  card.titleEl.textContent = name;
+  card.tagEl.textContent = tag;
+}
+
+/* Reset Presets: Originalfarben, -namen, -seeds und -loopzeiten zurueck */
+document.getElementById("btn-reset").addEventListener("click", function () {
+  cards.forEach(function (card, i) {
+    const orig = PRESET_ORIGINALS[i];
+    card.preset.colors = orig.colors.map(function (c) { return c.slice(); });
+    card.preset.seed = orig.seed;
+    card.preset.loop = orig.loop;
+    applyPresetName(card, orig.name, orig.tag);
+    renderSwatches(card);
+  });
+});
+
+/* Randomize: je Karte eine harmonische OKLCH-Abstufung um einen
+   eigenen Basiston; die Mono-Karte bleibt neutral. */
+document.getElementById("btn-random").addEventListener("click", function () {
+  const baseHue = rand(0, 360);
+  const lSteps = [0.26, 0.44, 0.60, 0.76, 0.90];
+  const cSteps = [0.050, 0.100, 0.130, 0.090, 0.040];
+  const hDrift = [-14, -6, 0, 8, 16];
+  cards.forEach(function (card, i) {
+    const hue = clampHue(baseHue + i * 38 + rand(-12, 12));
+    const chromaScale = rand(0.8, 1.15);
+    card.preset.colors = lSteps.map(function (L, j) {
+      const Lj = Math.max(0.08, Math.min(0.97, L + rand(-0.03, 0.03)));
+      if (card.preset.mono) return [Lj, 0.004, hue];
+      const Cj = Math.min(0.16, cSteps[j] * chromaScale * rand(0.9, 1.1));
+      return [Lj, Cj, clampHue(hue + hDrift[j])];
+    });
+    card.preset.seed = rand(0, 10);
+    if (!card.preset.mono) {
+      const family = hueFamily(card.preset.colors[2][2]);
+      applyPresetName(card, family + " Halftone", "<" + family + "Halftone />");
+    }
+    renderSwatches(card);
+  });
+});
+
+/* ============================================================
+   Parameter: zentrale Setter, Drag in der Leiste, Inspect-Slider
+   ============================================================ */
+const PARAM_RANGES = {
+  dot: [1.5, 16], rot: [0, 45], speed: [0, 2], contrast: [0.4, 2]
+};
+function trimNum(v) { return String(Math.round(v * 10) / 10); }
+function setParam(name, value) {
+  const r = PARAM_RANGES[name];
+  value = Math.max(r[0], Math.min(r[1], value));
+  if (name === "dot") PARAMS.dotSize = Math.round(value * 2) / 2;
+  else if (name === "rot") PARAMS.rotation = Math.round(value);
+  else if (name === "speed") PARAMS.speed = Math.round(value * 100) / 100;
+  else PARAMS.contrast = Math.round(value * 100) / 100;
+  syncParamUI();
+}
+function syncParamUI() {
+  const set = function (id, txt) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  const slider = function (id, v) {
+    const el = document.getElementById(id);
+    if (el) el.value = v;
+  };
+  set("val-dot", trimNum(PARAMS.dotSize) + "px");
+  set("val-rot", Math.round(PARAMS.rotation) + "°");
+  set("val-speed", Math.round(PARAMS.speed * 100) + "%");
+  set("val-contrast", Math.round(PARAMS.contrast * 100) + "%");
+  slider("i-dot", PARAMS.dotSize);
+  slider("i-rot", PARAMS.rotation);
+  slider("i-speed", Math.round(PARAMS.speed * 100));
+  slider("i-contrast", Math.round(PARAMS.contrast * 100));
+  set("i-dot-o", trimNum(PARAMS.dotSize) + "px");
+  set("i-rot-o", Math.round(PARAMS.rotation) + "°");
+  set("i-speed-o", Math.round(PARAMS.speed * 100) + "%");
+  set("i-contrast-o", Math.round(PARAMS.contrast * 100) + "%");
+}
+/* Drag auf den Werten in der Leiste */
+document.querySelectorAll(".param").forEach(function (el) {
+  el.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    const name = el.dataset.param;
+    const startX = e.clientX;
+    const start = name === "dot" ? PARAMS.dotSize
+      : name === "rot" ? PARAMS.rotation
+      : name === "speed" ? PARAMS.speed * 100
+      : PARAMS.contrast * 100;
+    const scale = name === "dot" ? 0.06 : name === "rot" ? 0.3 : 1;
+    function move(ev) {
+      const v = start + (ev.clientX - startX) * scale;
+      if (name === "speed" || name === "contrast") setParam(name, v / 100);
+      else setParam(name, v);
+    }
+    function up() {
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+    }
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+  });
+});
+
+/* Theme-Toggle Light/Dark */
+const themeBtn = document.getElementById("btn-theme");
+function applyTheme(light) {
+  document.body.classList.toggle("light", light);
+  themeBtn.textContent = light ? "Dark" : "Light";
+  try { localStorage.setItem("halftone-theme", light ? "light" : "dark"); } catch (err) {}
+}
+try {
+  if (localStorage.getItem("halftone-theme") === "light") applyTheme(true);
+} catch (err) {}
+themeBtn.addEventListener("click", function () {
+  applyTheme(!document.body.classList.contains("light"));
+});
+
+/* ============================================================
+   Fullscreen-Inspect
+   ============================================================ */
+const inspectEl = document.getElementById("inspect");
+const inspectCanvas = document.getElementById("inspect-canvas");
+const inspectTitleEl = document.getElementById("inspect-title");
+let inspectCard = null;
+let inspectGL = null;
+let inspectPhase = 0;
+let inspectPR = 1;
+
+function openInspect(card) {
+  inspectCard = card;
+  inspectPhase = card.phase;
+  if (!inspectGL) {
+    const gl = inspectCanvas.getContext("webgl2", {
+      preserveDrawingBuffer: true, antialias: false, depth: false, stencil: false
+    });
+    inspectGL = gl ? createProgram(gl) : null;
+  }
+  inspectEl.hidden = false;
+  inspectEl.classList.remove("hide-ui");
+  inspectTitleEl.textContent = card.preset.name;
+  syncParamUI();
+  resizeInspect();
+}
+function closeInspect() {
+  inspectEl.hidden = true;
+  inspectEl.classList.remove("hide-ui");
+  inspectCard = null;
+  hidePop();
+}
+function resizeInspect() {
+  if (inspectEl.hidden) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  inspectPR = dpr;
+  inspectCanvas.width = Math.round(window.innerWidth * dpr);
+  inspectCanvas.height = Math.round(window.innerHeight * dpr);
+}
+window.addEventListener("resize", resizeInspect);
+function drawInspect() {
+  if (!inspectCard || !inspectGL) return;
+  const gl = inspectGL.gl;
+  gl.viewport(0, 0, inspectCanvas.width, inspectCanvas.height);
+  gl.useProgram(inspectGL.prog);
+  gl.uniform2f(inspectGL.u.u_resolution, inspectCanvas.width, inspectCanvas.height);
+  gl.uniform1f(inspectGL.u.u_phase, inspectPhase);
+  gl.uniform3fv(inspectGL.u["u_colors[0]"], paletteUniforms(inspectCard.preset));
+  gl.uniform1f(inspectGL.u.u_dotSize, PARAMS.dotSize * inspectPR);
+  gl.uniform1f(inspectGL.u.u_rotation, PARAMS.rotation * Math.PI / 180);
+  gl.uniform1f(inspectGL.u.u_contrast, PARAMS.contrast);
+  gl.uniform1f(inspectGL.u.u_seed, inspectCard.preset.seed);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+document.getElementById("i-close").addEventListener("click", closeInspect);
+document.getElementById("i-export").addEventListener("click", function (e) {
+  if (inspectCard) openPop(inspectCard, e.currentTarget);
+});
+function bindInspectSlider(id, name, divisor) {
+  const el = document.getElementById(id);
+  el.addEventListener("input", function () {
+    setParam(name, parseFloat(el.value) / divisor);
+  });
+}
+bindInspectSlider("i-dot", "dot", 1);
+bindInspectSlider("i-rot", "rot", 1);
+bindInspectSlider("i-speed", "speed", 100);
+bindInspectSlider("i-contrast", "contrast", 100);
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    if (popEl && !popEl.hidden) hidePop();
+    else if (!inspectEl.hidden) closeInspect();
+    return;
+  }
+  if ((e.key === "h" || e.key === "H") && !inspectEl.hidden &&
+      !(e.target && e.target.tagName === "TEXTAREA")) {
+    inspectEl.classList.toggle("hide-ui");
+  }
+});
+
+/* ============================================================
+   PNG-Export-Popover
+   ============================================================ */
+const popEl = document.getElementById("png-pop");
+const popTitleEl = document.getElementById("pop-title");
+let popCard = null;
+let popRes = "1920x1080";
+function openPop(card, anchorEl) {
+  popCard = card;
+  popTitleEl.textContent = "PNG Export — " + card.preset.name;
+  popEl.hidden = false;
+  const r = anchorEl.getBoundingClientRect();
+  const w = popEl.offsetWidth, h = popEl.offsetHeight;
+  const x = Math.min(Math.max(8, r.left), Math.max(8, window.innerWidth - w - 8));
+  let y = r.bottom + 8;
+  if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 8);
+  popEl.style.left = x + "px";
+  popEl.style.top = y + "px";
+}
+function hidePop() {
+  popEl.hidden = true;
+  popCard = null;
+}
+document.querySelectorAll(".pop-res").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".pop-res").forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    popRes = btn.dataset.res;
+  });
+});
+document.getElementById("pop-wallpaper").addEventListener("click", function () {
+  if (!popCard) return;
+  const card = popCard;
+  exportWallpaper(card, popRes, document.getElementById("pop-overlay").checked);
+  hidePop();
+});
+document.getElementById("pop-speccard").addEventListener("click", function () {
+  if (!popCard) return;
+  const card = popCard;
+  exportSpecCard(card);
+  hidePop();
+});
+document.addEventListener("pointerdown", function (e) {
+  if (popEl.hidden) return;
+  if (popEl.contains(e.target)) return;
+  if (e.target.closest && e.target.closest("[data-export='png']")) return;
+  if (e.target.id === "i-export") return;
+  hidePop();
+});
+syncParamUI();
+
+/* ============================================================
+   Exporte pro Karte: PNG / GLSL-Snippet / JSON
+   ============================================================ */
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+function slug(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+function flashButton(btn) {
+  const old = btn.textContent;
+  btn.textContent = "OK";
+  setTimeout(function () { btn.textContent = old; }, 900);
+}
+function makeGradientCanvas(card, W, H) {
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  card.hexes.forEach(function (hex, i) { grad.addColorStop(i / 4, hex); });
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+  return c;
+}
+function grabShaderImage(card, W, H, dotRefWidth) {
+  const canvas = card.canvas;
+  const prevW = canvas.width, prevH = canvas.height, prevPR = card.pixelRatio;
+  canvas.width = W; canvas.height = H;
+  card.pixelRatio = W / Math.max(dotRefWidth, 1);
+  drawCard(card);
+  const copy = document.createElement("canvas");
+  copy.width = W; copy.height = H;
+  copy.getContext("2d").drawImage(canvas, 0, 0);
+  card.pixelRatio = prevPR;
+  resizeCard(card);
+  drawCard(card);
+  return copy;
+}
+function shaderImage(card, W, H, dotRefWidth) {
+  return card.glctx ? grabShaderImage(card, W, H, dotRefWidth)
+    : makeGradientCanvas(card, W, H);
+}
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+/* Dezente Info-Ecke unten links im Wallpaper-PNG */
+function drawSpecOverlay(ctx, card, W, H) {
+  const k = W / 1920;
+  const pad = 32 * k;
+  const pillW = 412 * k, pillH = 132 * k;
+  const x = pad, y = H - pad - pillH;
+  const mono = "ui-monospace, Consolas, monospace";
+  ctx.save();
+  roundRectPath(ctx, x, y, pillW, pillH, 16 * k);
+  ctx.fillStyle = "rgba(15,15,16,0.58)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.20)";
+  ctx.lineWidth = Math.max(1, k);
+  ctx.stroke();
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+  try { ctx.letterSpacing = "0px"; } catch (e) {}
+  ctx.fillStyle = "#F4F2EC";
+  ctx.font = "600 " + (25 * k) + "px Inter, 'Helvetica Neue', Arial, sans-serif";
+  ctx.fillText(card.preset.name, x + 20 * k, y + 36 * k);
+  const items = card.displayColors || card.preset.colors.map(function (c, i) {
+    return { c: c, hex: card.hexes[i] };
+  });
+  const chip = 22 * k, chipY = y + 50 * k, colW = 74 * k;
+  ctx.font = "500 " + (11 * k) + "px " + mono;
+  items.forEach(function (d, i) {
+    const cx = x + 20 * k + i * colW;
+    ctx.fillStyle = d.hex;
+    roundRectPath(ctx, cx, chipY, chip, chip, 5 * k);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.30)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = "#F4F2EC";
+    ctx.fillText(d.hex, cx, chipY + chip + 19 * k);
+  });
+  ctx.textAlign = "right";
+  ctx.fillStyle = "rgba(244,242,236,0.60)";
+  ctx.font = "500 " + (10 * k) + "px " + mono;
+  try { ctx.letterSpacing = (2 * k) + "px"; } catch (e) {}
+  ctx.fillText("NORMWERK // ARCFIELD.STUDIO", x + pillW - 20 * k, y + pillH - 14 * k);
+  ctx.restore();
+}
+function exportWallpaper(card, res, withOverlay) {
+  const parts = res.split("x");
+  const W = parseInt(parts[0], 10), H = parseInt(parts[1], 10);
+  const img = shaderImage(card, W, H, window.innerWidth);
+  if (withOverlay) drawSpecOverlay(img.getContext("2d"), card, W, H);
+  img.toBlob(function (b) {
+    if (b) downloadBlob(b, slug(card.preset.name) + "-wallpaper-" + W + "x" + H + ".png");
+  }, "image/png");
+}
+/* Einzelne Karte (Header + Shader + Farbbalken) als hochauflösendes PNG */
+function exportSpecCard(card) {
+  const W = 1080;
+  const cssW = Math.max(card.wrap.clientWidth, 1);
+  const s = W / cssW;
+  const headH = Math.round(card.headEl.offsetHeight * s);
+  const canvasH = Math.round(card.wrap.clientHeight * s);
+  const specH = Math.round(card.footEl.querySelector(".spec-row").offsetHeight * s);
+  const barH = Math.round(card.swatchList.querySelector(".swatch").offsetHeight * s);
+  const H = headH + canvasH + specH + barH * 5;
+  const out = document.createElement("canvas");
+  out.width = W; out.height = H;
+  const ctx = out.getContext("2d");
+  const bodyCs = getComputedStyle(document.body);
+  const cardBg = (bodyCs.getPropertyValue("--card") || "#171719").trim();
+  const ink = (bodyCs.getPropertyValue("--ink") || "#ECECE6").trim();
+  const muted = (bodyCs.getPropertyValue("--muted") || "#9A978D").trim();
+  const hair = (bodyCs.getPropertyValue("--hair-dark") || "#888888").trim();
+  const padX = 16 * s;
+  const mono = "ui-monospace, Consolas, monospace";
+  const sans = "Inter, 'Helvetica Neue', Arial, sans-serif";
+  const lineH = Math.max(1, Math.round(s));
+  ctx.save();
+  roundRectPath(ctx, 0, 0, W, H, 34 * s);
+  ctx.clip();
+  ctx.fillStyle = cardBg;
+  ctx.fillRect(0, 0, W, H);
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+  // Header: Index links, Pill rechts
+  ctx.font = "500 " + (10 * s) + "px " + mono;
+  const num = ("0" + (card.index + 1)).slice(-2);
+  ctx.fillStyle = ink;
+  ctx.fillText(num, padX, 24 * s);
+  const numW = ctx.measureText(num).width;
+  ctx.fillStyle = muted;
+  ctx.fillText(" / 05", padX + numW, 24 * s);
+  ctx.font = "600 " + (8.5 * s) + "px " + mono;
+  try { ctx.letterSpacing = (1.4 * s) + "px"; } catch (e) {}
+  const pillTextW = ctx.measureText("HALFTONE").width;
+  try { ctx.letterSpacing = "0px"; } catch (e) {}
+  const pillW = pillTextW + 18 * s, pillH = 19 * s;
+  const pillX = W - padX - pillW, pillY = 14 * s;
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = Math.max(1, s);
+  roundRectPath(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+  ctx.stroke();
+  ctx.fillStyle = ink;
+  ctx.fillText("HALFTONE", pillX + 9 * s, pillY + pillH / 2 + 3.2 * s);
+  // Titel + technischer Tag
+  ctx.font = "650 " + (16 * s) + "px " + sans;
+  ctx.fillText(card.preset.name, padX, 56 * s);
+  ctx.font = "400 " + (10.5 * s) + "px " + mono;
+  ctx.fillStyle = muted;
+  ctx.fillText(card.preset.tag, padX, headH - 12 * s);
+  ctx.fillStyle = hair;
+  ctx.fillRect(0, headH - lineH, W, lineH);
+  // Shader-Fläche
+  const img = shaderImage(card, W, canvasH, cssW);
+  ctx.drawImage(img, 0, headH, W, canvasH);
+  // Spec-Zeile mit Loop + Mini-Export-Buttons
+  let y = headH + canvasH;
+  ctx.fillStyle = hair;
+  ctx.fillRect(0, y, W, lineH);
+  ctx.textAlign = "left";
+  ctx.font = "500 " + (9 * s) + "px " + mono;
+  try { ctx.letterSpacing = (1 * s) + "px"; } catch (e) {}
+  ctx.fillStyle = muted;
+  ctx.fillText("LOOP " + card.preset.loop.toFixed(1) + "S", padX, y + specH / 2 + 3.2 * s);
+  try { ctx.letterSpacing = "0px"; } catch (e) {}
+  const labels = ["PNG", "GLSL", "JSON"];
+  let bx = W - 12 * s;
+  ctx.font = "600 " + (9 * s) + "px " + mono;
+  for (let bi = labels.length - 1; bi >= 0; bi--) {
+    const bw = ctx.measureText(labels[bi]).width + 16 * s;
+    const bh = 20 * s;
+    bx -= bw;
+    roundRectPath(ctx, bx, y + (specH - bh) / 2, bw, bh, 2 * s);
+    ctx.strokeStyle = hair;
+    ctx.lineWidth = Math.max(1, Math.round(s * 0.7));
+    ctx.stroke();
+    ctx.fillStyle = ink;
+    ctx.fillText(labels[bi], bx + 8 * s, y + specH / 2 + 3.2 * s);
+    bx -= 5 * s;
+  }
+  y += specH;
+  ctx.fillStyle = hair;
+  ctx.fillRect(0, y - lineH, W, lineH);
+  (card.displayColors || []).forEach(function (d) {
+    ctx.fillStyle = d.hex;
+    ctx.fillRect(0, y, W, barH);
+    ctx.fillStyle = d.c[0] >= 0.62 ? "#161511" : "#F5F3EC";
+    ctx.font = "600 " + (11 * s) + "px " + mono;
+    ctx.fillText(d.hex, 14 * s, y + barH / 2 + 4 * s);
+    ctx.textAlign = "right";
+    ctx.font = "400 " + (10 * s) + "px " + mono;
+    ctx.fillText(fmtOklch(d.c), W - 14 * s, y + barH / 2 + 3.6 * s);
+    ctx.textAlign = "left";
+    y += barH;
+  });
+  ctx.restore();
+  out.toBlob(function (b) {
+    if (b) downloadBlob(b, slug(card.preset.name) + "-spec-card.png");
+  }, "image/png");
+}
+function exportGLSL(card) {
+  const p = card.preset;
+  const cols = p.colors.map(function (c, i) {
+    const rgb = oklchToRgb(c[0], c[1], c[2]);
+    return "vec3(" + rgb.map(function (v) { return v.toFixed(4); }).join(", ") + ")  // " +
+      card.hexes[i] + "  " + fmtOklch(c);
+  });
+  const header = [
+    "// " + p.name + " — Halftone Fluid Palette (WebGL2 / GLSL ES 3.00)",
+    "// Loop: " + p.loop.toFixed(1) + "s (u_phase 0..1, nahtlos)",
+    "// Parameter: u_dotSize=" + PARAMS.dotSize + "px  u_rotation=" + PARAMS.rotation +
+      "deg  u_contrast=" + PARAMS.contrast.toFixed(2) + "  u_seed=" + p.seed.toFixed(2),
+    "// u_colors (sRGB 0..1, mit Hex + OKLCH zur Kontrolle):",
+    cols.map(function (line) { return "//   " + line; }).join("\n"),
+    ""
+  ].join("\n");
+  const src = header + "// --- Vertex ---\n" + VS_SRC + "\n\n// --- Fragment ---\n" + FS_SRC + "\n";
+  downloadBlob(new Blob([src], { type: "text/plain;charset=utf-8" }), slug(p.name) + ".glsl");
+}
+function exportJSON(card) {
+  const p = card.preset;
+  const data = {
+    name: p.name,
+    tag: p.tag.replace(/^</, "").replace(/ \/>$/, ""),
+    loopSeconds: p.loop,
+    seed: Math.round(p.seed * 100) / 100,
+    params: {
+      dotSizePx: PARAMS.dotSize,
+      gridRotationDeg: PARAMS.rotation,
+      flowSpeed: PARAMS.speed,
+      contrast: PARAMS.contrast
+    },
+    colors: p.colors.map(function (c, i) {
+      return {
+        hex: card.hexes[i],
+        oklch: {
+          lightness: Math.round(c[0] * 1000) / 1000,
+          chroma: Math.round(c[1] * 1000) / 1000,
+          hue: Math.round(c[2] * 10) / 10
+        },
+        rgb: oklchToRgb(c[0], c[1], c[2]).map(function (v) {
+          return Math.round(Math.max(0, Math.min(1, v)) * 255);
+        })
+      };
+    })
+  };
+  downloadBlob(
+    new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" }),
+    slug(p.name) + ".json"
+  );
+}
+</script>
+</body>
+</html>

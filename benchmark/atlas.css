@@ -1,0 +1,79 @@
+body { margin:0; color:var(--af-ink); background:var(--af-paper); font: 400 15px/1.5 var(--af-sans); }
+#atlas {
+  --signal:#125dba; --orange:#a6410b; --surface:#fff; --sub:var(--af-muted);
+  max-width:1460px; margin:auto; padding:24px clamp(14px,3vw,44px);
+  font-variant-numeric:tabular-nums;
+}
+[data-arcfield-theme="dark"] #atlas { --signal:#7fc5ff; --orange:#ffab70; --surface:#20272c; }
+#atlas * { box-sizing:border-box; min-width:0; }
+#atlas :is(section,article,details) { scroll-margin-top:calc(var(--af-header-height) + 15px); }
+#atlas :is(h1,h2,h3,p,figure) { margin:0; }
+#atlas h1 { font-size:clamp(28px,3vw,43px); letter-spacing:-.04em; font-weight:690; line-height:1.15; }
+#atlas h1 span { color:var(--sub); font-size:.58em; letter-spacing:-.02em; white-space:nowrap; font-weight:450; }
+#atlas h2 { font-size:23px; letter-spacing:-.025em; }
+#atlas h3 { font-size:15px; font-weight:650; letter-spacing:-.015em; }
+#atlas :is(p,small,figcaption) { color:var(--sub); font-size:13px; }
+#atlas a { color:inherit; text-underline-offset:4px; }
+#atlas .row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:9px 16px; }
+#atlas nav { display:flex; gap:16px; flex-wrap:wrap; font-size:14px; }
+#atlas .filters { border-block:1px solid var(--af-line); padding:10px 0; margin:18px 0; justify-content:flex-start; }
+#atlas .filters output { font-size:13px; color:var(--sub); margin-left:auto; }
+#atlas :is(button,select) { background:var(--surface); color:inherit; cursor:pointer; padding:8px 11px; font:500 13px var(--af-sans); border:1px solid var(--af-line); border-radius:4px; }
+#atlas button:hover { border-color:var(--af-ink); }
+#atlas button[aria-pressed=true] { color:var(--af-paper); background:var(--af-ink); border-color:var(--af-ink); }
+#atlas :focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+#atlas .choices { display:flex; gap:4px; flex-wrap:wrap; }
+#atlas .dashboard { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,2.18fr) minmax(0,1fr); grid-template-areas:"median main museum" "cost main sat"; gap:12px; }
+#atlas .panel { padding:15px; background:var(--surface); border:1px solid var(--af-line); border-radius:5px; }
+#atlas .primary { grid-area:main; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+#atlas .primary h2 { font-size:21px; }
+#atlas .primary .reading { color:var(--signal); font-size:24px; font-weight:640; letter-spacing:-.03em; }
+#atlas .chart { display:block; width:100%; overflow:visible; margin:9px 0; }
+#atlas .chart text { fill:var(--sub); font:11px var(--af-sans); }
+#atlas .chart .model-name { fill:var(--af-ink); font-size:12px; font-weight:600; paint-order:stroke; stroke:var(--surface); stroke-width:4px; }
+#atlas .grid-line { stroke:var(--af-line); stroke-width:.7; }
+#atlas .pt { cursor:crosshair; stroke:var(--surface); stroke-width:1; }
+#atlas .pt:is(:focus,:hover) { stroke:var(--af-ink); stroke-width:2; outline:none; }
+#atlas .mini { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0; }
+#atlas .mini svg { display:block; width:100%; height:58px; }
+#atlas .mini figcaption { text-align:center; font-size:12px; }
+#atlas .bicycle svg * { stroke:var(--af-ink); }
+#atlas .satbar-row { display:grid; grid-template-columns:76px 1fr 45px; gap:5px; align-items:center; font-size:12px; padding:4px 0; }
+#atlas .satbar-row b { text-align:right; font-weight:550; }
+#atlas .track { height:7px; background:var(--af-line); position:relative; }
+#atlas .track i { display:block; background:var(--signal); height:100%; }
+#atlas .track span { position:absolute; width:2px; top:-3px; bottom:-3px; background:var(--af-ink); }
+#atlas .arch { border-top:1px solid var(--af-line); margin-top:12px; padding-top:10px; color:var(--orange); font-size:14px; }
+#atlas .block { margin-top:32px; border-top:1px solid var(--af-line); padding-top:20px; }
+#atlas .block > p { margin:6px 0 14px; max-width:78ch; }
+#atlas summary { cursor:pointer; font-weight:550; padding:10px 0; }
+#atlas .details { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:12px; margin:12px 0; }
+#atlas .wide { max-width:960px; margin-inline:auto; }
+#atlas .scroll { overflow:auto; max-height:60vh; }
+#atlas table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; text-align:right; }
+#atlas :is(td,th) { padding:9px; border-bottom:1px solid var(--af-line); white-space:nowrap; }
+#atlas th { background:var(--af-paper); }
+#atlas thead th { position:sticky; top:0; z-index:1; }
+#atlas tr > :first-child { text-align:left; left:0; position:sticky; background:var(--af-paper); }
+#atlas thead tr > :first-child { z-index:2; }
+#atlas .reached { color:var(--af-active); background:var(--af-tint); font-weight:650; }
+#atlas .gallery { margin-top:15px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+#atlas .gallery svg { display:block; max-width:100%; width:100%; height:240px; }
+#atlas .gallery .plan svg { background:white; }
+#atlas pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; }
+#atlas .range { width:min(340px,100%); accent-color:var(--signal); }
+#atlas .methods p { max-width:78ch; margin:8px 0; }
+#atlas footer { margin:32px 0; font-size:13px; }
+#atlas-tip { position:fixed; z-index:120; pointer-events:none; background:var(--af-ink); color:var(--af-paper); max-width:min(310px,90vw); padding:10px 13px; border-radius:4px; font:13px/1.5 var(--af-sans); white-space:pre-line; overflow-wrap:anywhere; }
+@media(max-width:1050px) {
+  #atlas .dashboard { grid-template-columns:1fr 1fr; grid-template-areas:"main main" "median cost" "sat museum"; }
+  #atlas .primary .chart { max-width:680px; margin:auto; }
+}
+@media(max-width:600px) {
+  #atlas .dashboard { grid-template-columns:1fr; grid-template-areas:"main" "median" "cost" "sat" "museum"; }
+  #atlas .gallery { grid-template-columns:1fr; }
+  #atlas .filters output { margin-left:0; }
+  #atlas .panel { padding:12px; }
+  #atlas nav { gap:12px; font-size:13px; }
+  #atlas .choices button { font-size:12px; padding:9px 7px; }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Normwerk — CAD, Vermessung & 3D-Druck",
+  "short_name": "Normwerk",
+  "description": "100 % lokale Werkzeuge für STL/OBJ/3MF, DXF/SVG, GeoJSON, Koordinaten, DIN-Normen, Lasercutter und Modellbau — komplett offline nutzbar.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#18181b",
+  "lang": "de-DE"
+}

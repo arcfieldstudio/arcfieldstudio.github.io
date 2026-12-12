@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>DS Deck Core</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #000000;
+        overflow: hidden;
+        touch-action: none;
+        overscroll-behavior: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+
+      #game {
+        width: 100%;
+        height: 100%;
+        background: #000000;
+        touch-action: none;
+      }
+
+      /* Hide EmulatorJS branding / ad elements */
+      .ejs_ad_iframe,
+      .ejs_start_button_logo {
+        display: none !important;
+      }
+
+      /* Toggleable virtual touch overlay (auto-hidden when hardware controller is active) */
+      html.ds-hide-touch .ejs_virtualGamepad_parent,
+      html.ds-hide-touch .ejs_virtualGamepad_button,
+      html.ds-hide-touch [class*='virtualGamepad'] {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <script>
+      (function bootEmulatorFrame() {
+        var params = new URLSearchParams(window.location.search);
+        var sessionId = params.get('session');
+        var bridgeMap = window.parent && window.parent.__DS_DECK_BRIDGE__;
+        var session = sessionId && bridgeMap ? bridgeMap[sessionId] : null;
+
+        if (!session) {
+          return;
+        }
+
+        function setTouchHidden(visible) {
+          document.documentElement.classList.toggle('ds-hide-touch', !visible);
+        }
+
+        setTouchHidden(session.touchOverlayVisible);
+
+        function unlockAudio() {
+          try {
+            var emu = window.EJS_emulator;
+            var mod = emu && emu.gameManager && emu.gameManager.Module;
+            var ctx =
+              (mod && mod.SDL2 && mod.SDL2.audioContext) ||
+              (emu && emu.audioContext) ||
+              null;
+            if (ctx && typeof ctx.resume === 'function' && ctx.state === 'suspended') {
+              ctx.resume().catch(function () {});
+            }
+          } catch (_err) {
+            // Ignore audio resume errors before user gesture
+          }
+        }
+
+        function handleFirstGesture() {
+          unlockAudio();
+        }
+        window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+        window.addEventListener('touchstart', handleFirstGesture, { passive: true });
+        window.addEventListener('keydown', handleFirstGesture, { passive: true });
+
+        function readSram() {
+          try {
+            var gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+            if (!gm || typeof gm.getSaveFile !== 'function') return null;
+            var data = gm.getSaveFile(false);
+            if (!data || !data.byteLength) return null;
+            return data instanceof Uint8Array ? new Uint8Array(data) : new Uint8Array(data);
+          } catch (_err) {
+            return null;
+          }
+        }
+
+        function writeSram(bytes) {
+          try {
+            var gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+            if (!gm || !gm.FS || typeof gm.getSaveFilePath !== 'function') return false;
+            var savePath = gm.getSaveFilePath();
+            if (!savePath) return false;
+            var dir = savePath.substring(0, savePath.lastIndexOf('/'));
+            if (dir) {
+              try {
+                gm.FS.mkdirTree(dir);
+              } catch (_e) {
+                // Directory already exists
+              }
+            }
+            var data = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+            gm.FS.writeFile(savePath, data);
+            if (typeof gm.loadSaveFiles === 'function') {
+              gm.loadSaveFiles();
+            }
+            return true;
+          } catch (_err) {
+            return false;
+          }
+        }
+
+        function setLayout(layout) {
+          try {
+            var emu = window.EJS_emulator;
+            if (emu && typeof emu.changeSettingOption === 'function') {
+              emu.changeSettingOption('desmume_screens_layout', layout);
+              return true;
+            }
+          } catch (_err) {
+            // Core may not have finished initializing yet
+          }
+          return false;
+        }
+
+        function quickSave() {
+          try {
+            var gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+            if (!gm || typeof gm.getState !== 'function') return null;
+            var state = gm.getState();
+            if (!state || !state.byteLength) return null;
+            return state instanceof Uint8Array ? new Uint8Array(state) : new Uint8Array(state);
+          } catch (_err) {
+            return null;
+          }
+        }
+
+        function quickLoad(bytes) {
+          try {
+            var gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+            if (!gm || typeof gm.loadState !== 'function') return false;
+            var data = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+            gm.loadState(data);
+            return true;
+          } catch (_err) {
+            return false;
+          }
+        }
+
+        // Configure EmulatorJS globals (strictly single-threaded for GitHub Pages)
+        window.EJS_player = '#game';
+        window.EJS_core = session.core;
+        window.EJS_gameUrl = session.romBlobUrl;
+        window.EJS_gameName = session.gameName;
+        window.EJS_pathtodata = session.dataPath;
+        window.EJS_threads = false;
+        window.EJS_startOnLoaded = true;
+        window.EJS_AdUrl = '';
+        window.EJS_color = '#000000';
+        window.EJS_backgroundColor = '#000000';
+        window.EJS_language = 'de-DE';
+        window.EJS_defaultOptions = {
+          desmume_screens_layout: session.layout,
+          'save-state-location': 'keep in browser',
+        };
+        window.EJS_Buttons = {
+          playPause: true,
+          restart: true,
+          mute: true,
+          settings: true,
+          fullscreen: true,
+          saveState: true,
+          loadState: true,
+          screenRecord: false,
+          gamepad: true,
+          cheat: false,
+          volume: true,
+          saveSavFiles: true,
+          loadSavFiles: true,
+          quickSave: true,
+          quickLoad: true,
+          screenshot: false,
+          cacheManager: false,
+          exitEmulation: false,
+        };
+
+        window.EJS_onGameStart = function () {
+          if (session.initialSram && session.initialSram.byteLength > 0) {
+            writeSram(session.initialSram);
+          }
+          setLayout(session.layout);
+          setTouchHidden(session.touchOverlayVisible);
+          unlockAudio();
+          session.onReady({
+            readSram: readSram,
+            writeSram: writeSram,
+            quickSave: quickSave,
+            quickLoad: quickLoad,
+            setLayout: setLayout,
+            setTouchOverlayVisible: setTouchHidden,
+            unlockAudio: unlockAudio,
+          });
+        };
+
+        window.EJS_onSaveUpdate = function (event) {
+          var bytes = (event && event.save) || readSram();
+          if (bytes && bytes.byteLength > 0) {
+            session.onSramUpdate(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
+          }
+        };
+
+        window.EJS_onSaveState = function (event) {
+          if (event && event.state) {
+            var stateBytes =
+              event.state instanceof Uint8Array ? event.state : new Uint8Array(event.state);
+            var screenshotBytes =
+              event.screenshot instanceof Uint8Array ? event.screenshot : undefined;
+            session.onSaveState(stateBytes, screenshotBytes);
+          }
+        };
+
+        window.EJS_onLoadState = function () {
+          return session.onLoadState();
+        };
+
+        var loader = document.createElement('script');
+        loader.src = session.dataPath + 'loader.js';
+        loader.async = true;
+        loader.onerror = function () {
+          session.onError(
+            'EmulatorJS-Core konnte nicht geladen werden. Prüfe beim ersten Start deine Internetverbindung (danach offline verfügbar).',
+          );
+        };
+        document.body.appendChild(loader);
+      })();
+    </script>
+  </body>
+</html>

@@ -418,7 +418,7 @@
     if (!needsStatus) return;
 
     try {
-      fetch('data/status.json', { cache: 'no-store' })
+      fetch('/data/status.json', { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (data) {
           if (!data) return;

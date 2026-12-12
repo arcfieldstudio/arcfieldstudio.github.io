@@ -319,6 +319,7 @@
 
     try {
       localStorage.setItem('arcfield-alpha-language', code);
+      if (code === 'de' || code === 'en') localStorage.setItem('arcfield-language', code);
     } catch (error) {
       // The selected language remains active for this page view.
     }
@@ -336,7 +337,7 @@
   var requested = params.get('lang');
   var stored = '';
   try {
-    stored = localStorage.getItem('arcfield-alpha-language') || localStorage.getItem('arcfield-beta-language') || '';
+    stored = localStorage.getItem('arcfield-alpha-language') || localStorage.getItem('arcfield-language') || localStorage.getItem('arcfield-beta-language') || '';
   } catch (error) {
     stored = '';
   }

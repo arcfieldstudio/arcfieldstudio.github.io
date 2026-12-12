@@ -1,0 +1,911 @@
+[
+  {
+    "model_id": "gpt-3-davinci",
+    "benchmark_id": "gsm8k",
+    "score": 35.0
+  },
+  {
+    "model_id": "gpt-3-davinci",
+    "benchmark_id": "mmlu",
+    "score": 43.9
+  },
+  {
+    "model_id": "gpt-3-5-turbo",
+    "benchmark_id": "gsm8k",
+    "score": 57.1
+  },
+  {
+    "model_id": "gpt-3-5-turbo",
+    "benchmark_id": "mmlu",
+    "score": 70.0
+  },
+  {
+    "model_id": "gpt-3-5-turbo",
+    "benchmark_id": "gpqa_diamond",
+    "score": 28.0
+  },
+  {
+    "model_id": "gpt-4-0314",
+    "benchmark_id": "gsm8k",
+    "score": 92.0
+  },
+  {
+    "model_id": "gpt-4-0314",
+    "benchmark_id": "mmlu",
+    "score": 86.4
+  },
+  {
+    "model_id": "gpt-4-0314",
+    "benchmark_id": "gpqa_diamond",
+    "score": 35.7
+  },
+  {
+    "model_id": "claude-3-opus",
+    "benchmark_id": "gsm8k",
+    "score": 95.0
+  },
+  {
+    "model_id": "claude-3-opus",
+    "benchmark_id": "mmlu",
+    "score": 86.8
+  },
+  {
+    "model_id": "claude-3-opus",
+    "benchmark_id": "gpqa_diamond",
+    "score": 50.4
+  },
+  {
+    "model_id": "claude-3-opus",
+    "benchmark_id": "swe_bench_verified",
+    "score": 22.0
+  },
+  {
+    "model_id": "gpt-4o",
+    "benchmark_id": "gsm8k",
+    "score": 95.3
+  },
+  {
+    "model_id": "gpt-4o",
+    "benchmark_id": "mmlu",
+    "score": 88.7
+  },
+  {
+    "model_id": "gpt-4o",
+    "benchmark_id": "gpqa_diamond",
+    "score": 53.6
+  },
+  {
+    "model_id": "gpt-4o",
+    "benchmark_id": "swe_bench_verified",
+    "score": 33.2
+  },
+  {
+    "model_id": "claude-3-5-sonnet",
+    "benchmark_id": "gsm8k",
+    "score": 96.4
+  },
+  {
+    "model_id": "claude-3-5-sonnet",
+    "benchmark_id": "mmlu",
+    "score": 88.7
+  },
+  {
+    "model_id": "claude-3-5-sonnet",
+    "benchmark_id": "gpqa_diamond",
+    "score": 59.4
+  },
+  {
+    "model_id": "claude-3-5-sonnet",
+    "benchmark_id": "swe_bench_verified",
+    "score": 49.0
+  },
+  {
+    "model_id": "llama-3-1-405b",
+    "benchmark_id": "gsm8k",
+    "score": 96.8
+  },
+  {
+    "model_id": "llama-3-1-405b",
+    "benchmark_id": "mmlu",
+    "score": 88.6
+  },
+  {
+    "model_id": "llama-3-1-405b",
+    "benchmark_id": "gpqa_diamond",
+    "score": 51.1
+  },
+  {
+    "model_id": "openai-o1",
+    "benchmark_id": "mmlu",
+    "score": 92.3
+  },
+  {
+    "model_id": "openai-o1",
+    "benchmark_id": "gpqa_diamond",
+    "score": 78.0
+  },
+  {
+    "model_id": "openai-o1",
+    "benchmark_id": "swe_bench_verified",
+    "score": 48.9
+  },
+  {
+    "model_id": "openai-o1",
+    "benchmark_id": "hle",
+    "score": 8.8
+  },
+  {
+    "model_id": "deepseek-r1",
+    "benchmark_id": "mmlu",
+    "score": 90.8
+  },
+  {
+    "model_id": "deepseek-r1",
+    "benchmark_id": "gpqa_diamond",
+    "score": 71.5
+  },
+  {
+    "model_id": "deepseek-r1",
+    "benchmark_id": "swe_bench_verified",
+    "score": 49.2
+  },
+  {
+    "model_id": "deepseek-r1",
+    "benchmark_id": "hle",
+    "score": 9.4
+  },
+  {
+    "model_id": "claude-3-7-sonnet",
+    "benchmark_id": "gpqa_diamond",
+    "score": 84.8
+  },
+  {
+    "model_id": "claude-3-7-sonnet",
+    "benchmark_id": "swe_bench_verified",
+    "score": 62.3
+  },
+  {
+    "model_id": "claude-3-7-sonnet",
+    "benchmark_id": "hle",
+    "score": 8.9
+  },
+  {
+    "model_id": "gemini-2-5-pro",
+    "benchmark_id": "gpqa_diamond",
+    "score": 84.0
+  },
+  {
+    "model_id": "gemini-2-5-pro",
+    "benchmark_id": "swe_bench_verified",
+    "score": 63.8
+  },
+  {
+    "model_id": "gemini-2-5-pro",
+    "benchmark_id": "hle",
+    "score": 18.8
+  },
+  {
+    "model_id": "openai-o3",
+    "benchmark_id": "gpqa_diamond",
+    "score": 87.7
+  },
+  {
+    "model_id": "openai-o3",
+    "benchmark_id": "swe_bench_verified",
+    "score": 69.1
+  },
+  {
+    "model_id": "openai-o3",
+    "benchmark_id": "hle",
+    "score": 20.3
+  },
+  {
+    "model_id": "gpt-5",
+    "benchmark_id": "gpqa_diamond",
+    "score": 89.4
+  },
+  {
+    "model_id": "gpt-5",
+    "benchmark_id": "swe_bench_verified",
+    "score": 74.9
+  },
+  {
+    "model_id": "gpt-5",
+    "benchmark_id": "hle",
+    "score": 26.5
+  },
+  {
+    "model_id": "claude-opus-4-6",
+    "benchmark_id": "gpqa_diamond",
+    "score": 91.5
+  },
+  {
+    "model_id": "claude-opus-4-6",
+    "benchmark_id": "swe_bench_verified",
+    "score": 80.8
+  },
+  {
+    "model_id": "claude-opus-4-6",
+    "benchmark_id": "hle",
+    "score": 34.0
+  },
+  {
+    "model_id": "gemini-3-1-pro",
+    "benchmark_id": "gpqa_diamond",
+    "score": 94.3
+  },
+  {
+    "model_id": "gemini-3-1-pro",
+    "benchmark_id": "swe_bench_verified",
+    "score": 79.2
+  },
+  {
+    "model_id": "gemini-3-1-pro",
+    "benchmark_id": "hle",
+    "score": 37.5
+  },
+  {
+    "model_id": "gpt-5-4-thinking",
+    "benchmark_id": "gpqa_diamond",
+    "score": 93.8
+  },
+  {
+    "model_id": "gpt-5-4-thinking",
+    "benchmark_id": "swe_bench_verified",
+    "score": 81.4
+  },
+  {
+    "model_id": "gpt-5-4-thinking",
+    "benchmark_id": "hle",
+    "score": 39.0
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "benchmark_id": "gpqa_diamond",
+    "score": 91.0
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "benchmark_id": "swe_bench_verified",
+    "score": 76.5
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "benchmark_id": "hle",
+    "score": 33.2
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "swe_bench_verified",
+    "score": 88.2
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "hle",
+    "score": 49.5
+  },
+  {
+    "model_id": "gemini-4-carbon",
+    "benchmark_id": "swe_bench_verified",
+    "score": 89.0
+  },
+  {
+    "model_id": "gemini-4-carbon",
+    "benchmark_id": "hle",
+    "score": 52.0
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "benchmark_id": "swe_bench_verified",
+    "score": 91.4
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "benchmark_id": "hle",
+    "score": 56.8
+  },
+  {
+    "model_id": "gpt-6-2-astra",
+    "benchmark_id": "swe_bench_verified",
+    "score": 92.1
+  },
+  {
+    "model_id": "gpt-6-2-astra",
+    "benchmark_id": "hle",
+    "score": 58.4
+  },
+  {
+    "model_id": "mimo-v2-flash",
+    "benchmark_id": "gpqa_diamond",
+    "score": 83.7,
+    "source": "MiMo-V2-Flash Model Card"
+  },
+  {
+    "model_id": "mimo-v2-flash",
+    "benchmark_id": "hle",
+    "score": 22.1,
+    "source": "MiMo-V2-Flash Model Card"
+  },
+  {
+    "model_id": "mimo-v2-flash",
+    "benchmark_id": "swe_bench_verified",
+    "score": 73.4,
+    "source": "MiMo-V2-Flash Model Card"
+  },
+  {
+    "model_id": "mimo-v2-6-pro",
+    "benchmark_id": "hle",
+    "score": 49.4,
+    "source": "Artificial Analysis"
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 65,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "gpt-6-2-astra",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 62,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 62,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "gemini-4-carbon",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 60,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 59,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 57,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 47,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 47,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "muse-wonder",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 44,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "qwen4-max",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 43,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "glm-5-4",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 42,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "step-5",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 40,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "claude-haiku-5-5",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 37,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "grok-4-7",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 35,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "tencent-hy4",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 35,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "ling-3-2-flash",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 33,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 32,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "glm-5-3",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 32,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "ernie-5-5-flash",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 31,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "inkling-2-small",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 31,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "mimo-v2-6-pro",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 30,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "minimax-m3-1-flash",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 29,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "gpt-6-luna",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 28,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "glm-5-3-flash",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 28,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "mimo-v2-6-flash",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 27,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "mistral-large-4",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 26,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "qwen4-35b-a3b",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 25,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "solar-mini-4-5",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 24,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "deepseek-v4-pro",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 23,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "nemotron-3-5-super-vl",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 14,
+    "source": "AA-Rangliste 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 44.0,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 39.2,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "glm-5-3",
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 32.9,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 73.3,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 72.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 69.2,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 58.3,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "frontier_swe_v2",
+    "score": 38.8,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "frontier_swe_v2",
+    "score": 34.4,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "glm-5-3",
+    "benchmark_id": "frontier_swe_v2",
+    "score": 30.2,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "benchmark_id": "frontier_swe_v2",
+    "score": 69.9,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "frontier_swe_v2",
+    "score": 62.3,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "benchmark_id": "frontier_swe_v2",
+    "score": 62.4,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "benchmark_id": "frontier_swe_v2",
+    "score": 33.9,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "programbench",
+    "score": 40.0,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "programbench",
+    "score": 31.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "glm-5-3",
+    "benchmark_id": "programbench",
+    "score": 19.0,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "benchmark_id": "programbench",
+    "score": 63.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "programbench",
+    "score": 65.0,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "mimo-v2-6-pro",
+    "benchmark_id": "programbench",
+    "score": 26.5,
+    "source": "Xiaomi Model Card (via The Model Gap)"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "terminal_bench_science",
+    "score": 42.9,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "terminal_bench_science",
+    "score": 38.1,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "glm-5-3",
+    "benchmark_id": "terminal_bench_science",
+    "score": 8.1,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "benchmark_id": "terminal_bench_science",
+    "score": 74.6,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "terminal_bench_science",
+    "score": 58.7,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "benchmark_id": "terminal_bench_science",
+    "score": 68.0,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "benchmark_id": "terminal_bench_science",
+    "score": 70.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 15.8,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 13.7,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 28.1,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 31.1,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 19.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 32.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "osworld_v2_1",
+    "score": 80.0,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "osworld_v2_1",
+    "score": 79.6,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "osworld_v2_1",
+    "score": 81.8,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "pmpp_hard",
+    "score": 85.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "pmpp_hard",
+    "score": 86.9,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "glm-5-3",
+    "benchmark_id": "pmpp_hard",
+    "score": 81.1,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "pmpp_hard",
+    "score": 86.9,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "benchmark_id": "pmpp_hard",
+    "score": 85.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 56.6,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 68.2,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 32.3,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "glm-5-3",
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 40.9,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "frontiercode_aa_2_0",
+    "score": 32.9,
+    "source": "Artificial Analysis"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "frontiercode_aa_2_0",
+    "score": 25.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "benchmark_id": "frontiercode_aa_2_0",
+    "score": 28.2,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "glm-5-3",
+    "benchmark_id": "frontiercode_aa_2_0",
+    "score": 21.6,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "analog_design_bench",
+    "score": 88.7,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "analog_design_bench",
+    "score": 88.0,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "glm-5-3",
+    "benchmark_id": "analog_design_bench",
+    "score": 32.7,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "benchmark_id": "analog_design_bench",
+    "score": 96.0,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "analog_design_bench",
+    "score": 97.3,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "benchmark_id": "analog_design_bench",
+    "score": 100.0,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "benchmark_id": "analog_design_bench",
+    "score": 98.7,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "razavi_bench",
+    "score": 94.3,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "razavi_bench",
+    "score": 84.8,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "benchmark_id": "razavi_bench",
+    "score": 95.8,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_id": "razavi_bench",
+    "score": 97.7,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "benchmark_id": "razavi_bench",
+    "score": 92.7,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "benchmark_id": "razavi_bench",
+    "score": 97.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "minimax-m4",
+    "benchmark_id": "banker_tool_bench",
+    "score": 75.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "benchmark_id": "banker_tool_bench",
+    "score": 74.5,
+    "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "benchmark_id": "banker_tool_bench",
+    "score": 74.8,
+    "source": "Modellvergleich 12/2026"
+  }
+]

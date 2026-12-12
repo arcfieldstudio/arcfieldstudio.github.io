@@ -1,0 +1,205 @@
+[
+  {
+    "id": "gsm8k",
+    "name": "GSM8K",
+    "domain": "School Math",
+    "introduced": "2021-10",
+    "human_baseline": 92.0,
+    "saturation_threshold": 95.0,
+    "saturated_date": "2024-06",
+    "color": "#64748b"
+  },
+  {
+    "id": "mmlu",
+    "name": "MMLU",
+    "domain": "World Knowledge",
+    "introduced": "2020-09",
+    "human_baseline": 89.8,
+    "saturation_threshold": 90.0,
+    "saturated_date": "2024-12",
+    "color": "#0284c7"
+  },
+  {
+    "id": "gpqa_diamond",
+    "name": "GPQA Diamond",
+    "domain": "PhD Science",
+    "introduced": "2023-11",
+    "human_baseline": 69.7,
+    "saturation_threshold": 95.0,
+    "saturated_date": "2026-03",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "swe_bench_verified",
+    "name": "SWE-bench Verified",
+    "domain": "Software Engineering",
+    "introduced": "2024-08",
+    "human_baseline": 90.0,
+    "saturation_threshold": 95.0,
+    "saturated_date": null,
+    "color": "#059669"
+  },
+  {
+    "id": "hle",
+    "name": "Humanity's Last Exam",
+    "domain": "Frontier Science",
+    "introduced": "2025-01",
+    "human_baseline": 85.0,
+    "saturation_threshold": 90.0,
+    "saturated_date": null,
+    "color": "#dc2626"
+  },
+  {
+    "id": "arch_bench_v1",
+    "name": "ArchBench Core v1",
+    "domain": "Architecture & 3D",
+    "introduced": "2026-12",
+    "human_baseline": 88.0,
+    "saturation_threshold": 95.0,
+    "saturated_date": null,
+    "color": "#ea580c"
+  },
+  {
+    "id": "aa_intelligence_index",
+    "name": "AA Intelligence Index",
+    "domain": "Composite (AA v5.0.2)",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#334155",
+    "note": "Aggregat aus 9 Evaluationen; Werte von der Artificial-Analysis-Rangliste 12/2026"
+  },
+  {
+    "id": "swe_marathon_v1_2",
+    "name": "SWE-Marathon v1.2",
+    "domain": "Agentic Software Engineering",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#0d9488",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben, unterschiedliche Harnesses)"
+  },
+  {
+    "id": "frontier_swe_v2",
+    "name": "Frontier SWE-v2",
+    "domain": "Agentic Software Engineering",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#2563eb",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+  },
+  {
+    "id": "programbench",
+    "name": "ProgramBench",
+    "domain": "Coding",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#9333ea",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+  },
+  {
+    "id": "terminal_bench_science",
+    "name": "Terminal-Bench-Science 0.1",
+    "domain": "Agentic Science",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#ca8a04",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+  },
+  {
+    "id": "terminal_bench_4_1",
+    "name": "Terminal-Bench 4.1",
+    "domain": "Agentic Coding",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#b91c1c",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+  },
+  {
+    "id": "frontiercode_aa_2_0",
+    "name": "FrontierCode-AA 2.0",
+    "domain": "Agentic Coding",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#c026d3",
+    "note": "AA-Wert für MiniMax-M4, übrige Herstellerangaben"
+  },
+  {
+    "id": "frontier_rsi_v1_1",
+    "name": "FrontierRSI v1.1",
+    "domain": "Agentic RSI",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#4d7c0f",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+  },
+  {
+    "id": "osworld_v2_1",
+    "name": "OSWorld v2.1",
+    "domain": "Computer Use",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#0891b2",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+  },
+  {
+    "id": "pmpp_hard",
+    "name": "PMPP-Hard",
+    "domain": "GPU Programming",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#a16207",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+  },
+  {
+    "id": "analog_design_bench",
+    "name": "Analog Design Bench",
+    "domain": "Hardware Design",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#be185d",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+  },
+  {
+    "id": "razavi_bench",
+    "name": "Razavi-Bench",
+    "domain": "Circuit Design",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#475569",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+  },
+  {
+    "id": "banker_tool_bench",
+    "name": "BankerToolBench",
+    "domain": "Finance Agentic",
+    "introduced": "2026",
+    "human_baseline": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "color": "#15803d",
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+  }
+]

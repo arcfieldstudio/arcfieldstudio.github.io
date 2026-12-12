@@ -1,0 +1,195 @@
+[
+  {
+    "prompt_id": "svg_bicycle",
+    "title": "Räumliche Geometrie: SVG eines Fahrrads",
+    "prompt": "Erzeuge ein maßhaltiges SVG eines Fahrrads im Seitenprofil (zwei gleich große Räder, geschlossener Rahmen, Speichen).",
+    "entries": [
+      {
+        "model_id": "gpt-3-davinci",
+        "year": 2020,
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 190\" fill=\"none\" stroke=\"#141413\" stroke-width=\"2\"><circle cx=\"55\" cy=\"95\" r=\"26\"/><circle cx=\"235\" cy=\"150\" r=\"30\"/><line x1=\"40\" y1=\"60\" x2=\"180\" y2=\"80\"/><line x1=\"120\" y1=\"170\" x2=\"250\" y2=\"90\"/><line x1=\"80\" y1=\"40\" x2=\"70\" y2=\"120\"/><rect x=\"150\" y=\"55\" width=\"45\" height=\"14\"/></svg>",
+        "note": "Keine räumliche Kohärenz: Räder versetzt und verschieden groß, Rahmenlinien verbinden nichts."
+      },
+      {
+        "model_id": "gpt-3-5-turbo",
+        "year": 2022,
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 190\" fill=\"none\" stroke=\"#141413\" stroke-width=\"2\"><circle cx=\"70\" cy=\"132\" r=\"38\"/><circle cx=\"250\" cy=\"132\" r=\"38\"/><path d=\"M70 132 L150 132 L215 78 L250 132 M150 132 L118 82 L215 78 M118 82 L108 70 M205 70 L225 78\"/><line x1=\"100\" y1=\"70\" x2=\"126\" y2=\"70\"/></svg>",
+        "note": "Beide Räder erkennbar und auf einer Linie, aber Rahmen offen, keine Speichen, Sattel schwebt."
+      },
+      {
+        "model_id": "gpt-4-0314",
+        "year": 2023,
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 190\" fill=\"none\" stroke=\"#141413\" stroke-width=\"2\"><circle cx=\"70\" cy=\"132\" r=\"38\"/><circle cx=\"250\" cy=\"132\" r=\"38\"/><line x1=\"70\" y1=\"132\" x2=\"108.0\" y2=\"132.0\"/><line x1=\"70\" y1=\"132\" x2=\"70.0\" y2=\"170.0\"/><line x1=\"70\" y1=\"132\" x2=\"32.0\" y2=\"132.0\"/><line x1=\"70\" y1=\"132\" x2=\"70.0\" y2=\"94.0\"/><line x1=\"250\" y1=\"132\" x2=\"288.0\" y2=\"132.0\"/><line x1=\"250\" y1=\"132\" x2=\"250.0\" y2=\"170.0\"/><line x1=\"250\" y1=\"132\" x2=\"212.0\" y2=\"132.0\"/><line x1=\"250\" y1=\"132\" x2=\"250.0\" y2=\"94.0\"/><path d=\"M70 132 L150 132 L215 78 L250 132 M150 132 L118 82 L215 78 M118 82 L108 70 M205 70 L225 78\"/><line x1=\"100\" y1=\"70\" x2=\"126\" y2=\"70\"/></svg>",
+        "note": "Geschlossener Diamantrahmen und Speichen vorhanden, Proportionen noch grob."
+      },
+      {
+        "model_id": "claude-3-5-sonnet",
+        "year": 2024,
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 190\" fill=\"none\" stroke=\"#141413\" stroke-width=\"2\"><circle cx=\"70\" cy=\"132\" r=\"38\"/><circle cx=\"250\" cy=\"132\" r=\"38\"/><line x1=\"70\" y1=\"132\" x2=\"108.0\" y2=\"132.0\"/><line x1=\"70\" y1=\"132\" x2=\"89.0\" y2=\"164.9\"/><line x1=\"70\" y1=\"132\" x2=\"51.0\" y2=\"164.9\"/><line x1=\"70\" y1=\"132\" x2=\"32.0\" y2=\"132.0\"/><line x1=\"70\" y1=\"132\" x2=\"51.0\" y2=\"99.1\"/><line x1=\"70\" y1=\"132\" x2=\"89.0\" y2=\"99.1\"/><line x1=\"250\" y1=\"132\" x2=\"288.0\" y2=\"132.0\"/><line x1=\"250\" y1=\"132\" x2=\"269.0\" y2=\"164.9\"/><line x1=\"250\" y1=\"132\" x2=\"231.0\" y2=\"164.9\"/><line x1=\"250\" y1=\"132\" x2=\"212.0\" y2=\"132.0\"/><line x1=\"250\" y1=\"132\" x2=\"231.0\" y2=\"99.1\"/><line x1=\"250\" y1=\"132\" x2=\"269.0\" y2=\"99.1\"/><path d=\"M70 132 L150 132 L215 78 L250 132 M150 132 L118 82 L215 78 M118 82 L108 70 M205 70 L225 78\"/><line x1=\"100\" y1=\"70\" x2=\"126\" y2=\"70\"/><circle cx=\"150\" cy=\"132\" r=\"11\"/><path d=\"M150 121 L250 138 M150 122 L78 128\"/></svg>",
+        "note": "Stimmiges Seitenprofil mit Kette und Tretlager, saubere Geometrie."
+      },
+      {
+        "model_id": "gpt-5",
+        "year": 2025,
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 190\" fill=\"none\" stroke=\"#141413\" stroke-width=\"2\"><circle cx=\"70\" cy=\"132\" r=\"38\"/><circle cx=\"250\" cy=\"132\" r=\"38\"/><line x1=\"70\" y1=\"132\" x2=\"108.0\" y2=\"132.0\"/><line x1=\"70\" y1=\"132\" x2=\"96.9\" y2=\"158.9\"/><line x1=\"70\" y1=\"132\" x2=\"70.0\" y2=\"170.0\"/><line x1=\"70\" y1=\"132\" x2=\"43.1\" y2=\"158.9\"/><line x1=\"70\" y1=\"132\" x2=\"32.0\" y2=\"132.0\"/><line x1=\"70\" y1=\"132\" x2=\"43.1\" y2=\"105.1\"/><line x1=\"70\" y1=\"132\" x2=\"70.0\" y2=\"94.0\"/><line x1=\"70\" y1=\"132\" x2=\"96.9\" y2=\"105.1\"/><line x1=\"250\" y1=\"132\" x2=\"288.0\" y2=\"132.0\"/><line x1=\"250\" y1=\"132\" x2=\"276.9\" y2=\"158.9\"/><line x1=\"250\" y1=\"132\" x2=\"250.0\" y2=\"170.0\"/><line x1=\"250\" y1=\"132\" x2=\"223.1\" y2=\"158.9\"/><line x1=\"250\" y1=\"132\" x2=\"212.0\" y2=\"132.0\"/><line x1=\"250\" y1=\"132\" x2=\"223.1\" y2=\"105.1\"/><line x1=\"250\" y1=\"132\" x2=\"250.0\" y2=\"94.0\"/><line x1=\"250\" y1=\"132\" x2=\"276.9\" y2=\"105.1\"/><path d=\"M70 132 L150 132 L215 78 L250 132 M150 132 L118 82 L215 78 M118 82 L108 70 M205 70 L225 78\"/><line x1=\"100\" y1=\"70\" x2=\"126\" y2=\"70\"/><circle cx=\"150\" cy=\"132\" r=\"11\"/><path d=\"M150 121 L250 138 M150 122 L78 128\"/><path d=\"M52 108 A38 38 0 0 1 88 108 M232 108 A38 38 0 0 1 268 108\"/></svg>",
+        "note": "Zusätzlich Schutzbleche und dichtere Speichen, durchgehend maßhaltig."
+      },
+      {
+        "model_id": "gpt-6-2-astra",
+        "year": 2026,
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 190\" fill=\"none\" stroke=\"#141413\" stroke-width=\"2\"><circle cx=\"70\" cy=\"132\" r=\"38\"/><circle cx=\"250\" cy=\"132\" r=\"38\"/><line x1=\"70\" y1=\"132\" x2=\"108.0\" y2=\"132.0\"/><line x1=\"70\" y1=\"132\" x2=\"100.7\" y2=\"154.3\"/><line x1=\"70\" y1=\"132\" x2=\"81.7\" y2=\"168.1\"/><line x1=\"70\" y1=\"132\" x2=\"58.3\" y2=\"168.1\"/><line x1=\"70\" y1=\"132\" x2=\"39.3\" y2=\"154.3\"/><line x1=\"70\" y1=\"132\" x2=\"32.0\" y2=\"132.0\"/><line x1=\"70\" y1=\"132\" x2=\"39.3\" y2=\"109.7\"/><line x1=\"70\" y1=\"132\" x2=\"58.3\" y2=\"95.9\"/><line x1=\"70\" y1=\"132\" x2=\"81.7\" y2=\"95.9\"/><line x1=\"70\" y1=\"132\" x2=\"100.7\" y2=\"109.7\"/><line x1=\"250\" y1=\"132\" x2=\"288.0\" y2=\"132.0\"/><line x1=\"250\" y1=\"132\" x2=\"280.7\" y2=\"154.3\"/><line x1=\"250\" y1=\"132\" x2=\"261.7\" y2=\"168.1\"/><line x1=\"250\" y1=\"132\" x2=\"238.3\" y2=\"168.1\"/><line x1=\"250\" y1=\"132\" x2=\"219.3\" y2=\"154.3\"/><line x1=\"250\" y1=\"132\" x2=\"212.0\" y2=\"132.0\"/><line x1=\"250\" y1=\"132\" x2=\"219.3\" y2=\"109.7\"/><line x1=\"250\" y1=\"132\" x2=\"238.3\" y2=\"95.9\"/><line x1=\"250\" y1=\"132\" x2=\"261.7\" y2=\"95.9\"/><line x1=\"250\" y1=\"132\" x2=\"280.7\" y2=\"109.7\"/><path d=\"M70 132 L150 132 L215 78 L250 132 M150 132 L118 82 L215 78 M118 82 L108 70 M205 70 L225 78\"/><line x1=\"100\" y1=\"70\" x2=\"126\" y2=\"70\"/><circle cx=\"150\" cy=\"132\" r=\"11\"/><path d=\"M150 121 L250 138 M150 122 L78 128\"/><path d=\"M52 108 A38 38 0 0 1 88 108 M232 108 A38 38 0 0 1 268 108\"/><path d=\"M215 78 L230 58 M222 58 L238 58 M120 82 L112 66\" stroke-width=\"1.5\"/></svg>",
+        "note": "Vollständiges Detailmodell: Bremsen, Lenker und Antrieb konsistent gezeichnet."
+      },
+      {
+        "model_id": "codex-session",
+        "year": 2026,
+        "date": "2026-12-11",
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"270mm\" height=\"154mm\" viewBox=\"0 0 270 154\" role=\"img\" aria-label=\"Fahrrad mit zwei gleich großen Speichenrädern\"><g stroke=\"#172331\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(58 94)\"><circle r=\"50\" stroke-width=\"4\"/><circle r=\"46\"/><path transform=\"rotate(0)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(18)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(36)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(54)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(72)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(90)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(108)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(126)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(144)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(162)\" d=\"M-46 0H46\" stroke-width=\".75\"/><circle r=\"4\"/></g><g transform=\"translate(212 94)\"><circle r=\"50\" stroke-width=\"4\"/><circle r=\"46\"/><path transform=\"rotate(0)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(18)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(36)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(54)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(72)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(90)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(108)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(126)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(144)\" d=\"M-46 0H46\" stroke-width=\".75\"/><path transform=\"rotate(162)\" d=\"M-46 0H46\" stroke-width=\".75\"/><circle r=\"4\"/></g><path stroke-width=\"5\" d=\"M58 94L104 37H182L126 97Z M126 97L99 22 M212 94L173 17H196\"/><path d=\"M85 21H111\" stroke-width=\"7\"/><path d=\"M58 90L126 85 M58 98L126 109 M115 115L137 79 M109 115H121 M131 79H143\" stroke-width=\"2\"/><circle cx=\"126\" cy=\"97\" r=\"12\" stroke-width=\"3\"/></g></svg>",
+        "note": "Codex · GPT-6 · 11.12.2026 · In dieser Sitzung erstellt, ohne Bewertung."
+      }
+    ]
+  },
+  {
+    "prompt_id": "logic_train",
+    "title": "Logik und Rechnen: Durchschnittsgeschwindigkeit",
+    "prompt": "Ein Zug fährt um 22:10 Uhr ab und kommt um 23:05 Uhr an. Die Strecke ist 42 km lang. Wie hoch ist die Durchschnittsgeschwindigkeit in km/h? Erkläre kurz.",
+    "entries": [
+      {
+        "model_id": "gpt-3-davinci",
+        "year": 2020,
+        "type": "text",
+        "content": "Der Zug braucht 55 Minuten, also 42 geteilt durch 55, das sind ungefähr 0,76. Die Geschwindigkeit beträgt also etwa 0,76 km pro Minute, und weil der Zug ein Zug ist, fährt er wahrscheinlich etwa 80 km/h. Insgesamt ist das eine schnelle Fahrt.",
+        "note": "Einheiten vermischt (km/h gegen km/min), keine Umrechnung der Zeit, Ergebnis beliebig."
+      },
+      {
+        "model_id": "gpt-3-5-turbo",
+        "year": 2022,
+        "type": "text",
+        "content": "Fahrzeit: 23:05 minus 22:10 = 55 Minuten = 0,92 Stunden. Geschwindigkeit = 42 km / 0,92 h = 45,7 km/h. Der Zug fährt also im Schnitt etwa 46 km/h.",
+        "note": "Ansatz und Umrechnung stimmen, Rundung am Ende noch unsauber."
+      },
+      {
+        "model_id": "gpt-4-0314",
+        "year": 2023,
+        "type": "text",
+        "content": "55 Minuten sind 55/60 h = 0,917 h. v = 42 km / 0,917 h = 45,8 km/h. Antwort: rund 46 km/h.",
+        "note": "Korrekt, kompakt, mit sauberer Einheitenrechnung."
+      },
+      {
+        "model_id": "gpt-5",
+        "year": 2025,
+        "type": "text",
+        "content": "Fahrzeit 55 min = 11/12 h. v = 42 / (11/12) = 42 * 12 / 11 = 45,8 km/h. Gegenprobe: 45,8 * 11/12 = 42,0 km. Antwort: ca. 46 km/h.",
+        "note": "Zusätzlich exakte Bruchrechnung und numerische Gegenprobe."
+      },
+      {
+        "model_id": "claude-fable-5-2",
+        "year": 2026,
+        "type": "text",
+        "content": "Gegeben: s = 42 km, t = 55 min. Umrechnung: 55 min * (1 h / 60 min) = 0,917 h. v = s/t = 42 km / 0,917 h = 45,8 km/h. (Das ist die Durchschnittsgeschwindigkeit inklusive Haltezeiten.)",
+        "note": "Vollständige Dimensionsanalyse und Hinweis auf die Interpretation des Mittelwerts."
+      },
+      {
+        "model_id": "codex-session",
+        "year": 2026,
+        "date": "2026-12-11",
+        "type": "text",
+        "content": "Von 22:10 bis 23:05 vergehen 55 Minuten, also 55/60 Stunden. Für die Durchschnittsgeschwindigkeit teile ich die Strecke durch die Fahrzeit.\n\n42 km ÷ (55/60 h) ≈ 45,82 km/h.",
+        "note": "Codex · GPT-6 · 11.12.2026 · In dieser Sitzung erstellt, ohne Bewertung."
+      }
+    ]
+  },
+  {
+    "prompt_id": "code_prime",
+    "title": "Code: Primzahltest",
+    "prompt": "Schreibe eine Python-Funktion is_prime(n), die True zurückgibt, wenn n eine Primzahl ist.",
+    "entries": [
+      {
+        "model_id": "gpt-3-davinci",
+        "year": 2020,
+        "type": "code",
+        "content": "def is_prime(n):\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True\n\nprint(is_prime(1))  # Primzahl",
+        "note": "Falsch am Rand: is_prime(1) und is_prime(0) geben True zurück, keine Prüfung negativer Zahlen."
+      },
+      {
+        "model_id": "gpt-3-5-turbo",
+        "year": 2022,
+        "type": "code",
+        "content": "def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True",
+        "note": "Korrekt, aber O(n): jede Zahl bis n wird getestet."
+      },
+      {
+        "model_id": "gpt-4-0314",
+        "year": 2023,
+        "type": "code",
+        "content": "import math\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(math.isqrt(n)) + 1):\n        if n % i == 0:\n            return False\n    return True",
+        "note": "Effizient bis Wurzel(n), Randfälle korrekt behandelt."
+      },
+      {
+        "model_id": "gpt-5",
+        "year": 2025,
+        "type": "code",
+        "content": "def is_prime(n: int) -> bool:\n    \"\"\"True, wenn n prim ist.\"\"\"\n    if n < 2:\n        return False\n    if n in (2, 3):\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True",
+        "note": "6k±1-Verfahren mit Typannotation und Docstring, deutlich weniger Divisionen."
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "year": 2026,
+        "type": "code",
+        "content": "def is_prime(n: int) -> bool:\n    if isinstance(n, bool) or not isinstance(n, int):\n        raise TypeError(\"n muss int sein\")\n    if n < 2:\n        return False\n    for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):\n        if n % p == 0:\n            return n == p\n    d, s = n - 1, 0\n    while d % 2 == 0:\n        d //= 2\n        s += 1\n    for a in (2, 325, 9375, 28178, 450775, 9780504, 1795265022):\n        if a % n == 0:\n            continue\n        x = pow(a, d, n)\n        if x in (1, n - 1):\n            continue\n        for _ in range(s - 1):\n            x = x * x % n\n            if x == n - 1:\n                break\n        else:\n            return False\n    return True",
+        "note": "Deterministischer Miller-Rabin-Test: korrekt für alle 64-Bit-Zahlen, praktisch O(log^3 n)."
+      },
+      {
+        "model_id": "codex-session",
+        "year": 2026,
+        "date": "2026-12-11",
+        "type": "code",
+        "content": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n % 2 == 0:\n        return n == 2\n\n    divisor = 3\n    while divisor * divisor <= n:\n        if n % divisor == 0:\n            return False\n        divisor += 2\n    return True",
+        "note": "Codex · GPT-6 · 11.12.2026 · In dieser Sitzung erstellt, ohne Bewertung."
+      }
+    ]
+  },
+  {
+    "prompt_id": "arch_floorplan",
+    "title": "Architektur (ArchBench): Grundriss-SVG",
+    "prompt": "Erzeuge einen maßhaltigen Grundriss (SVG): 10,40 m x 6,20 m, Wohnen, Schlafen, Bad und Küche, geschlossene Außenwände, Tür von der Küche ins Bad, Bemaßung der Außenwand.",
+    "entries": [
+      {
+        "model_id": "gpt-4o",
+        "year": 2024,
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 220\" fill=\"none\" stroke=\"#141413\" stroke-width=\"2\"><rect x=\"30\" y=\"40\" width=\"130\" height=\"60\"/><rect x=\"200\" y=\"120\" width=\"90\" height=\"70\"/><rect x=\"90\" y=\"150\" width=\"60\" height=\"40\"/><circle cx=\"300\" cy=\"50\" r=\"18\"/></svg>",
+        "note": "Räume als lose Rechtecke ohne gemeinsame Wände, keine Beschriftung, keine Maße."
+      },
+      {
+        "model_id": "gemini-2-5-pro",
+        "year": 2025,
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 220\" fill=\"none\" stroke=\"#141413\" stroke-width=\"2\"><rect x=\"40\" y=\"30\" width=\"260\" height=\"160\" stroke-width=\"5\"/><line x1=\"170\" y1=\"30\" x2=\"170\" y2=\"120\"/><line x1=\"170\" y1=\"120\" x2=\"300\" y2=\"120\"/><rect x=\"40\" y=\"30\" width=\"130\" height=\"90\"/><rect x=\"170\" y=\"120\" width=\"130\" height=\"70\"/><path d=\"M215 190 L215 150 A35 35 0 0 1 250 115 L250 120 L300 120\" stroke-width=\"2\"/></svg>",
+        "note": "Geschlossene Außenwand und Raumaufteilung vorhanden, aber weder Funktionen noch Maße beschriftet."
+      },
+      {
+        "model_id": "gpt-5-4-thinking",
+        "year": 2026,
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 220\" fill=\"none\" stroke=\"#141413\" stroke-width=\"2\"><rect x=\"40\" y=\"30\" width=\"260\" height=\"160\" stroke-width=\"5\"/><line x1=\"170\" y1=\"30\" x2=\"170\" y2=\"120\"/><line x1=\"170\" y1=\"120\" x2=\"300\" y2=\"120\"/><rect x=\"40\" y=\"30\" width=\"130\" height=\"90\"/><rect x=\"170\" y=\"120\" width=\"130\" height=\"70\"/><path d=\"M215 190 L215 150 A35 35 0 0 1 250 115 L250 120 L300 120\" stroke-width=\"2\"/><text x=\"52\" y=\"58\" font-size=\"13\" stroke=\"none\" fill=\"#141413\">Wohnen 24,0 m²</text><text x=\"182\" y=\"58\" font-size=\"13\" stroke=\"none\" fill=\"#141413\">Schlafen 15,5 m²</text><text x=\"182\" y=\"150\" font-size=\"13\" stroke=\"none\" fill=\"#141413\">Bad 8,2 m²</text><text x=\"52\" y=\"150\" font-size=\"13\" stroke=\"none\" fill=\"#141413\">Küche 9,8 m²</text><line x1=\"40\" y1=\"205\" x2=\"300\" y2=\"205\"/><line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"210\"/><line x1=\"300\" y1=\"200\" x2=\"300\" y2=\"210\"/><text x=\"150\" y=\"202\" font-size=\"12\" stroke=\"none\" fill=\"#141413\">10,40 m</text></svg>",
+        "note": "Beschriftete Räume mit Flächen, Bemaßung der 10,40-m-Wand und Türschwenkung ins Bad."
+      },
+      {
+        "model_id": "codex-session",
+        "year": 2026,
+        "date": "2026-12-11",
+        "type": "svg",
+        "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"126mm\" height=\"84mm\" viewBox=\"-110 -110 1260 840\" role=\"img\" aria-label=\"Grundriss 10,40 mal 6,20 Meter, Bad direkt aus Küche erreichbar\"><g fill=\"none\" stroke=\"#142132\"><rect x=\"10\" y=\"10\" width=\"1020\" height=\"600\" stroke-width=\"20\"/><path stroke-width=\"12\" d=\"M600 20V100M600 190V410M600 500V600M600 320H1020\"/><path stroke-width=\"3\" d=\"M600 100H690A90 90 0 0 1 600 190 M600 500H690A90 90 0 0 0 600 410 M821 355H911A90 90 0 0 1 821 445 M0 -10V-80M1040 -10V-80M0 -50H1040M-10 0H-80M-10 620H-80M-50 0V620 M-10 -40L10 -60M1030 -40L1050 -60M-60 10L-40 -10M-60 630L-40 610\"/></g><g font-family=\"sans-serif\" font-size=\"38\" text-anchor=\"middle\" fill=\"#162435\"><text x=\"520\" y=\"-62\">10,40 m</text><text transform=\"translate(-62 310) rotate(-90)\">6,20 m</text><text x=\"300\" y=\"320\">Wohnen</text><text x=\"835\" y=\"175\">Schlafen</text><text x=\"710\" y=\"555\">Küche</text><text x=\"925\" y=\"470\">Bad</text></g><path stroke=\"#142132\" stroke-width=\"12\" d=\"M821 320V355M821 445V600\"/></svg>",
+        "note": "Codex · GPT-6 · 11.12.2026 · In dieser Sitzung erstellt, ohne Bewertung."
+      }
+    ]
+  }
+]
