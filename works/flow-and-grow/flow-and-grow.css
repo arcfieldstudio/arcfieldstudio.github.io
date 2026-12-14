@@ -123,6 +123,11 @@ select {
   top: 0.75rem;
 }
 
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
 /* ==================== TOP BAR & PROJECT SWITCHER ========================= */
 
 .fg-topbar {
@@ -899,6 +904,11 @@ select {
   display: none;
 }
 
+/* Motion (Phase 2/3): Lightbox oeffnet sich weich ein — nur Wrapper/Stage, nie .lightbox-img (JS-Pan/Zoom) */
+@keyframes af-open-in { from { opacity: 0; transform: translateY(4px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.poster-lightbox:not([hidden]) { animation: af-open-in 220ms var(--ease-out); }
+.lightbox-stage { animation: af-open-in 220ms var(--ease-out); }
+
 .lightbox-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1048,6 +1058,10 @@ select {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .poster-lightbox:not([hidden]),
+  .lightbox-stage {
+    animation: none !important;
   }
 }
 

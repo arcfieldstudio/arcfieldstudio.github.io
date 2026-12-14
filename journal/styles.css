@@ -79,11 +79,6 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--paper);
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: top center;
   color: var(--ink);
   font: 400 1rem/1.65 var(--sans);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -767,6 +762,10 @@ body.cmd-open { overflow: hidden; }
   font-size: 0.95rem;
   outline: none;
 }
+.cmd-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .cmd-input::placeholder { color: var(--ink-3); }
 
 .cmd-esc {
@@ -846,10 +845,11 @@ body.cmd-open { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
 /* Arcfield-Leiste wie Normwerk */
-html{scroll-padding-top:140px}
+html{scroll-padding-top:calc(var(--af-header-height,56px) + 1rem)}
 .nw-af-strip{position:sticky;top:0;z-index:90;display:flex;flex:none;align-items:center;gap:28px;height:44px;padding:0 16px;color:#ECECE6;background:#0F0F10;border-bottom:1px solid rgba(255,255,255,.16)}
 .nw-af-brand{display:flex;flex:0 0 auto;align-items:center;gap:9px;color:#ECECE6;text-decoration:none}
 .nw-af-brand img{display:block;width:22px;height:22px;filter:invert(1)}

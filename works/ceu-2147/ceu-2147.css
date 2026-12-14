@@ -1989,6 +1989,11 @@ body.is-inspecting .inspect-hud {
   display: none;
 }
 
+/* Motion (Phase 2/3): Lightbox oeffnet sich weich ein — nur Wrapper/Stage, nie .lightbox-img (JS-Pan/Zoom) */
+@keyframes af-open-in { from { opacity: 0; transform: translateY(4px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.poster-lightbox:not([hidden]) { animation: af-open-in 220ms var(--ease-out); }
+.lightbox-stage { animation: af-open-in 220ms var(--ease-out); }
+
 .lightbox-bar {
   display: flex;
   flex-wrap: wrap;
@@ -2279,6 +2284,10 @@ body.is-inspecting .inspect-hud {
   html { scroll-behavior: auto; }
   .line-mask > span {
     transform: none !important;
+    animation: none !important;
+  }
+  .poster-lightbox:not([hidden]),
+  .lightbox-stage {
     animation: none !important;
   }
 }

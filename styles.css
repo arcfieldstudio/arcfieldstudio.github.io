@@ -2760,6 +2760,11 @@ body.cmd-open {
   outline: none;
 }
 
+.cmd-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .cmd-input::placeholder {
   color: var(--ink-3);
 }

@@ -97,6 +97,7 @@
     const storedTheme = settings.get('arcfield-theme');
     const dark = storedTheme === 'dark' || (storedTheme !== 'light' && systemTheme.matches);
     root.dataset.arcfieldTheme = dark ? 'dark' : 'light';
+    root.style.colorScheme = dark ? 'dark' : 'light';
     document.querySelectorAll('.af-thumb img').forEach(img=>{
       img.src=img.getAttribute('src').replace(/(?:-dark)?\.png$/,dark?'-dark.png':'.png');
     });

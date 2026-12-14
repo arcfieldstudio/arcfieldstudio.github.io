@@ -1,4 +1,4 @@
-/* Arcfield Unified Theme Controller (Light default, optional Dark toggle, zero FOUC) */
+/* Arcfield Unified Theme Controller (stored preference, then system, then light; optional Dark toggle, zero FOUC) */
 (function () {
   'use strict';
 
@@ -12,12 +12,20 @@
     } catch (e) {
       // Storage blocked
     }
+    // Same precedence as assets/arcfield.js applyTheme(): stored preference
+    // first, then the OS-level prefers-color-scheme, then light.
+    try {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    } catch (e) {
+      // matchMedia unavailable
+    }
     return 'light';
   }
 
   function applyTheme(theme) {
     var mode = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', mode);
+    root.setAttribute('data-arcfield-theme', mode);
     root.style.colorScheme = mode;
     var btns = document.querySelectorAll('[data-theme-toggle]');
     var isEn = root.lang === 'en';

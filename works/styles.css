@@ -56,7 +56,7 @@
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --wrap: 1320px;
-  --topbar-h: 64px;
+  --topbar-h: 56px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -70,6 +70,12 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--topbar-h) + var(--af-header-height) + 28px);
   background: var(--board);
+  /* Root-Guard gegen den Drift-Transform von main#main (translateX(10px) beim
+     Erstlayout, Regel in arcfield.css): Ohne clip auf html propagiert der
+     Ueberstand in den Viewport und Mobile-Chrome expandiert den Layout-
+     Viewport dauerhaft (docSW 392-401 bei 390px). body hat bereits
+     overflow-x:clip; clip (nicht hidden) erhaelt position:sticky. */
+  overflow-x: clip;
 }
 
 html.has-stage {
@@ -480,7 +486,7 @@ button {
 .stage-zone {
   background: var(--stage);
   color: var(--stage-ink);
-  padding: 56px 0 88px;
+  padding: clamp(2.2rem, 5vw, 4.5rem) 0 88px;
 }
 
 .stage-hero {
@@ -492,9 +498,9 @@ button {
   font-family: var(--font-display);
   font-style: italic;
   margin: 0;
-  font-size: clamp(2.4rem, 5.4vw, 4.75rem);
+  font-size: clamp(2.55rem, 6vw, 5rem);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.06;
   letter-spacing: -.015em;
   color: var(--stage-ink);
   max-width: 14ch;
@@ -1194,6 +1200,12 @@ button {
   backdrop-filter: blur(5px);
 }
 
+/* Motion (Phase 2/3): Dossier-Dialog oeffnet sich weich ein (lokale --ease-Kurve, gleicher Rhythmus wie --af-ease) */
+@keyframes af-open-in { from { opacity: 0; transform: translateY(4px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes af-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.dossier-dialog[open] { animation: af-open-in 220ms var(--ease); }
+.dossier-dialog[open]::backdrop { animation: af-backdrop-in 220ms var(--ease); }
+
 .dossier-bar {
   position: sticky;
   top: 0;
@@ -1772,7 +1784,7 @@ button {
   }
 
   .stage-zone {
-    padding: 36px 0 56px;
+    padding: clamp(2.2rem, 5vw, 4.5rem) 0 56px;
   }
 
   .board-section {
@@ -1831,5 +1843,10 @@ button {
   *::after {
     transition-duration: 0.001ms !important;
     animation-duration: 0.001ms !important;
+  }
+
+  .dossier-dialog[open],
+  .dossier-dialog[open]::backdrop {
+    animation: none !important;
   }
 }

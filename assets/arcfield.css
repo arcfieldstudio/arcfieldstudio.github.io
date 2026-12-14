@@ -33,6 +33,9 @@
   --af-active: #174e42;
   --af-tint: #e7eee8;
   --af-header-height: 56px;
+  --af-dur-press: 120ms;
+  --af-dur-open: 220ms;
+  --af-ease: cubic-bezier(.22, 1, .36, 1);
   --af-sans: Arcfield Inter, system-ui, sans-serif;
   --af-mono: ui-monospace, Consolas, monospace;
   --font-display:"Arcfield Display",Georgia,"Times New Roman",serif;
@@ -73,7 +76,7 @@
 .af-controls { justify-content: end; gap: .15rem; }
 .af-control {
   display: inline-flex; gap: .45rem; align-items: center; justify-content: center;
-  min-width: 40px; min-height: 40px; border: 0; padding: 0 .45rem; border-radius: 2px;
+  min-width: 44px; min-height: 44px; border: 0; padding: 0 .45rem; border-radius: 2px;
   background: transparent; color: inherit; font: inherit; cursor: pointer; white-space: nowrap;
 }
 .af-control:hover { background: var(--af-tint); }
@@ -99,6 +102,46 @@
 .af-search-results a { display: flex; justify-content: space-between; gap: .8rem; padding: .7rem 1.3rem; }
 .af-search-results a:hover, .af-search-results a:focus-visible { background: var(--af-tint); }
 .af-search-results small { color: var(--af-muted); flex-shrink: 0; }
+/* Tools-Shell (#app): gleiche Leiste wie der Af-Header, kein Weiß-Blitz.
+   Spezifität: html:has(#app) = (1,0,1) traegt den html-Grund; die Topbar-Regel
+   html:has(#app) #app .topbar = (2,1,1) schlaegt die Bundle-Regel .topbar (0,1,0,
+   background:var(--bg)) unabhaengig von Ladereihenfolge und Media-Regeln.
+   Die .shell selbst bleibt Bundle-Workspace (var(--surface) aus dem Bundle):
+   sie beginnt erst unter der Topbar-Border und bricht den Rahmen aus
+   html/.af-header/.topbar nicht. */
+html:has(#app) { background: var(--af-paper); }
+html:has(#app) #app .topbar { padding-inline: clamp(.65rem, 3vw, 2rem); background: var(--af-paper); border-bottom-color: var(--af-line); }
+@media (min-width: 561px) { html:has(#app) #app .topbar { height: 56px; } }
+/* Motion (Phase 2/3): ruhiger Page-Drift + Press/Open-Feeling, nur transform/opacity/color */
+@keyframes af-drift-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes af-open-in { from { opacity: 0; transform: translateY(4px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes af-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+/* Drift nur auf dem Inhalt, nicht auf Header/Topbars: .af-wrap gibt es nur auf Home/Downloads/Play,
+   Works-Index ist body#top ohne .af-fixed-header (Detailseiten tragen .af-fixed-header), Colors ist main.strip */
+.af-wrap,
+body#top:not(.af-fixed-header) > main#main,
+main.strip { animation: af-drift-in var(--af-dur-open) var(--af-ease) both; }
+/* Geboxte Buttons: Press-Feedback ohne Layout-Shift (Header-.af-control bewusst ohne Transform) */
+.af-download-link, .af-item-cta a, .af-action {
+  transition: transform var(--af-dur-press) var(--af-ease), background-color var(--af-dur-press) var(--af-ease);
+}
+.af-download-link:active, .af-item-cta a:active, .af-action:active { transform: translateY(1px); }
+/* Listen-Zeilen: ruhiger Hintergrund beim Druecken, Pfeile bewegen sich nur auf Hover */
+.af-plain-list a, .af-illustrated a, .af-tool-list a, .af-stories a { transition: background-color var(--af-dur-press) var(--af-ease); }
+.af-plain-list a:active, .af-illustrated a:active, .af-tool-list a:active, .af-stories a:active { background: var(--af-tint); }
+.af-tool-list svg, .af-plain-list svg, .af-more svg { transition: transform var(--af-dur-press) var(--af-ease); }
+@media (hover: hover) {
+  .af-tool-list a:hover svg, .af-plain-list a:hover svg, .af-illustrated a:hover svg, .af-stories a:hover svg, .af-more:hover svg { transform: translateX(2px); }
+}
+/* Suchdialog oeffnet sich weich ein (Backdrop faded mit) */
+.af-search-dialog[open] { animation: af-open-in var(--af-dur-open) var(--af-ease); }
+.af-search-dialog[open]::backdrop { animation: af-backdrop-in var(--af-dur-open) var(--af-ease); }
+@media (prefers-reduced-motion: reduce) {
+  .af-wrap, body#top:not(.af-fixed-header) > main#main, main.strip,
+  .af-search-dialog[open], .af-search-dialog[open]::backdrop { animation: none; }
+  .af-download-link:active, .af-item-cta a:active, .af-action:active { transform: none; }
+  .af-tool-list a:hover svg, .af-plain-list a:hover svg, .af-illustrated a:hover svg, .af-stories a:hover svg, .af-more:hover svg { transform: none; }
+}
 .af-page { margin: 0; background: var(--af-paper); color: var(--af-ink); font: 400 .9375rem/1.55 var(--af-sans); }
 .af-page ::selection { background: var(--af-active); color: var(--af-paper); }
 .af-page a { color: inherit; text-underline-offset: .2em; }
@@ -132,8 +175,6 @@
 .af-thumb img { display:block; width:36px; height:36px; image-rendering:pixelated; }
 .af-illustrated small { color:var(--af-muted); }
 .af-section[id], .af-item[id] { scroll-margin-top:calc(var(--af-header-height) + 1rem); }
-.af-weather h2 { font-family: var(--font-subhead); font-style: normal; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; display:flex; gap:12px; align-items:center; }
-.af-weather p { max-width:65ch; }
 .af-page .af-download-link { display:inline-flex; align-items:center; min-height:48px; padding:12px 18px; color:var(--af-paper); background:var(--af-ink); font-weight:600; text-decoration:none; }
 .af-page .af-download-link:hover { background:var(--af-active); }
 .af-illustrated + .af-note { font-size:.84rem; margin-top:14px; }
@@ -156,8 +197,8 @@
 .af-columns, .af-figures { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.35rem; }
 .af-figures { grid-template-columns: 1.35fr 1fr 1fr; }
 .af-figures a { display: block; text-decoration: none; }
-.af-figures img, .af-download-figure img { width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover; display: block; background: var(--af-tint); }
-.af-figures strong, .af-download-figure strong { display: block; margin-top: .55rem; }
+.af-figures img { width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover; display: block; background: var(--af-tint); }
+.af-figures strong { display: block; margin-top: .55rem; }
 .af-figures small, .af-plain-list small, .af-note { color: var(--af-muted); }
 .af-figures small { display: block; }
 .af-model-label { font: 600 .68rem var(--af-mono); color: var(--af-active); }
@@ -198,10 +239,6 @@
 }
 
 .af-plain-list a > .af-thumb { flex:none; }
-.af-games { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem; }
-.af-games .af-thumb img { width:48px; height:48px; }
-.af-games li a { height:100%; padding-block:1.25rem; }
-@media (max-width:760px) { .af-games { grid-template-columns:1fr; } }
 .af-section .af-eyebrow { margin: 0 0 .35rem; font: 600 .72rem var(--af-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--af-active); }
 .af-section .af-section-intro { margin-top: .35rem; max-width: 65ch; color: var(--af-muted); }
 .af-columns .af-illustrated small { font-family: var(--af-mono); font-size: .72rem; font-weight: 500; letter-spacing: .01em; }

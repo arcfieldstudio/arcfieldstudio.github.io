@@ -65,7 +65,7 @@ footer span{margin-right:auto}
  #controls label{flex-wrap:wrap}
  footer{gap:10px;font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){#images img{transition:none}}
+@media(prefers-reduced-motion:reduce){#images img{transition:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 #stage{container-type:inline-size;--font-mono:var(--af-mono)}
 #stage .s02-hud,#stage .s06-hud{inset:0}
 @container (max-width:620px){
