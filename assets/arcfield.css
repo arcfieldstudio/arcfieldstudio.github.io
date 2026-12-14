@@ -112,6 +112,22 @@
 html:has(#app) { background: var(--af-paper); }
 html:has(#app) #app .topbar { padding-inline: clamp(.65rem, 3vw, 2rem); background: var(--af-paper); border-bottom-color: var(--af-line); }
 @media (min-width: 561px) { html:has(#app) #app .topbar { height: 56px; } }
+/* Mobile-Shell (<=600px, Bundle-Breakpoint): Das Bundle bricht die Topbar
+   zweizeilig auf (flex-wrap:wrap, gemessen 75px). Leiste einzeilig auf 56px;
+   overflow bleibt visible - KEIN overflow-x:auto/hidden auf der Topbar selbst,
+   sonst kaskadiert overflow-y zu hidden und klippt das Panel (Kind von
+   details.tool-switcher in .topbar-nav). Horizontale Scrollbarkeit nur auf
+   der inneren Nav. Das Panel wird fixed unter Header+Topbar positioniert
+   (top: calc(var(--af-header-height) + 56px); Gutter = Padding-Formel der
+   Topbar oben, gemessen 11.7px bei 390px); kein Vorfahren-Transform/Filter/
+   clip-path (gemessen), daher greift fixed gegen den Viewport und die
+   Nav-Scrollbarkeit klippt es nicht. Kein Inline-Style am Panel (gemessen),
+   Spezifitaet (2,2,1) schlaegt die Bundle-Regeln ohne !important. */
+@media (max-width: 600px) {
+  html:has(#app) #app .topbar { height: 56px; flex-wrap: nowrap; overflow: visible; }
+  html:has(#app) #app .topbar .topbar-nav { overflow-x: auto; scrollbar-width: none; }
+  html:has(#app) #app .topbar .tool-switcher-panel { position: fixed; top: calc(var(--af-header-height) + 56px); left: clamp(.65rem, 3vw, 2rem); right: clamp(.65rem, 3vw, 2rem); width: auto; max-height: calc(100dvh - var(--af-header-height) - 68px); overflow-y: auto; z-index: 40; }
+}
 /* Motion (Phase 2/3): ruhiger Page-Drift + Press/Open-Feeling, nur transform/opacity/color */
 @keyframes af-drift-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes af-open-in { from { opacity: 0; transform: translateY(4px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }

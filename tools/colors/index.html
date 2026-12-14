@@ -91,6 +91,19 @@
     display:grid;padding:12px;gap:12px;
     grid-template-columns:repeat(5,minmax(0,1fr));
   }
+  /* Drift-Fix (sonst innerWidth 397–401 auf 390px-Geräten): arcfield.css
+     blendet main.strip mit translateX(10px) ein. .strip ist randlos 100%
+     breit, die transformierte Box ragt daher auf ~400px; der Overflow
+     propagiert durch body (overflow:visible bis 720px) in die Root-Breite
+     (docSW 401) und bläht im mobilen Chrome den Layout-Viewport auf — er
+     bleibt nach dem Animationsende kleben. Das html-overflow-x:clip kappt
+     das nicht, weil es erst auf Root-Ebene greift. Daher hier nur die
+     Opacity des Einblendens behalten, kein Horizontal-Transform.
+     Spezifität body>main.strip (0,1,2) schlägt main.strip (0,1,1) in
+     arcfield.css unabhängig von der Ladereihenfolge (Inline-Style vor Link). */
+  @keyframes colors-strip-fade-in{from{opacity:0}to{opacity:1}}
+  body>main.strip{animation:colors-strip-fade-in 220ms cubic-bezier(.22,1,.36,1) both}
+  @media (prefers-reduced-motion:reduce){body>main.strip{animation:none}}
   .card{
     display:flex;flex-direction:column;min-height:0;min-width:0;
     border:1px solid var(--hair);border-radius:10px;overflow:hidden;
