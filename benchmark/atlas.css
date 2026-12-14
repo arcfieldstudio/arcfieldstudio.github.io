@@ -64,6 +64,24 @@ body { margin:0; color:var(--af-ink); background:var(--af-paper); font: 400 15px
 #atlas .range { width:min(340px,100%); accent-color:var(--signal); }
 #atlas .methods p { max-width:78ch; margin:8px 0; }
 #atlas footer { margin:32px 0; font-size:13px; }
+#atlas .release-panel { margin:0 0 12px; padding:15px; background:var(--surface); border:1px solid var(--af-line); border-radius:5px; }
+#atlas .release-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+#atlas .release-entry { display:flex; flex-direction:column; gap:5px; width:100%; text-align:left; font:400 13px/1.5 var(--af-sans); }
+#atlas .release-entry.is-highlighted { border-color:var(--signal); box-shadow:inset 0 0 0 1px var(--signal); }
+#atlas .release-title { color:var(--af-ink); font-size:15px; }
+#atlas .release-title strong { font-weight:650; letter-spacing:-.015em; overflow-wrap:anywhere; }
+#atlas .new-tag { display:inline-block; padding:1px 6px; border-radius:3px; background:var(--af-ink); color:var(--af-paper); font-size:11px; font-weight:700; letter-spacing:.04em; line-height:1.4; vertical-align:2px; white-space:nowrap; }
+#atlas .release-meta { color:var(--sub); overflow-wrap:anywhere; }
+#atlas .release-scores { color:var(--af-ink); font-weight:550; overflow-wrap:anywhere; }
+#atlas .release-note { color:var(--af-ink); }
+#atlas .release-hint { color:var(--sub); font-size:12px; }
+#atlas .vendor-badge { display:inline-block; margin-inline-start:6px; padding:1px 6px; border:1px solid var(--af-ink); border-radius:999px; background:var(--surface); color:var(--af-ink); font-size:11px; font-weight:650; line-height:1.4; vertical-align:1px; white-space:nowrap; }
+#atlas .chart .pt.is-highlighted { stroke:var(--af-ink); stroke-width:3; }
+#atlas .chart .model-name.is-highlighted { fill:var(--signal); font-weight:700; }
+#atlas tr.is-highlighted > :is(td,th) { background:var(--af-tint); }
+#atlas tr.is-highlighted > :first-child { box-shadow:inset 3px 0 0 var(--signal); }
+#atlas td.is-highlighted { box-shadow:inset 0 0 0 2px var(--signal); font-weight:650; }
+#atlas .satbar-row.is-highlighted { background:var(--af-tint); box-shadow:inset 3px 0 0 var(--signal); padding-inline:4px; }
 #atlas-tip { position:fixed; z-index:120; pointer-events:none; background:var(--af-ink); color:var(--af-paper); max-width:min(310px,90vw); padding:10px 13px; border-radius:4px; font:13px/1.5 var(--af-sans); white-space:pre-line; overflow-wrap:anywhere; }
 @media(max-width:1050px) {
   #atlas .dashboard { grid-template-columns:1fr 1fr; grid-template-areas:"main main" "median cost" "sat museum"; }
@@ -74,6 +92,8 @@ body { margin:0; color:var(--af-ink); background:var(--af-paper); font: 400 15px
   #atlas .gallery { grid-template-columns:1fr; }
   #atlas .filters output { margin-left:0; }
   #atlas .panel { padding:12px; }
+  #atlas .release-panel { padding:12px; }
+  #atlas .release-grid { grid-template-columns:1fr; }
   #atlas nav { gap:12px; font-size:13px; }
   #atlas .choices button { font-size:12px; padding:9px 7px; }
 }

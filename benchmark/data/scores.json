@@ -907,5 +907,52 @@
     "benchmark_id": "banker_tool_bench",
     "score": 74.8,
     "source": "Modellvergleich 12/2026"
+  },
+  {
+    "model_id": "muse-ember-1-1-free",
+    "benchmark_id": "arch_bench_v1",
+    "score": 66.7
+  },
+  {
+    "model_id": "gpt-6-3-astra",
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 67.3,
+    "source": "OpenAI Launch, 11.12.2026 (Vendor)"
+  },
+  {
+    "model_id": "gpt-6-3-astra",
+    "benchmark_id": "terminal_bench_science",
+    "score": 78.9,
+    "source": "OpenAI Launch, 11.12.2026 (Vendor)"
+  },
+  {
+    "model_id": "gpt-6-3-astra",
+    "benchmark_id": "frontiercode_aa_2_0",
+    "score": 48.4,
+    "source": "OpenAI Launch, 11.12.2026 (Vendor)"
+  },
+  {
+    "model_id": "gpt-6-3-astra",
+    "benchmark_id": "aa_intelligence_index",
+    "score": 64.0,
+    "source": "OpenAI Launch, 11.12.2026 (Vendor)"
+  },
+  {
+    "model_id": "deepseek-v4-1-flash-1214",
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 61.1,
+    "source": "DeepSeek Changelog 14.12.2026 (Vendor), Claude-Code-Harness"
+  },
+  {
+    "model_id": "deepseek-v4-1-flash-1214",
+    "benchmark_id": "terminal_bench_science",
+    "score": 46.5,
+    "source": "DeepSeek Changelog 14.12.2026 (Vendor)"
+  },
+  {
+    "model_id": "deepseek-v4-1-flash-1214",
+    "benchmark_id": "osworld_v2_1",
+    "score": 83.3,
+    "source": "DeepSeek Changelog 14.12.2026 (Vendor), offizielles Offline-Subset (82 Tasks)"
   }
 ]

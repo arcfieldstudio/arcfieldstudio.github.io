@@ -468,5 +468,35 @@
     "price_per_1m_tokens_usd": 0.1475,
     "unified_index": null,
     "metr_horizon_minutes": null
+  },
+  {
+    "id": "muse-ember-1-1-free",
+    "name": "Muse Ember 1.1",
+    "org": "Meta",
+    "release_date": "2026-12-08",
+    "open_weights": false,
+    "price_per_1m_tokens_usd": 0.21,
+    "unified_index": null,
+    "metr_horizon_minutes": null
+  },
+  {
+    "id": "gpt-6-3-astra",
+    "name": "GPT-6.3 Astra",
+    "org": "OpenAI",
+    "release_date": "2026-12-11",
+    "open_weights": false,
+    "price_per_1m_tokens_usd": null,
+    "unified_index": null,
+    "metr_horizon_minutes": null
+  },
+  {
+    "id": "deepseek-v4-1-flash-1214",
+    "name": "DeepSeek V4.1 Flash 1214",
+    "org": "DeepSeek",
+    "release_date": "2026-12-14",
+    "open_weights": true,
+    "price_per_1m_tokens_usd": 0.35,
+    "unified_index": null,
+    "metr_horizon_minutes": null
   }
 ]
