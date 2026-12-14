@@ -224,6 +224,19 @@
       "keywords": ["eu ai act", "living timeline", "anwendungsdaten", "2024", "2028", "digital-omnibus", "termine", "de only", "horizons"]
     },
     {
+      "id": "horizons-brad-smith-60-tage-warnung",
+      "category": "journal",
+      "badge": "DE ONLY",
+      "domain": "arcfield.studio",
+      "title_de": "60 Tage bis zum Vorfall? Was hinter Brad Smiths KI-Warnung wirklich steckt",
+      "title_en": "60 Tage bis zum Vorfall? Was hinter Brad Smiths KI-Warnung wirklich steckt",
+      "desc_de": "Brad Smith warnte am 10. Dezember 2026, ein cyberbasierter Vorfall in Wasser-, Lebensmittel- oder Stromversorgung könnte in den nächsten 60 Tagen möglich sein.",
+      "desc_en": "Brad Smith warnte am 10. Dezember 2026, ein cyberbasierter Vorfall in Wasser-, Lebensmittel- oder Stromversorgung könnte in den nächsten 60 Tagen möglich sein.",
+      "url_de": "https://arcfield.studio/journal/articles/brad-smith-60-tage-warnung.html",
+      "url_en": "https://arcfield.studio/journal/articles/brad-smith-60-tage-warnung.html",
+      "keywords": ["brad smith", "microsoft", "60 tage", "cybersicherheit", "frontier ai", "ki-warnung", "living tracker", "wasser", "lebensmittel", "stromversorgung", "de only", "horizons"]
+    },
+    {
       "id": "horizons-benchmark-atlas",
       "category": "tools",
       "badge": "INSTRUMENT",
