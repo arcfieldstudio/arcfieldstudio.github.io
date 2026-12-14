@@ -500,16 +500,18 @@ a:hover {
 }
 
 .hero-title {
+  font-family: var(--font-display);
+  font-style: italic;
   margin: 0 0 1.25rem;
-  font-size: clamp(2.65rem, 5.2vw, 4.35rem);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.042em;
+  font-size: clamp(2.4rem, 5.2vw, 4.35rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.015em;
   color: var(--ink);
 }
 
 .hero-title em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   color: var(--ink-2);
 }
@@ -717,10 +719,12 @@ a:hover {
 }
 
 .stage-head h2 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 620;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -.01em;
 }
 
 .stage-desc {
@@ -768,10 +772,12 @@ a:hover {
 }
 
 .section-bar h2 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0;
   font-size: clamp(1.75rem, 3vw, 2.35rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: -.01em;
   line-height: 1.1;
 }
 
@@ -857,10 +863,12 @@ a:hover {
 }
 
 .bento-tile h3 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0;
   font-size: clamp(1.25rem, 2vw, 1.6rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 500;
+  letter-spacing: -.01em;
   line-height: 1.18;
 }
 
@@ -1033,7 +1041,7 @@ a:hover {
 
 .hero-compact .hero-title {
   margin: 0 0 0.6rem;
-  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-size: clamp(2.0rem, 4.2vw, 3.1rem);
   line-height: 1.06;
 }
 
@@ -1130,10 +1138,12 @@ a:hover {
 }
 
 .project-card h3 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0;
   font-size: 1.08rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -.01em;
   line-height: 1.25;
 }
 
@@ -1277,9 +1287,12 @@ a:hover {
 }
 
 .feature-card h3 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0 0 0.5rem;
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -.01em;
 }
 
 .feature-card p {
@@ -1401,10 +1414,12 @@ a:hover {
 }
 
 .beta-form h3 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0 0 1.25rem;
   font-size: 1.35rem;
-  font-weight: 620;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -.01em;
 }
 
 .field {
@@ -1497,10 +1512,12 @@ a:hover {
 }
 
 .legal-header h1 {
+  font-family: var(--font-display);
+  font-style: italic;
   margin: 0;
   font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  letter-spacing: -.015em;
 }
 
 .legal-main {
@@ -1551,20 +1568,25 @@ a:hover {
 }
 
 .legal-doc h2 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 2.25rem 0 0.75rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--line);
   font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -.01em;
 }
 
 .legal-doc h2:first-child { margin-top: 0; }
 
 .legal-doc h3 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 1.75rem 0 0.5rem;
   font-size: 1.08rem;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -.01em;
   color: var(--ink);
 }
 
@@ -1712,7 +1734,7 @@ body.page-ca { --accent: var(--world-ca); --accent-dark: #5C3D36; --accent-soft:
 body.page-ca .igt-chamfer-tag { border-color: rgba(110,75,67,.28); color: var(--world-ca); }
 .roadmap-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
 .roadmap-card { display:flex; flex-direction:column; align-items:flex-start; gap:.7rem; min-height:100%; padding:1.4rem; border:1px solid var(--line); border-radius:12px; background:var(--glass-strong); box-shadow:var(--shadow-xs); }
-.roadmap-card h3 { margin:0; font-size:1.08rem; font-weight:620; }
+.roadmap-card h3 { font-family: var(--font-subhead); font-style: normal; margin:0; font-size:1.08rem; font-weight:500; letter-spacing: -.01em; }
 .roadmap-card p { margin:0 0 .25rem; color:var(--ink-2); font-size:.91rem; }
 .roadmap-index { color:var(--ink-3); font-size:.7rem; letter-spacing:.1em; }
 .roadmap-date { margin-top:auto; color:var(--accent-dark); font-size:1.35rem; }
@@ -1763,10 +1785,12 @@ body.page-ca .igt-chamfer-tag { border-color: rgba(110,75,67,.28); color: var(--
   box-shadow: var(--shadow-xs);
 }
 .story-card h3 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0;
   font-size: 1.22rem;
-  font-weight: 620;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -.01em;
   line-height: 1.2;
 }
 .story-card p {
@@ -1804,9 +1828,12 @@ body.page-ca .igt-chamfer-tag { border-color: rgba(110,75,67,.28); color: var(--
   border-radius: 10px;
 }
 .transparency-box h3 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0 0 0.4rem;
   font-size: 1.02rem;
-  font-weight: 620;
+  font-weight: 500;
+  letter-spacing: -.01em;
 }
 .transparency-box p {
   margin: 0;
@@ -1839,9 +1866,12 @@ body.page-ca .igt-chamfer-tag { border-color: rgba(110,75,67,.28); color: var(--
   color: var(--accent);
 }
 .direction-card h3 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0;
   font-size: 1.04rem;
-  font-weight: 610;
+  font-weight: 500;
+  letter-spacing: -.01em;
 }
 .direction-card p {
   margin: 0;

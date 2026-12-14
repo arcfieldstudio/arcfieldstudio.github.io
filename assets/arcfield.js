@@ -40,10 +40,12 @@
     showRecent();
   }
   const available = { de: header.dataset.afDe, en: header.dataset.afEn };
+  const normalizedPath = location.pathname.length > 1 ? location.pathname.replace(/\/$/, '') : location.pathname;
+  const explicitPathLang = location.pathname === available.en ? 'en' : (available.de && !available.de.endsWith('/') && normalizedPath === available.de ? 'de' : null);
   const inlineLanguage = header.dataset.afLanguage === 'inline';
   const forced = query.get('lang');
   const stored = settings.get('arcfield-language');
-  const preference = ['de', 'en'].includes(forced) ? forced : (['de', 'en'].includes(stored) ? stored : null);
+  const preference = ['de', 'en'].includes(forced) ? forced : (explicitPathLang || (['de', 'en'].includes(stored) ? stored : null));
   const fallback = root.lang.startsWith('de') ? 'de' : 'en';
   let language = inlineLanguage && ['de', 'en'].includes(preference) ? preference : fallback;
   if (header.dataset.afLanguage === 'landing' && available[preference] && language !== preference) {

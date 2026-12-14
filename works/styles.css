@@ -489,11 +489,13 @@ button {
 }
 
 .stage-hero h1 {
+  font-family: var(--font-display);
+  font-style: italic;
   margin: 0;
   font-size: clamp(2.4rem, 5.4vw, 4.75rem);
   font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.038em;
+  line-height: 1.02;
+  letter-spacing: -.015em;
   color: var(--stage-ink);
   max-width: 14ch;
 }
@@ -646,10 +648,12 @@ button {
 }
 
 .plate-meta-row h2 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0;
   font-size: clamp(1.3rem, 2.2vw, 1.75rem);
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -.01em;
   line-height: 1.15;
 }
 
@@ -780,11 +784,13 @@ button {
 }
 
 .board-head h2 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0;
   font-size: clamp(1.85rem, 3.2vw, 2.75rem);
   font-weight: 500;
   line-height: 1.06;
-  letter-spacing: -0.03em;
+  letter-spacing: -.01em;
 }
 
 .board-head p {
@@ -893,9 +899,11 @@ button {
 }
 
 .work-row__title {
+  font-family: var(--font-subhead);
+  font-style: normal;
   font-size: 1.15rem;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -.01em;
   line-height: 1.2;
   color: var(--ink);
 }
@@ -991,10 +999,12 @@ button {
 }
 
 .preview-title {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0;
   font-size: 1.05rem;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -.01em;
 }
 
 .preview-summary {
@@ -1038,11 +1048,13 @@ button {
 }
 
 .profile-heading h2 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0;
   font-size: clamp(1.7rem, 2.8vw, 2.4rem);
   font-weight: 500;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: -.01em;
 }
 
 .profile-lead {
@@ -1105,11 +1117,13 @@ button {
 }
 
 .contact-grid h2 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0 0 14px;
   font-size: clamp(1.9rem, 3.6vw, 3rem);
   font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.035em;
+  letter-spacing: -.01em;
 }
 
 .contact-grid p {
@@ -1248,10 +1262,13 @@ button {
 }
 
 .dossier-head h2 {
+  font-family: var(--font-display);
+  font-style: italic;
   margin: 0;
   font-size: clamp(1.5rem, 2.8vw, 2.1rem);
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -.015em;
+  line-height: 1.08;
 }
 
 .dossier-coords {
@@ -1513,11 +1530,13 @@ button {
 }
 
 .legal-header h1 {
+  font-family: var(--font-display);
+  font-style: italic;
   margin: 0;
   font-size: clamp(1.85rem, 4vw, 2.65rem);
   font-weight: 500;
   line-height: 1.12;
-  letter-spacing: -0.025em;
+  letter-spacing: -.015em;
 }
 
 .legal-main {
@@ -1529,16 +1548,22 @@ button {
 }
 
 .legal-doc h2 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 0 0 14px;
   font-size: 1.35rem;
   font-weight: 500;
+  letter-spacing: -.01em;
   line-height: 1.3;
 }
 
 .legal-doc h3 {
+  font-family: var(--font-subhead);
+  font-style: normal;
   margin: 32px 0 10px;
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -.01em;
 }
 
 .legal-doc p,
