@@ -237,6 +237,19 @@
       "keywords": ["brad smith", "microsoft", "60 tage", "cybersicherheit", "frontier ai", "ki-warnung", "living tracker", "wasser", "lebensmittel", "stromversorgung", "de only", "horizons"]
     },
     {
+      "id": "horizons-autonomie-kipppunkt-mond-mars",
+      "category": "journal",
+      "badge": "DE ONLY",
+      "domain": "arcfield.studio",
+      "title_de": "Autonomie-Kipppunkt für Mond und Mars: Ein Massenmodell in LEO-Tonnen",
+      "title_en": "Autonomie-Kipppunkt für Mond und Mars: Ein Massenmodell in LEO-Tonnen",
+      "desc_de": "Monte-Carlo-Modell (N = 2.000) zu Human-First, Hybrid und Machine-First: kein Median-Gleichstand in LEO-Tonnen bis 10.000 h — bei den Operatorstunden dreht sich das Bild.",
+      "desc_en": "Monte-Carlo-Modell (N = 2.000) zu Human-First, Hybrid und Machine-First: kein Median-Gleichstand in LEO-Tonnen bis 10.000 h — bei den Operatorstunden dreht sich das Bild.",
+      "url_de": "https://arcfield.studio/journal/articles/autonomie-kipppunkt-mond-mars.html",
+      "url_en": "https://arcfield.studio/journal/articles/autonomie-kipppunkt-mond-mars.html",
+      "keywords": ["autonomie", "kipppunkt", "mond", "mars", "machine-first", "human-first", "hybrid", "teleoperation", "roboter", "mtbhi", "leo", "isru", "monte carlo", "de only", "horizons"]
+    },
+    {
       "id": "horizons-benchmark-atlas",
       "category": "tools",
       "badge": "INSTRUMENT",

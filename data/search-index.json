@@ -455,6 +455,18 @@
   {
     "section": "Journal",
     "label": {
+      "de": "Autonomie-Kipppunkt für Mond und Mars: Ein Massenmodell in LEO-Tonnen",
+      "en": "Autonomie-Kipppunkt für Mond und Mars: Ein Massenmodell in LEO-Tonnen · DE"
+    },
+    "url": {
+      "de": "/journal/articles/autonomie-kipppunkt-mond-mars.html",
+      "en": "/journal/articles/autonomie-kipppunkt-mond-mars.html"
+    },
+    "terms": "autonomie kipppunkt mond mars machine-first human-first hybrid teleoperation roboter mtbhi leo isru monte carlo de only horizons"
+  },
+  {
+    "section": "Journal",
+    "label": {
       "de": "Krise oder Kosmos?",
       "en": "Crisis or Cosmos?"
     },
