@@ -359,6 +359,90 @@
   {
     "section": "Journal",
     "label": {
+      "de": "KI-Benchmarks richtig lesen: Warum eine Prozentzahl keine Fähigkeit ist",
+      "en": "KI-Benchmarks richtig lesen: Warum eine Prozentzahl keine Fähigkeit ist · DE"
+    },
+    "url": {
+      "de": "/journal/articles/benchmarks-ki-lesen.html",
+      "en": "/journal/articles/benchmarks-ki-lesen.html"
+    },
+    "terms": "benchmarks ki-benchmarks prozentzahl fähigkeit leaderboard kontamination prompt-empfindlichkeit varianz ki de only horizons"
+  },
+  {
+    "section": "Journal",
+    "label": {
+      "de": "Agenten, Coding-Assistenten und die Tempo-Debatte: Was belegt ist – und was nicht",
+      "en": "Agenten, Coding-Assistenten und die Tempo-Debatte: Was belegt ist – und was nicht · DE"
+    },
+    "url": {
+      "de": "/journal/articles/ki-agenten-alignment.html",
+      "en": "/journal/articles/ki-agenten-alignment.html"
+    },
+    "terms": "agenten coding-assistenten tempo-debatte werkzeug-schnittstellen sicherheitswarnungen spekulation alignment ki de only horizons"
+  },
+  {
+    "section": "Journal",
+    "label": {
+      "de": "Mond als Sprungbrett, Mars als Fernziel: Was die neue Raumfahrt wirklich braucht",
+      "en": "Mond als Sprungbrett, Mars als Fernziel: Was die neue Raumfahrt wirklich braucht · DE"
+    },
+    "url": {
+      "de": "/journal/articles/space-mars-mond-infrastruktur.html",
+      "en": "/journal/articles/space-mars-mond-infrastruktur.html"
+    },
+    "terms": "mond mars raumfahrt infrastruktur sprungbrett fernziel energie ressourcen kommunikation landeoperationen de only horizons"
+  },
+  {
+    "section": "Journal",
+    "label": {
+      "de": "WIP-Stand Dezember 2026: Arcfield bündelt Spiele, Tools und Downloads auf einer neu strukturierten Site",
+      "en": "WIP-Stand Dezember 2026: Arcfield bündelt Spiele, Tools und Downloads auf einer neu strukturierten Site · DE"
+    },
+    "url": {
+      "de": "/journal/articles/arcfield-stand-dezember-2026.html",
+      "en": "/journal/articles/arcfield-stand-dezember-2026.html"
+    },
+    "terms": "wip-stand arcfield dezember 2026 spiele tools downloads site zählerstand de only horizons"
+  },
+  {
+    "section": "Journal",
+    "label": {
+      "de": "Frontier AI — Themenhub",
+      "en": "Frontier AI — Themenhub · DE"
+    },
+    "url": {
+      "de": "/journal/frontier-ai/",
+      "en": "/journal/frontier-ai/"
+    },
+    "terms": "frontier ai frontier themenhub ki-forschung ki-produktion entwicklungen quellen de only horizons"
+  },
+  {
+    "section": "Journal",
+    "label": {
+      "de": "Wenn Benchmarks verfallen: Warum OpenAI SWE-bench Verified nicht mehr berichtet",
+      "en": "Wenn Benchmarks verfallen: Warum OpenAI SWE-bench Verified nicht mehr berichtet · DE"
+    },
+    "url": {
+      "de": "/journal/articles/wenn-benchmarks-verfallen.html",
+      "en": "/journal/articles/wenn-benchmarks-verfallen.html"
+    },
+    "terms": "benchmarks verfallen swe-bench-verified openai werte entwicklern de only horizons"
+  },
+  {
+    "section": "Journal",
+    "label": {
+      "de": "EU AI Act — Living Timeline: Was wann gilt",
+      "en": "EU AI Act — Living Timeline: Was wann gilt · DE"
+    },
+    "url": {
+      "de": "/journal/articles/eu-ai-act-living-timeline.html",
+      "en": "/journal/articles/eu-ai-act-living-timeline.html"
+    },
+    "terms": "eu ai act living timeline anwendungsdaten 2024 2028 digital-omnibus termine de only horizons"
+  },
+  {
+    "section": "Journal",
+    "label": {
       "de": "Krise oder Kosmos?",
       "en": "Crisis or Cosmos?"
     },

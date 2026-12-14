@@ -14,18 +14,20 @@
   <meta property="og:description" content="Essays und Analysen auf Deutsch und Englisch.">
   <meta property="og:url" content="https://arcfield.studio/journal/">
   <script src="theme.js"></script>
-  
+
   <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/survey-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+
+  <script defer src="instrument.js"></script>
 <link rel="stylesheet" href="/assets/arcfield.css">
 <script src="/assets/arcfield.js" defer></script>
 
 </head>
 <body class="hz-index">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
-<header class="af-header" data-af-de="/journal/" data-af-en="/journal/index-en.html" data-af-language="landing" data-af-theme="legacy">
+<header class="af-header" data-af-de="/journal/" data-af-en="/journal/index-en.html" data-af-language="" data-af-theme="legacy">
   <a class="af-brand" href="/"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23">ARCFIELD</a>
   <nav class="af-nav" aria-label="Hauptnavigation">
     <a href="/tools/">Tools</a>
@@ -36,27 +38,113 @@
   <div class="af-controls"></div>
 </header>
 
-  
+
 
   <main id="main" class="hz-main">
     <section class="wrap" id="beitraege" aria-labelledby="beitraege-title">
       <div class="hz-toolbar">
         <div>
           <h1 id="beitraege-title">Beiträge &amp; Analysen</h1>
-          <p>Was verändert sich schon heute? KI im Datenvergleich und zwei Essays über die Zukunft unserer Städte und Investitionen.</p>
+          <p>Zwei Fragen zum Einstieg: Wie könnte sich das Ruhrgebiet bis 2200 verändern, und wofür sollten wir heute investieren?</p>
         </div>
       </div>
 
+      <aside class="instrument"><div><span class="mono">DATEN · INSTRUMENT</span> <a href="/benchmark/">Benchmark-Atlas ↗</a></div><span data-stats></span><a href="frontier-ai/">Frontier AI →</a></aside>
+
       <ol class="hz-grid">
         <li class="hz-card">
-          <div class="hz-card-meta">2020–2026</div>
-          <h2><a href="/benchmark/">AI Progress Atlas</a></h2>
-          <p>Wie haben sich Leistung und Kosten von Sprachmodellen verändert? Vergleiche Messwerte und Antworten auf dieselben vier Aufgaben.</p>
-          <div class="hz-card-foot"><a class="hz-read-link" href="/benchmark/">Atlas öffnen →</a></div>
+          <div class="hz-card-meta">
+            <time datetime="2026-12">Dezember 2026</time>
+            <span>Themenhub</span>
+          </div>
+          <h2><a href="frontier-ai/index.html">Frontier AI — Themenhub</a></h2>
+          <p>Frontier AI meint hier die Entwicklungen an der vordersten Grenze der KI-Forschung und -Produktion, wie sie in belegten Quellen dokumentiert sind.</p>
+          <div class="hz-card-foot">
+            <a class="hz-read-link" href="frontier-ai/index.html">Beitrag lesen →</a>
+          </div>
         </li>
+
         <li class="hz-card">
           <div class="hz-card-meta">
-            <time datetime="2026-06-22">22. Juni 2026</time>
+            <time datetime="2026-12">Dezember 2026</time>
+            <span>Analyse</span>
+            <span class="wb-pill status-badge status-badge--reviewed">Geprüft</span>
+          </div>
+          <h2><a href="articles/wenn-benchmarks-verfallen.html">Wenn Benchmarks verfallen: Warum OpenAI SWE-bench Verified nicht mehr berichtet</a></h2>
+          <p>OpenAI meldet keine SWE-bench-Verified-Werte mehr und empfiehlt anderen Entwicklern, dasselbe zu tun.</p>
+          <div class="hz-card-foot">
+            <a class="hz-read-link" href="articles/wenn-benchmarks-verfallen.html">Beitrag lesen →</a>
+          </div>
+        </li>
+
+        <li class="hz-card">
+          <div class="hz-card-meta">
+            <time datetime="2026-12">Dezember 2026</time>
+            <span>Living Timeline</span>
+            <span class="wb-pill status-badge status-badge--reviewed">Geprüft</span>
+          </div>
+          <h2><a href="articles/eu-ai-act-living-timeline.html">EU AI Act — Living Timeline: Was wann gilt</a></h2>
+          <p>Diese Living Timeline ordnet die belegten Anwendungsdaten von 2024 bis 2028, erklärt die Verschiebungen durch den Digital-Omnibus und zeigt, für wen welcher Termin praktisch zählt.</p>
+          <div class="hz-card-foot">
+            <a class="hz-read-link" href="articles/eu-ai-act-living-timeline.html">Beitrag lesen →</a>
+          </div>
+        </li>
+
+        <li class="hz-card">
+          <div class="hz-card-meta">
+            <time datetime="2026-12">Dezember 2026</time>
+            <span>Analyse</span>
+            <span class="wb-pill status-badge status-badge--reviewed">Geprüft</span>
+          </div>
+          <h2><a href="articles/benchmarks-ki-lesen.html">KI-Benchmarks richtig lesen: Warum eine Prozentzahl keine Fähigkeit ist</a></h2>
+          <p>Eine Prozentzahl in einem Leaderboard ist keine Fähigkeit an sich — drei Benchmark-Familien beantworten drei verschiedene Fragen, und Kontamination, Prompt-Empfindlichkeit und Varianz verzerren die Zahl.</p>
+          <div class="hz-card-foot">
+            <a class="hz-read-link" href="articles/benchmarks-ki-lesen.html">Beitrag lesen →</a>
+          </div>
+        </li>
+
+        <li class="hz-card">
+          <div class="hz-card-meta">
+            <time datetime="2026-12">Dezember 2026</time>
+            <span>Analyse</span>
+            <span class="wb-pill status-badge status-badge--reviewed">Geprüft</span>
+          </div>
+          <h2><a href="articles/ki-agenten-alignment.html">Agenten, Coding-Assistenten und die Tempo-Debatte: Was belegt ist – und was nicht</a></h2>
+          <p>Was zu Agenten, Coding-Assistenten und Werkzeug-Schnittstellen belegt ist — und wo Tempo- und Sicherheitswarnungen von Spekulation getrennt werden müssen.</p>
+          <div class="hz-card-foot">
+            <a class="hz-read-link" href="articles/ki-agenten-alignment.html">Beitrag lesen →</a>
+          </div>
+        </li>
+
+        <li class="hz-card">
+          <div class="hz-card-meta">
+            <time datetime="2026-12">Dezember 2026</time>
+            <span>Analyse</span>
+            <span class="wb-pill status-badge status-badge--reviewed">Geprüft</span>
+          </div>
+          <h2><a href="articles/space-mars-mond-infrastruktur.html">Mond als Sprungbrett, Mars als Fernziel: Was die neue Raumfahrt wirklich braucht</a></h2>
+          <p>Der Mond als Sprungbrett, der Mars als Fernziel: Erst verbindende Infrastruktur bei Energie, Ressourcen, Kommunikation und Landeoperationen macht die Pläne praktisch umsetzbar.</p>
+          <div class="hz-card-foot">
+            <a class="hz-read-link" href="articles/space-mars-mond-infrastruktur.html">Beitrag lesen →</a>
+          </div>
+        </li>
+
+        <li class="hz-card">
+          <div class="hz-card-meta">
+            <time datetime="2026-12">Dezember 2026</time>
+            <span>Standbericht</span>
+            <span class="wb-pill status-badge status-badge--reviewed">Geprüft</span>
+          </div>
+          <h2><a href="articles/arcfield-stand-dezember-2026.html">WIP-Stand Dezember 2026: Arcfield bündelt Spiele, Tools und Downloads auf einer neu strukturierten Site</a></h2>
+          <p>Arcfield bündelt Spiele, Tools und Downloads auf einer neu strukturierten Site — mit zuletzt dokumentiertem Zählerstand vom 1.12.2026, der möglicherweise überholt ist.</p>
+          <div class="hz-card-foot">
+            <a class="hz-read-link" href="articles/arcfield-stand-dezember-2026.html">Beitrag lesen →</a>
+          </div>
+        </li>
+
+        <li class="hz-card">
+          <div class="hz-card-meta">
+            <time datetime="2026-12">Dezember 2026</time>
             <span>Szenario-Essay</span>
           </div>
           <h2><a href="articles/zwischen-utopie-und-kontrollstaat.html">Zwischen Utopie und Kontrollstaat: Das demografische und gesellschaftliche Dilemma des Jahres 2200</a></h2>
@@ -69,7 +157,7 @@
 
         <li class="hz-card">
           <div class="hz-card-meta">
-            <time datetime="2026-06-22">22. Juni 2026</time>
+            <time datetime="2026-12">Dezember 2026</time>
             <span>Analyse</span>
           </div>
           <h2><a href="articles/krise-oder-kosmos.html">Krise oder Kosmos? Die Debatte um das globale Investitions-Dilemma</a></h2>
