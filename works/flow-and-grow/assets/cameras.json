@@ -1,0 +1,101 @@
+{
+  "coordinateSystem": "glTF Y-up, m, Rhino (x,y,z) → (x,z,-y), local",
+  "aspect": "16:9",
+  "presets": [
+    {
+      "id": "k1",
+      "label": "Ankunft · FLOW und GROW",
+      "position": [
+        -39,
+        9,
+        17
+      ],
+      "target": [
+        22,
+        4.15,
+        -25
+      ],
+      "direction": [
+        0.8218873,
+        -0.0653468,
+        -0.5658896
+      ],
+      "fov": 36.17541185167249,
+      "lensMm": 31,
+      "hiddenPrefixes": [],
+      "baseRender": "K1.png"
+    },
+    {
+      "id": "k2",
+      "label": "Dachstaffelung",
+      "position": [
+        92,
+        35,
+        -81
+      ],
+      "target": [
+        27.5,
+        1.3,
+        -22.5
+      ],
+      "direction": [
+        -0.6907908,
+        -0.3609248,
+        0.6265312
+      ],
+      "fov": 35.115393689697434,
+      "lensMm": 32,
+      "hiddenPrefixes": [],
+      "baseRender": "K2.png"
+    },
+    {
+      "id": "k3",
+      "label": "GROW · Container und Baumstützen",
+      "position": [
+        5.2,
+        1.74,
+        -9.3
+      ],
+      "target": [
+        21,
+        4.35,
+        -6.45
+      ],
+      "direction": [
+        0.9713663,
+        0.1604599,
+        0.1752148
+      ],
+      "fov": 56.10583741181154,
+      "lensMm": 19,
+      "hiddenPrefixes": [],
+      "baseRender": "K3.png"
+    },
+    {
+      "id": "k4",
+      "label": "Raumaufteilung",
+      "position": [
+        36,
+        94,
+        27
+      ],
+      "target": [
+        27.5,
+        0,
+        -21
+      ],
+      "direction": [
+        -0.0802736,
+        -0.8877312,
+        -0.4533095
+      ],
+      "fov": 29.83937171142973,
+      "lensMm": 38,
+      "hiddenPrefixes": [
+        "03_",
+        "04_"
+      ],
+      "baseRender": "K4.png"
+    }
+  ]
+}

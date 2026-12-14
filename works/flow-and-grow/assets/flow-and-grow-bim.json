@@ -1,0 +1,2254 @@
+{
+  "project": "Flow & Grow · Festival Supply System",
+  "module": "K2",
+  "units": "m",
+  "coordinateSystem": "glTF Y-up, +X nach rechts, −Z nach oben im Grundriss",
+  "georef": null,
+  "north": {
+    "reference": "Lageplan A0-01 und Grundriss A0-02, je Blatt",
+    "clockwiseFromPageUpDegApprox": 41,
+    "groundPlanVector": [
+      0.65606,
+      0,
+      -0.75471
+    ],
+    "note": "Beide Nordzeichen zeigen nach rechts oben. Der Store ist im Lageplan gedreht dargestellt. Der Vektor gilt für das Grundrisszeichen, ohne geografische Transformation."
+  },
+  "metrics": {
+    "salesAreaM2": 1240,
+    "areaSumM2": 2538,
+    "grossFloorAreaM2": null,
+    "estimatedEnvelopeFootprintM2": 2611,
+    "method": "Raumstempel A0-02, Verkauf auch A0-05. Keine BGF ausgewiesen. Näherung entlang der äußeren Paneele mit geschlossenen Eingangsfluchten, 55,72 × 45,72 + 2 × 1,25 × 25,30 m². Ohne vorgehängtes Streckmetall oder Sockelüberstand.",
+    "treeColumns": 12,
+    "branches": 48,
+    "gridM": 2.5,
+    "heightM": 10.67
+  },
+  "zones": [
+    {
+      "id": "office",
+      "label": "Büro",
+      "areaM2": 75,
+      "anchor": [
+        3,
+        1,
+        -39
+      ],
+      "nodes": [
+        "05_Buero"
+      ],
+      "plan": "Grundriss",
+      "pictogram": "Raumaufteilung"
+    },
+    {
+      "id": "storage",
+      "label": "Lager",
+      "areaM2": 292,
+      "anchor": [
+        18,
+        1,
+        -39
+      ],
+      "nodes": [
+        "05_Lager"
+      ],
+      "plan": "Grundriss",
+      "pictogram": "Raumaufteilung"
+    },
+    {
+      "id": "cold",
+      "label": "Kühllager (KL)",
+      "areaM2": 282,
+      "anchor": [
+        43,
+        1,
+        -39
+      ],
+      "nodes": [
+        "05_Kuehllager"
+      ],
+      "plan": "Grundriss",
+      "pictogram": "Raumaufteilung"
+    },
+    {
+      "id": "sale",
+      "label": "Verkauf",
+      "areaM2": 1240,
+      "anchor": [
+        26,
+        1,
+        -22
+      ],
+      "nodes": [
+        "05_Kassen",
+        "05_Regale",
+        "05_Ware"
+      ],
+      "plan": "Grundriss",
+      "pictogram": "Raumaufteilung"
+    },
+    {
+      "id": "prestore",
+      "label": "Vorzone FLOW + GROW",
+      "areaM2": 649,
+      "anchor": [
+        26,
+        1,
+        -6
+      ],
+      "nodes": [
+        "05_Aqua",
+        "05_Basis",
+        "05_Beere",
+        "05_Beet",
+        "05_Charging",
+        "05_Chill",
+        "05_Citrus",
+        "05_Draftbeer",
+        "05_Erde",
+        "05_Esche",
+        "05_FastFood",
+        "05_GrabGo",
+        "05_Graphit",
+        "05_Hydration",
+        "05_Inox",
+        "05_Keramik",
+        "05_Minte",
+        "05_Schrift",
+        "05_SegelFlow",
+        "05_SegelGrow",
+        "05_Teebar",
+        "05_VeganeWurst",
+        "05_WaterGate",
+        "06_FLOW",
+        "06_GROW",
+        "06_Markierung",
+        "06_Store",
+        "07_Farn",
+        "07_Gras",
+        "07_Menschen",
+        "07_Salbei",
+        "03_Hopfen",
+        "03_Jungtrieb",
+        "03_Ranken"
+      ],
+      "plan": "Grundriss",
+      "pictogram": "Raumaufteilung",
+      "poiIds": [
+        "charge-1",
+        "chill-1",
+        "charge-2",
+        "chill-2",
+        "charge-3",
+        "chill-3",
+        "charge-4",
+        "chill-4",
+        "charge-5",
+        "chill-5",
+        "grab-1",
+        "grab-2",
+        "grab-3",
+        "grab-4",
+        "grab-5",
+        "supply-0",
+        "supply-1",
+        "action",
+        "refill-0",
+        "refill-1",
+        "refill-2",
+        "refill-3",
+        "refill-4",
+        "gate",
+        "flow-1",
+        "grow-2",
+        "drinks",
+        "flow-3",
+        "grow-4",
+        "bowls"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "grow",
+      "node": "06_GROW",
+      "label": "GROW",
+      "offers": [
+        "Tee und pflanzenbasierte Speisen",
+        "Sitzplätze und Pflanzen",
+        "Wasser und Laden"
+      ],
+      "path": [
+        [
+          -0.5,
+          0,
+          -8.68
+        ],
+        [
+          -0.25,
+          0,
+          -8.691
+        ],
+        [
+          0,
+          0,
+          -8.722
+        ],
+        [
+          0.25,
+          0,
+          -8.771
+        ],
+        [
+          0.5,
+          0,
+          -8.832
+        ],
+        [
+          0.75,
+          0,
+          -8.9
+        ],
+        [
+          1,
+          0,
+          -8.968
+        ],
+        [
+          1.25,
+          0,
+          -9.029
+        ],
+        [
+          1.5,
+          0,
+          -9.078
+        ],
+        [
+          1.75,
+          0,
+          -9.109
+        ],
+        [
+          2,
+          0,
+          -9.12
+        ],
+        [
+          2.4,
+          0,
+          -9.098
+        ],
+        [
+          2.8,
+          0,
+          -9.034
+        ],
+        [
+          3.2,
+          0,
+          -8.935
+        ],
+        [
+          3.6,
+          0,
+          -8.809
+        ],
+        [
+          4,
+          0,
+          -8.67
+        ],
+        [
+          4.4,
+          0,
+          -8.531
+        ],
+        [
+          4.8,
+          0,
+          -8.405
+        ],
+        [
+          5.2,
+          0,
+          -8.306
+        ],
+        [
+          5.6,
+          0,
+          -8.242
+        ],
+        [
+          6,
+          0,
+          -8.22
+        ],
+        [
+          6.5,
+          0,
+          -8.221
+        ],
+        [
+          7,
+          0,
+          -8.225
+        ],
+        [
+          7.5,
+          0,
+          -8.23
+        ],
+        [
+          8,
+          0,
+          -8.237
+        ],
+        [
+          8.5,
+          0,
+          -8.245
+        ],
+        [
+          9,
+          0,
+          -8.253
+        ],
+        [
+          9.5,
+          0,
+          -8.26
+        ],
+        [
+          10,
+          0,
+          -8.265
+        ],
+        [
+          10.5,
+          0,
+          -8.269
+        ],
+        [
+          11,
+          0,
+          -8.27
+        ],
+        [
+          11.5,
+          0,
+          -8.264
+        ],
+        [
+          12,
+          0,
+          -8.248
+        ],
+        [
+          12.5,
+          0,
+          -8.223
+        ],
+        [
+          13,
+          0,
+          -8.191
+        ],
+        [
+          13.5,
+          0,
+          -8.155
+        ],
+        [
+          14,
+          0,
+          -8.119
+        ],
+        [
+          14.5,
+          0,
+          -8.087
+        ],
+        [
+          15,
+          0,
+          -8.062
+        ],
+        [
+          15.5,
+          0,
+          -8.046
+        ],
+        [
+          16,
+          0,
+          -8.04
+        ],
+        [
+          16.756,
+          0,
+          -8.048
+        ],
+        [
+          17.512,
+          0,
+          -8.07
+        ],
+        [
+          18.268,
+          0,
+          -8.104
+        ],
+        [
+          19.024,
+          0,
+          -8.147
+        ],
+        [
+          19.78,
+          0,
+          -8.195
+        ],
+        [
+          20.536,
+          0,
+          -8.243
+        ],
+        [
+          21.292,
+          0,
+          -8.286
+        ],
+        [
+          22.048,
+          0,
+          -8.32
+        ],
+        [
+          22.804,
+          0,
+          -8.342
+        ],
+        [
+          23.56,
+          0,
+          -8.35
+        ],
+        [
+          23.904,
+          0,
+          -8.351
+        ],
+        [
+          24.248,
+          0,
+          -8.354
+        ],
+        [
+          24.592,
+          0,
+          -8.358
+        ],
+        [
+          24.936,
+          0,
+          -8.364
+        ],
+        [
+          25.28,
+          0,
+          -8.37
+        ],
+        [
+          25.624,
+          0,
+          -8.376
+        ],
+        [
+          25.968,
+          0,
+          -8.382
+        ],
+        [
+          26.312,
+          0,
+          -8.386
+        ],
+        [
+          26.656,
+          0,
+          -8.389
+        ],
+        [
+          27,
+          0,
+          -8.39
+        ],
+        [
+          27.445,
+          0,
+          -8.43
+        ],
+        [
+          27.89,
+          0,
+          -8.546
+        ],
+        [
+          28.335,
+          0,
+          -8.726
+        ],
+        [
+          28.78,
+          0,
+          -8.953
+        ],
+        [
+          29.225,
+          0,
+          -9.205
+        ],
+        [
+          29.67,
+          0,
+          -9.457
+        ],
+        [
+          30.115,
+          0,
+          -9.684
+        ],
+        [
+          30.56,
+          0,
+          -9.864
+        ],
+        [
+          31.005,
+          0,
+          -9.98
+        ],
+        [
+          31.45,
+          0,
+          -10.02
+        ],
+        [
+          31.905,
+          0,
+          -9.977
+        ],
+        [
+          32.36,
+          0,
+          -9.851
+        ],
+        [
+          32.815,
+          0,
+          -9.655
+        ],
+        [
+          33.27,
+          0,
+          -9.408
+        ],
+        [
+          33.725,
+          0,
+          -9.135
+        ],
+        [
+          34.18,
+          0,
+          -8.862
+        ],
+        [
+          34.635,
+          0,
+          -8.615
+        ],
+        [
+          35.09,
+          0,
+          -8.419
+        ],
+        [
+          35.545,
+          0,
+          -8.293
+        ],
+        [
+          36,
+          0,
+          -8.25
+        ],
+        [
+          36.5,
+          0,
+          -8.245
+        ],
+        [
+          37,
+          0,
+          -8.229
+        ],
+        [
+          37.5,
+          0,
+          -8.205
+        ],
+        [
+          38,
+          0,
+          -8.174
+        ],
+        [
+          38.5,
+          0,
+          -8.14
+        ],
+        [
+          39,
+          0,
+          -8.106
+        ],
+        [
+          39.5,
+          0,
+          -8.075
+        ],
+        [
+          40,
+          0,
+          -8.051
+        ],
+        [
+          40.5,
+          0,
+          -8.035
+        ],
+        [
+          41,
+          0,
+          -8.03
+        ],
+        [
+          41.5,
+          0,
+          -8.037
+        ],
+        [
+          42,
+          0,
+          -8.056
+        ],
+        [
+          42.5,
+          0,
+          -8.086
+        ],
+        [
+          43,
+          0,
+          -8.123
+        ],
+        [
+          43.5,
+          0,
+          -8.165
+        ],
+        [
+          44,
+          0,
+          -8.207
+        ],
+        [
+          44.5,
+          0,
+          -8.244
+        ],
+        [
+          45,
+          0,
+          -8.274
+        ],
+        [
+          45.5,
+          0,
+          -8.293
+        ],
+        [
+          46,
+          0,
+          -8.3
+        ],
+        [
+          46.2,
+          0,
+          -8.299
+        ],
+        [
+          46.4,
+          0,
+          -8.297
+        ],
+        [
+          46.6,
+          0,
+          -8.294
+        ],
+        [
+          46.8,
+          0,
+          -8.29
+        ],
+        [
+          47,
+          0,
+          -8.285
+        ],
+        [
+          47.2,
+          0,
+          -8.28
+        ],
+        [
+          47.4,
+          0,
+          -8.276
+        ],
+        [
+          47.6,
+          0,
+          -8.273
+        ],
+        [
+          47.8,
+          0,
+          -8.271
+        ],
+        [
+          48,
+          0,
+          -8.27
+        ],
+        [
+          48.5,
+          0,
+          -8.208
+        ],
+        [
+          49,
+          0,
+          -8.029
+        ],
+        [
+          49.5,
+          0,
+          -7.751
+        ],
+        [
+          50,
+          0,
+          -7.399
+        ],
+        [
+          50.5,
+          0,
+          -7.01
+        ],
+        [
+          51,
+          0,
+          -6.621
+        ],
+        [
+          51.5,
+          0,
+          -6.269
+        ],
+        [
+          52,
+          0,
+          -5.991
+        ],
+        [
+          52.5,
+          0,
+          -5.812
+        ],
+        [
+          53,
+          0,
+          -5.75
+        ]
+      ],
+      "poiIds": [
+        "charge-1",
+        "chill-1",
+        "charge-2",
+        "chill-2",
+        "charge-3",
+        "chill-3",
+        "charge-4",
+        "chill-4",
+        "charge-5",
+        "chill-5",
+        "refill-0",
+        "refill-1",
+        "refill-2",
+        "refill-3",
+        "gate",
+        "grow-2",
+        "drinks",
+        "grow-4",
+        "bowls"
+      ],
+      "pictogram": "Raumaufteilung"
+    },
+    {
+      "id": "flow",
+      "node": "06_FLOW",
+      "label": "FLOW",
+      "offers": [
+        "Food und Draftbeer",
+        "Grab & Go",
+        "Stehplätze"
+      ],
+      "path": [
+        [
+          -0.5,
+          0,
+          -2.9
+        ],
+        [
+          -0.15,
+          0,
+          -2.9
+        ],
+        [
+          0.2,
+          0,
+          -2.902
+        ],
+        [
+          0.55,
+          0,
+          -2.904
+        ],
+        [
+          0.9,
+          0,
+          -2.907
+        ],
+        [
+          1.25,
+          0,
+          -2.91
+        ],
+        [
+          1.6,
+          0,
+          -2.913
+        ],
+        [
+          1.95,
+          0,
+          -2.916
+        ],
+        [
+          2.3,
+          0,
+          -2.918
+        ],
+        [
+          2.65,
+          0,
+          -2.92
+        ],
+        [
+          3,
+          0,
+          -2.92
+        ],
+        [
+          3.165,
+          0,
+          -2.883
+        ],
+        [
+          3.33,
+          0,
+          -2.777
+        ],
+        [
+          3.495,
+          0,
+          -2.611
+        ],
+        [
+          3.66,
+          0,
+          -2.402
+        ],
+        [
+          3.825,
+          0,
+          -2.17
+        ],
+        [
+          3.99,
+          0,
+          -1.938
+        ],
+        [
+          4.155,
+          0,
+          -1.729
+        ],
+        [
+          4.32,
+          0,
+          -1.563
+        ],
+        [
+          4.485,
+          0,
+          -1.457
+        ],
+        [
+          4.65,
+          0,
+          -1.42
+        ],
+        [
+          4.985,
+          0,
+          -1.472
+        ],
+        [
+          5.32,
+          0,
+          -1.622
+        ],
+        [
+          5.655,
+          0,
+          -1.857
+        ],
+        [
+          5.99,
+          0,
+          -2.152
+        ],
+        [
+          6.325,
+          0,
+          -2.48
+        ],
+        [
+          6.66,
+          0,
+          -2.808
+        ],
+        [
+          6.995,
+          0,
+          -3.103
+        ],
+        [
+          7.33,
+          0,
+          -3.338
+        ],
+        [
+          7.665,
+          0,
+          -3.488
+        ],
+        [
+          8,
+          0,
+          -3.54
+        ],
+        [
+          8.48,
+          0,
+          -3.537
+        ],
+        [
+          8.96,
+          0,
+          -3.528
+        ],
+        [
+          9.44,
+          0,
+          -3.513
+        ],
+        [
+          9.92,
+          0,
+          -3.495
+        ],
+        [
+          10.4,
+          0,
+          -3.475
+        ],
+        [
+          10.88,
+          0,
+          -3.455
+        ],
+        [
+          11.36,
+          0,
+          -3.437
+        ],
+        [
+          11.84,
+          0,
+          -3.422
+        ],
+        [
+          12.32,
+          0,
+          -3.413
+        ],
+        [
+          12.8,
+          0,
+          -3.41
+        ],
+        [
+          13.16,
+          0,
+          -3.439
+        ],
+        [
+          13.52,
+          0,
+          -3.523
+        ],
+        [
+          13.88,
+          0,
+          -3.653
+        ],
+        [
+          14.24,
+          0,
+          -3.818
+        ],
+        [
+          14.6,
+          0,
+          -4
+        ],
+        [
+          14.96,
+          0,
+          -4.182
+        ],
+        [
+          15.32,
+          0,
+          -4.347
+        ],
+        [
+          15.68,
+          0,
+          -4.477
+        ],
+        [
+          16.04,
+          0,
+          -4.561
+        ],
+        [
+          16.4,
+          0,
+          -4.59
+        ],
+        [
+          16.79,
+          0,
+          -4.573
+        ],
+        [
+          17.18,
+          0,
+          -4.525
+        ],
+        [
+          17.57,
+          0,
+          -4.45
+        ],
+        [
+          17.96,
+          0,
+          -4.355
+        ],
+        [
+          18.35,
+          0,
+          -4.25
+        ],
+        [
+          18.74,
+          0,
+          -4.145
+        ],
+        [
+          19.13,
+          0,
+          -4.05
+        ],
+        [
+          19.52,
+          0,
+          -3.975
+        ],
+        [
+          19.91,
+          0,
+          -3.927
+        ],
+        [
+          20.3,
+          0,
+          -3.91
+        ],
+        [
+          20.67,
+          0,
+          -3.907
+        ],
+        [
+          21.04,
+          0,
+          -3.898
+        ],
+        [
+          21.41,
+          0,
+          -3.883
+        ],
+        [
+          21.78,
+          0,
+          -3.865
+        ],
+        [
+          22.15,
+          0,
+          -3.845
+        ],
+        [
+          22.52,
+          0,
+          -3.825
+        ],
+        [
+          22.89,
+          0,
+          -3.807
+        ],
+        [
+          23.26,
+          0,
+          -3.792
+        ],
+        [
+          23.63,
+          0,
+          -3.783
+        ],
+        [
+          24,
+          0,
+          -3.78
+        ],
+        [
+          24.52,
+          0,
+          -3.737
+        ],
+        [
+          25.04,
+          0,
+          -3.613
+        ],
+        [
+          25.56,
+          0,
+          -3.419
+        ],
+        [
+          26.08,
+          0,
+          -3.175
+        ],
+        [
+          26.6,
+          0,
+          -2.905
+        ],
+        [
+          27.12,
+          0,
+          -2.635
+        ],
+        [
+          27.64,
+          0,
+          -2.391
+        ],
+        [
+          28.16,
+          0,
+          -2.197
+        ],
+        [
+          28.68,
+          0,
+          -2.073
+        ],
+        [
+          29.2,
+          0,
+          -2.03
+        ],
+        [
+          29.5,
+          0,
+          -2.074
+        ],
+        [
+          29.8,
+          0,
+          -2.203
+        ],
+        [
+          30.1,
+          0,
+          -2.403
+        ],
+        [
+          30.4,
+          0,
+          -2.655
+        ],
+        [
+          30.7,
+          0,
+          -2.935
+        ],
+        [
+          31,
+          0,
+          -3.215
+        ],
+        [
+          31.3,
+          0,
+          -3.467
+        ],
+        [
+          31.6,
+          0,
+          -3.667
+        ],
+        [
+          31.9,
+          0,
+          -3.796
+        ],
+        [
+          32.2,
+          0,
+          -3.84
+        ],
+        [
+          32.5,
+          0,
+          -3.8
+        ],
+        [
+          32.8,
+          0,
+          -3.685
+        ],
+        [
+          33.1,
+          0,
+          -3.506
+        ],
+        [
+          33.4,
+          0,
+          -3.28
+        ],
+        [
+          33.7,
+          0,
+          -3.03
+        ],
+        [
+          34,
+          0,
+          -2.78
+        ],
+        [
+          34.3,
+          0,
+          -2.554
+        ],
+        [
+          34.6,
+          0,
+          -2.375
+        ],
+        [
+          34.9,
+          0,
+          -2.26
+        ],
+        [
+          35.2,
+          0,
+          -2.22
+        ],
+        [
+          36.15,
+          0,
+          -2.219
+        ],
+        [
+          37.1,
+          0,
+          -2.214
+        ],
+        [
+          38.05,
+          0,
+          -2.208
+        ],
+        [
+          39,
+          0,
+          -2.199
+        ],
+        [
+          39.95,
+          0,
+          -2.19
+        ],
+        [
+          40.9,
+          0,
+          -2.181
+        ],
+        [
+          41.85,
+          0,
+          -2.172
+        ],
+        [
+          42.8,
+          0,
+          -2.166
+        ],
+        [
+          43.75,
+          0,
+          -2.161
+        ],
+        [
+          44.7,
+          0,
+          -2.16
+        ],
+        [
+          45.03,
+          0,
+          -2.173
+        ],
+        [
+          45.36,
+          0,
+          -2.21
+        ],
+        [
+          45.69,
+          0,
+          -2.267
+        ],
+        [
+          46.02,
+          0,
+          -2.34
+        ],
+        [
+          46.35,
+          0,
+          -2.42
+        ],
+        [
+          46.68,
+          0,
+          -2.5
+        ],
+        [
+          47.01,
+          0,
+          -2.573
+        ],
+        [
+          47.34,
+          0,
+          -2.63
+        ],
+        [
+          47.67,
+          0,
+          -2.667
+        ],
+        [
+          48,
+          0,
+          -2.68
+        ],
+        [
+          48.5,
+          0,
+          -2.755
+        ],
+        [
+          49,
+          0,
+          -2.973
+        ],
+        [
+          49.5,
+          0,
+          -3.313
+        ],
+        [
+          50,
+          0,
+          -3.741
+        ],
+        [
+          50.5,
+          0,
+          -4.215
+        ],
+        [
+          51,
+          0,
+          -4.689
+        ],
+        [
+          51.5,
+          0,
+          -5.117
+        ],
+        [
+          52,
+          0,
+          -5.457
+        ],
+        [
+          52.5,
+          0,
+          -5.675
+        ],
+        [
+          53,
+          0,
+          -5.75
+        ]
+      ],
+      "poiIds": [
+        "grab-1",
+        "grab-2",
+        "grab-3",
+        "grab-4",
+        "grab-5",
+        "supply-0",
+        "supply-1",
+        "action",
+        "refill-4",
+        "flow-1",
+        "flow-3"
+      ],
+      "pictogram": "Raumaufteilung"
+    }
+  ],
+  "commonRoute": {
+    "node": "06_Store",
+    "path": [
+      [
+        53,
+        0,
+        -5.75
+      ],
+      [
+        53,
+        0,
+        -15
+      ]
+    ],
+    "pictogram": "Zwei-Wege"
+  },
+  "structure": {
+    "columnsXZ": [
+      [
+        8.75,
+        -6.25
+      ],
+      [
+        21.25,
+        -6.25
+      ],
+      [
+        33.75,
+        -6.25
+      ],
+      [
+        46.25,
+        -6.25
+      ],
+      [
+        7.5,
+        -22.5
+      ],
+      [
+        20,
+        -22.5
+      ],
+      [
+        35,
+        -22.5
+      ],
+      [
+        47.5,
+        -22.5
+      ],
+      [
+        8.75,
+        -38.75
+      ],
+      [
+        21.25,
+        -38.75
+      ],
+      [
+        33.75,
+        -38.75
+      ],
+      [
+        46.25,
+        -38.75
+      ]
+    ],
+    "roof": "MERO, versetzte Gurte und Diagonalen, A0-04/05/06",
+    "foundation": "Modulare Stahlplatten auf Schutzlage über Bestandsasphalt, A0-06 Pos. 01–05.",
+    "greenery": {
+      "nodes": [
+        "03_Ranken",
+        "03_Hopfen",
+        "03_Jungtrieb"
+      ],
+      "species": "Hopfen",
+      "reference": "A0-01 · Entwurfstext rechts"
+    }
+  },
+  "layers": [
+    {
+      "id": "00_Gelaende_Sockel",
+      "nodes": [
+        "00_Asphalt",
+        "00_Podest"
+      ]
+    },
+    {
+      "id": "01_Gruendung_Ballast",
+      "nodes": [
+        "01_Anker",
+        "01_Fussplatten",
+        "01_Gummimatte",
+        "01_Randballast",
+        "01_Stahlballast",
+        "01_Stahlschuh"
+      ]
+    },
+    {
+      "id": "02_Baumstuetzen_Tragwerk",
+      "nodes": [
+        "02_Aeste",
+        "02_Anschluss",
+        "02_Staemme",
+        "02_Zugverband"
+      ]
+    },
+    {
+      "id": "03_MERO_Dach",
+      "nodes": [
+        "03_Dachhaut",
+        "03_Diagonalen",
+        "03_Gurte",
+        "03_Hopfen",
+        "03_Jungtrieb",
+        "03_Licht",
+        "03_MERO_Knoten",
+        "03_Randfachwerk",
+        "03_Ranken"
+      ]
+    },
+    {
+      "id": "04_Huelle",
+      "nodes": [
+        "04_Paneele",
+        "04_Pfosten",
+        "04_Polycarbonat",
+        "04_Rahmen",
+        "04_Streckmetall"
+      ]
+    },
+    {
+      "id": "05_Raumaufteilung",
+      "nodes": [
+        "05_Aqua",
+        "05_Basis",
+        "05_Beere",
+        "05_Beet",
+        "05_Birke",
+        "05_Buero",
+        "05_Charging",
+        "05_Chill",
+        "05_Citrus",
+        "05_Draftbeer",
+        "05_Erde",
+        "05_Esche",
+        "05_FastFood",
+        "05_GrabGo",
+        "05_Graphit",
+        "05_Hydration",
+        "05_Inox",
+        "05_Kassen",
+        "05_Keramik",
+        "05_Kuehllager",
+        "05_Lager",
+        "05_Minte",
+        "05_Regale",
+        "05_Salbei",
+        "05_Schrift",
+        "05_SegelFlow",
+        "05_SegelGrow",
+        "05_Teebar",
+        "05_Trennwand",
+        "05_VeganeWurst",
+        "05_Ware",
+        "05_WaterGate"
+      ]
+    },
+    {
+      "id": "06_Wege",
+      "nodes": [
+        "06_FLOW",
+        "06_GROW",
+        "06_Markierung",
+        "06_Store"
+      ]
+    },
+    {
+      "id": "07_Staffage",
+      "nodes": [
+        "07_Farn",
+        "07_Gras",
+        "07_Menschen",
+        "07_Salbei"
+      ]
+    }
+  ],
+  "plans": {
+    "Lageplan": {
+      "file": "plans/Lageplan.webp",
+      "sheet": 1
+    },
+    "Raumaufteilung": {
+      "file": "plans/Raumaufteilung.webp",
+      "sheet": 1
+    },
+    "Licht": {
+      "file": "plans/Licht.webp",
+      "sheet": 1
+    },
+    "Zwei-Wege": {
+      "file": "plans/Zwei-Wege.webp",
+      "sheet": 1
+    },
+    "Grundriss": {
+      "file": "plans/Grundriss.webp",
+      "sheet": 2
+    },
+    "Ansichten": {
+      "file": "plans/Ansichten.webp",
+      "sheet": 3
+    },
+    "Schnitte": {
+      "file": "plans/Schnitte.webp",
+      "sheet": 4
+    },
+    "Teilgrundriss": {
+      "file": "plans/Teilgrundriss.webp",
+      "sheet": 5
+    },
+    "Schnitt-CC": {
+      "file": "plans/Schnitt-CC.webp",
+      "sheet": 5
+    },
+    "MERO": {
+      "file": "plans/MERO.webp",
+      "sheet": 6
+    },
+    "Fassade": {
+      "file": "plans/Fassade.webp",
+      "sheet": 6
+    }
+  },
+  "notes": [
+    "Maßgeblich ist die digitale Endabgabe. Testate sind Vorstände.",
+    "Raumstempel sind Entwurfsangaben. Anker und Wege dienen der Navigation.",
+    "Programm und Abfolge nach Raumaufteilung A0-01 Mitte links. Details nach Zwei-Wege. Spannsegel, Möblierung, Ranken und Positionen sind eine räumliche Interpretation. Keine Ausführungsplanung.",
+    "Die 649 m² gelten für die gesamte Vorzone. Keine Aufteilung in zwei gleich große Teilflächen."
+  ],
+  "facade": {
+    "screen": {
+      "node": "04_Streckmetall",
+      "source": "SW - 018",
+      "repeatM": [
+        0.24,
+        0.12
+      ],
+      "metallic": 0.79,
+      "roughness": 0.36,
+      "fullyClearFraction": 0.67291,
+      "alpha": "BLEND, RGBA"
+    },
+    "pc": {
+      "nodes": [
+        "04_Polycarbonat",
+        "04_Paneele"
+      ],
+      "ribPitchM": 0.04,
+      "transmission": 0.18,
+      "ior": 1.58,
+      "roughness": 0.47,
+      "alpha": "BLEND, RGBA"
+    },
+    "note": "Darstellungswerte für das Webmodell. Texturen ins GLB eingebettet. Austausch der Materialien im Viewer würde die Durchsicht verändern."
+  },
+  "revision": "1.2",
+  "pois": [
+    {
+      "id": "charge-1",
+      "route": "grow",
+      "label": "Fast Charging",
+      "zone": "prestore",
+      "anchor": [
+        7.83,
+        1.03,
+        -10.99
+      ],
+      "nodes": [
+        "05_Charging"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "chill-1",
+      "route": "grow",
+      "label": "Liegepodest und Pflanzwinkel",
+      "zone": "prestore",
+      "anchor": [
+        7.85,
+        0.7,
+        -10.12
+      ],
+      "nodes": [
+        "05_Chill",
+        "05_Beet",
+        "07_Gras"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "charge-2",
+      "route": "grow",
+      "label": "Fast Charging",
+      "zone": "prestore",
+      "anchor": [
+        13.12,
+        1.03,
+        -10.99
+      ],
+      "nodes": [
+        "05_Charging"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "chill-2",
+      "route": "grow",
+      "label": "Liegepodest und Pflanzwinkel",
+      "zone": "prestore",
+      "anchor": [
+        13.1,
+        0.7,
+        -10.12
+      ],
+      "nodes": [
+        "05_Chill",
+        "05_Beet",
+        "07_Gras"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "charge-3",
+      "route": "grow",
+      "label": "Fast Charging",
+      "zone": "prestore",
+      "anchor": [
+        18.43,
+        1.03,
+        -10.99
+      ],
+      "nodes": [
+        "05_Charging"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "chill-3",
+      "route": "grow",
+      "label": "Liegepodest und Pflanzwinkel",
+      "zone": "prestore",
+      "anchor": [
+        18.45,
+        0.7,
+        -10.12
+      ],
+      "nodes": [
+        "05_Chill",
+        "05_Beet",
+        "07_Gras"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "charge-4",
+      "route": "grow",
+      "label": "Fast Charging",
+      "zone": "prestore",
+      "anchor": [
+        38.47,
+        1.03,
+        -10.99
+      ],
+      "nodes": [
+        "05_Charging"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "chill-4",
+      "route": "grow",
+      "label": "Liegepodest und Pflanzwinkel",
+      "zone": "prestore",
+      "anchor": [
+        38.49,
+        0.7,
+        -10.12
+      ],
+      "nodes": [
+        "05_Chill",
+        "05_Beet",
+        "07_Gras"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "charge-5",
+      "route": "grow",
+      "label": "Fast Charging",
+      "zone": "prestore",
+      "anchor": [
+        41.84,
+        1.03,
+        -10.99
+      ],
+      "nodes": [
+        "05_Charging"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "chill-5",
+      "route": "grow",
+      "label": "Liegepodest und Pflanzwinkel",
+      "zone": "prestore",
+      "anchor": [
+        41.82,
+        0.7,
+        -10.12
+      ],
+      "nodes": [
+        "05_Chill",
+        "05_Beet",
+        "07_Gras"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "grab-1",
+      "route": "flow",
+      "label": "Grab & Go · Kühltruhe",
+      "zone": "prestore",
+      "anchor": [
+        1.54,
+        0.95,
+        -0.7
+      ],
+      "nodes": [
+        "05_GrabGo"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "grab-2",
+      "route": "flow",
+      "label": "Grab & Go · Kühltruhe",
+      "zone": "prestore",
+      "anchor": [
+        29.3,
+        0.95,
+        -0.7
+      ],
+      "nodes": [
+        "05_GrabGo"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "grab-3",
+      "route": "flow",
+      "label": "Grab & Go · Kühltruhe",
+      "zone": "prestore",
+      "anchor": [
+        34.4,
+        0.95,
+        -0.7
+      ],
+      "nodes": [
+        "05_GrabGo"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "grab-4",
+      "route": "flow",
+      "label": "Grab & Go · Kühltruhe",
+      "zone": "prestore",
+      "anchor": [
+        39.6,
+        0.95,
+        -0.7
+      ],
+      "nodes": [
+        "05_GrabGo"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "grab-5",
+      "route": "flow",
+      "label": "Grab & Go · Kühltruhe",
+      "zone": "prestore",
+      "anchor": [
+        44.7,
+        0.95,
+        -0.7
+      ],
+      "nodes": [
+        "05_GrabGo"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "supply-0",
+      "route": "flow",
+      "label": "Basisversorgung",
+      "zone": "prestore",
+      "anchor": [
+        15.32,
+        1.25,
+        -2.38
+      ],
+      "nodes": [
+        "05_Basis"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "supply-1",
+      "route": "flow",
+      "label": "Basisversorgung",
+      "zone": "prestore",
+      "anchor": [
+        22.1,
+        1.25,
+        -1.48
+      ],
+      "nodes": [
+        "05_Basis"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "action",
+      "route": "flow",
+      "label": "Aktionsfläche und Stehtische",
+      "zone": "prestore",
+      "anchor": [
+        29.5,
+        1.13,
+        -3.5
+      ],
+      "nodes": [
+        "05_SegelFlow"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "refill-0",
+      "route": "grow",
+      "label": "Wasserspender",
+      "zone": "prestore",
+      "anchor": [
+        11.55,
+        1.53,
+        -10.48
+      ],
+      "nodes": [
+        "05_Hydration"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "refill-1",
+      "route": "grow",
+      "label": "Wasserspender",
+      "zone": "prestore",
+      "anchor": [
+        25.9,
+        1.53,
+        -10.48
+      ],
+      "nodes": [
+        "05_Hydration"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "refill-2",
+      "route": "grow",
+      "label": "Wasserspender",
+      "zone": "prestore",
+      "anchor": [
+        34.4,
+        1.53,
+        -10.48
+      ],
+      "nodes": [
+        "05_Hydration"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "refill-3",
+      "route": "grow",
+      "label": "Wasserspender",
+      "zone": "prestore",
+      "anchor": [
+        47.9,
+        1.53,
+        -10.48
+      ],
+      "nodes": [
+        "05_Hydration"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "refill-4",
+      "route": "flow",
+      "label": "Wasserspender",
+      "zone": "prestore",
+      "anchor": [
+        24.4,
+        1.53,
+        -1
+      ],
+      "nodes": [
+        "05_Hydration"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "gate",
+      "route": "grow",
+      "label": "Water Gate · Nebeltor",
+      "zone": "prestore",
+      "anchor": [
+        23.56,
+        3.04,
+        -8.55
+      ],
+      "nodes": [
+        "05_WaterGate",
+        "05_Aqua"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "flow-1",
+      "route": "flow",
+      "label": "Bierausschank",
+      "zone": "prestore",
+      "anchor": [
+        3,
+        1.12,
+        -5.21
+      ],
+      "nodes": [
+        "05_Draftbeer"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "grow-2",
+      "route": "grow",
+      "label": "Tea Bar · Tee und Elektrolytgetränke",
+      "zone": "prestore",
+      "anchor": [
+        9.08,
+        1.12,
+        -7.19
+      ],
+      "nodes": [
+        "05_Teebar"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "drinks",
+      "route": "grow",
+      "label": "Clean Drinks",
+      "zone": "prestore",
+      "anchor": [
+        9.08,
+        1.5,
+        -7.19
+      ],
+      "nodes": [
+        "05_Teebar",
+        "05_Aqua"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "flow-3",
+      "route": "flow",
+      "label": "Street Food",
+      "zone": "prestore",
+      "anchor": [
+        36.98,
+        1.12,
+        -5.21
+      ],
+      "nodes": [
+        "05_FastFood"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "grow-4",
+      "route": "grow",
+      "label": "Veggy Bowls & vegane Wurst",
+      "zone": "prestore",
+      "anchor": [
+        43.06,
+        1.12,
+        -7.19
+      ],
+      "nodes": [
+        "05_VeganeWurst"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    },
+    {
+      "id": "bowls",
+      "route": "grow",
+      "label": "Veggy Bowls",
+      "zone": "prestore",
+      "anchor": [
+        44.48,
+        1.24,
+        -7.19
+      ],
+      "nodes": [
+        "05_Minte"
+      ],
+      "pictogram": "Zwei-Wege",
+      "layout": "Raumaufteilung"
+    }
+  ]
+}

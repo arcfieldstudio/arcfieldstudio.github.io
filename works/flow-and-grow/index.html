@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/arcfield-logo.svg">
   <title>Flow &amp; Grow — festival supply system · Arcfield Studio</title>
-  <meta name="description" content="Flow & Grow: temporärer Festivalstore für Rock am Ring. Zwei Besucherwege, eine Containerachse und ein stützenfreies Hauptschiff aus Stahl — interaktives 3D-Modell, Lageplan, Renderings und Pläne.">
+  <meta name="description" content="Flow & Grow: temporärer Festivalstore für Rock am Ring. Zwei Besucherwege, eine Containerachse und ein weit gespanntes Raumfachwerk aus Stahl — interaktives 3D-Modell, Lageplan, Renderings und Pläne.">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://arcfield.studio/works/flow-and-grow/">
   <meta property="og:type" content="website">
@@ -76,7 +77,7 @@ html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
       <div class="project-switcher">
         <button class="switcher-trigger" id="project-switcher-btn" type="button" aria-expanded="false" aria-controls="project-switcher-menu">
           <span class="switcher-dot" aria-hidden="true"></span>
-          <span>02 / 05 · Flow &amp; Grow<span class="hide-xs"></span></span>
+          <span>02 / 06 · Flow &amp; Grow<span class="hide-xs"></span></span>
           <span class="switcher-caret" aria-hidden="true">▾</span>
         </button>
         <ul class="switcher-menu" id="project-switcher-menu" hidden>
@@ -87,6 +88,7 @@ html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
           <li><a href="../index.html?work=xenia"><span>Xenia · Campus am See</span><span class="switcher-menu__idx">03</span></a></li>
           <li><a href="../index.html?work=riftgarden"><span>Riftgarden</span><span class="switcher-menu__idx">04</span></a></li>
           <li><a href="../ceu-2147/"><span>Habitat 7 / CEU 2147</span><span class="switcher-menu__idx">05 · 3D</span></a></li>
+          <li><a href="../genius-loci/" lang="de"><span>Genius Loci</span><span class="switcher-menu__idx">06 · 3D</span></a></li>
         </ul>
       </div>
 
@@ -111,7 +113,7 @@ html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
             <h1>Flow &amp; Grow</h1><p class="af-content-language">Projekttext auf Deutsch</p>
             <p class="hero-sub">festival supply system</p>
             <p class="hero-lede">
-              Temporärer Festivalstore für Rock am Ring. Zwei Besucherwege, eine zentrale Containerachse und ein stützenfreies Hauptschiff aus Stahl.
+              Temporärer Festivalstore für Rock am Ring. Zwei Besucherwege, eine zentrale Containerachse und ein weit gespanntes Raumfachwerk aus Stahl.
             </p>
             <div class="hero-actions">
               <a class="btn-primary" href="#modell">Interaktives 3D-Modell ↓</a>
@@ -159,20 +161,22 @@ html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
             <h2 id="modell-title">Das Modell</h2>
           </div>
           <p class="sec-sub">
-            Orbit- und zoombares 3D-Modell des temporären Festivalstores: Containerachse, Baumstützen und MERO-Raumfachwerk.
+            Vier Blickwinkel auf den Festivalstore. Hebe das Dach an und folge den beiden Wegen bis zum Verkauf.
           </p>
         </div>
 
-        <div class="studio-toolbar" role="toolbar" aria-label="Modellansicht">
-          <div class="toolbar-group" role="group" aria-label="Ansicht steuern">
-            <span class="toolbar-label">Ansicht</span>
-            <button type="button" class="pill-btn" id="rotateBtn" aria-pressed="false">Rotation</button>
-            <button type="button" class="pill-btn" id="resetBtn" title="Kamera auf die Ausgangsansicht zurücksetzen">Reset</button>
-          </div>
+        <div class="fg-filter" role="group" aria-label="Modellinformationen">
+          <span>Details</span>
+          <button data-filter="off" aria-pressed="true">Aus</button>
+          <button data-filter="structure">Tragwerk / MERO</button>
+          <button data-filter="paths">Zwei Wege</button>
+          <button data-filter="food">Tea Bar &amp; Ausgabe</button>
+          <button data-filter="green">Klima / Grün</button>
+          <small><i class="grow"></i>GROW <i class="flow"></i>FLOW</small>
         </div>
 
         <div class="viewer-stage" id="viewer">
-          <img class="viewer-poster" id="viewer-poster" src="assets/hero.webp" alt="" width="2000" height="1103" fetchpriority="high" decoding="async">
+          <img class="viewer-poster" id="viewer-poster" src="assets/K1.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
           <canvas id="model-canvas" aria-label="Interaktives 3D-Modell Flow &amp; Grow, temporärer Festivalstore für Rock am Ring"></canvas>
 
           <div class="viewer-loader" id="viewer-loader" aria-live="polite">
@@ -180,16 +184,43 @@ html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
             <span id="viewer-loader-text">3D-Modell wird geladen …</span>
           </div>
 
-          <span class="viewer-hint" aria-hidden="true">Ziehen zum Drehen · Scrollen zum Zoomen</span>
+          <img id="fg-render" alt="" hidden>
+          <span id="fg-pin" hidden></span>
 
           <p class="viewer-note" id="viewer-note" hidden>
             Das 3D-Modell konnte hier nicht geladen werden. Bitte über einen lokalen HTTP-Server oder arcfield.studio/works/flow-and-grow/ öffnen. Renderings und Pläne unten zeigen das gesamte Projekt.
           </p>
         </div>
 
-        <p class="model-footnote">
-          Quelle: Arbeitsmodell Flow &amp; Grow · Draco-komprimiertes glTF 2.0. Die Außenperspektive oben steht als Poster, bis das Modell geladen ist.
-        </p>
+        <div class="fg-dock" role="group" aria-label="Modell steuern">
+          <div class="fg-cameras">
+            <button data-camera="0" aria-keyshortcuts="1"><b>K1</b> Außen</button>
+            <button data-camera="1" aria-keyshortcuts="2"><b>K2</b> Fassade</button>
+            <button data-camera="2" aria-keyshortcuts="3"><b>K3</b> Tea Bar</button>
+            <button data-camera="3" aria-keyshortcuts="4"><b>K4</b> Draufsicht</button>
+          </div>
+          <div class="fg-tools">
+            <button id="roof" aria-pressed="false" aria-keyshortcuts="R">Dach abheben <kbd>R</kbd></button>
+            <button id="clay" aria-pressed="false" aria-keyshortcuts="M">Clay <kbd>M</kbd></button>
+            <button id="rotateBtn" aria-pressed="false">Rotation</button>
+            <button id="resetBtn">Reset</button>
+          </div>
+          <div class="fg-mix">
+            <button id="to3d">3D</button>
+            <input id="mix" aria-label="Überblendung von 3D zum Blender-Render" type="range" min="0" max="100" value="0">
+            <button id="toRender" aria-keyshortcuts="Space">Render</button>
+          </div>
+        </div>
+        <div id="fg-detail" hidden>
+          <span id="count"></span><div aria-live="polite"><strong id="topic"></strong><p id="description"></p></div>
+          <button id="prev" aria-label="Vorheriges Detail">←</button><button id="next" aria-label="Nächstes Detail">→</button>
+          <button id="dismiss" aria-label="Details schließen">×</button>
+        </div>
+        <div class="fg-caption">
+          <span id="viewName">K1 · Außen</span>
+          <label>Schnitt <input id="cut" type="range" min="0" max="100" value="100" aria-label="Horizontaler Schnitt"></label>
+          <span>1–4 Kamera · Ziehen zum Drehen · Leertaste für Blender-Render</span>
+        </div>
       </div>
     </section>
 
@@ -225,7 +256,7 @@ html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
 
           <div class="aside-stack">
             <figure class="plate-card">
-              <button type="button" class="plate-zoom" data-lightbox-src="assets/pikto.webp" data-lightbox-cap="Piktogramm Flow &amp; Grow — FLOW und GROW">
+              <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/Zwei-Wege.webp" data-lightbox-cap="Piktogramm Flow &amp; Grow — FLOW und GROW">
                 <img src="assets/pikto.webp" alt="Piktogramm des Konzepts Flow &amp; Grow mit den beiden Besucherwegen FLOW und GROW" width="1400" height="788" loading="lazy" decoding="async">
                 <span class="zoom-badge">Zoom ↗</span>
               </button>
@@ -244,6 +275,7 @@ html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
               </thead>
               <tbody>
                 <tr><td>Verkauf</td><td>1.240 m²</td></tr>
+                <tr><td>Vorzone FLOW + GROW</td><td>649 m²</td></tr>
                 <tr><td>Lager</td><td>292 m²</td></tr>
                 <tr><td>Kühllager</td><td>282 m²</td></tr>
                 <tr><td>Büro</td><td>75 m²</td></tr>
@@ -270,7 +302,7 @@ html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
         </div>
 
         <figure class="plate-card">
-          <button type="button" class="plate-zoom" data-lightbox-src="assets/lageplan.jpg" data-lightbox-cap="Lageplan 1:500 — Rock am Ring Festival Area (Ausschnitt Planblatt 1)">
+          <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/Lageplan.webp" data-lightbox-cap="Lageplan 1:500 — Rock am Ring Festival Area (Ausschnitt Planblatt 1)">
             <img src="assets/lageplan.jpg" alt="Lageplan 1:500 des Festivalstores Flow &amp; Grow auf der Festival Area von Rock am Ring" width="1000" height="686" loading="lazy" decoding="async">
             <span class="zoom-badge">Zoom ↗</span>
           </button>
@@ -291,7 +323,7 @@ html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
             <h2>Raumfachwerk auf Baumstützen</h2>
           </div>
           <p class="sec-sub">
-            Ein MERO-Raumfachwerk spannt die Halle; zwölf Baumstützen tragen es und lassen das Hauptschiff stützenfrei.
+            Zwölf Baumstützen tragen das MERO-Raumfachwerk und halten die Wege durch die Halle frei.
           </p>
         </div>
 
@@ -369,48 +401,62 @@ html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
             <h2>Sechs Planblätter</h2>
           </div>
           <p class="sec-sub">
-            Konzept und Lageplan, Grundriss und Ansichten in 1:100, Schnitte, Detailzeichnungen 1:20 und Konstruktionsdetails. Die Blätter werden als Vorschau gezeigt — volle Auflösung auf Anfrage an <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a>.
+            Konzept und Lageplan, Grundriss und Ansichten in 1:100, Schnitte, Detailzeichnungen 1:20 und Konstruktionsdetails. Öffne ein Blatt oder einen Ausschnitt zum Zoomen und Verschieben.
           </p>
         </div>
 
+        <div class="fg-plans" aria-label="Planausschnitte und Piktogramme">
+          <span>Ausschnitte</span>
+          <button data-lightbox-src="assets/plans/Raumaufteilung.webp" data-lightbox-cap="Raumaufteilung">Raumaufteilung ↗</button>
+          <button data-lightbox-src="assets/plans/Zwei-Wege.webp" data-lightbox-cap="Zwei Wege">Zwei Wege ↗</button>
+          <button data-lightbox-src="assets/plans/Licht.webp" data-lightbox-cap="Licht">Licht ↗</button>
+          <button data-lightbox-src="assets/plans/Lageplan.webp" data-lightbox-cap="Lageplan">Lageplan ↗</button>
+          <button data-lightbox-src="assets/plans/Grundriss.webp" data-lightbox-cap="Grundriss">Grundriss ↗</button>
+          <button data-lightbox-src="assets/plans/Teilgrundriss.webp" data-lightbox-cap="Teilgrundriss">Teilgrundriss ↗</button>
+          <button data-lightbox-src="assets/plans/Ansichten.webp" data-lightbox-cap="Ansichten">Ansichten ↗</button>
+          <button data-lightbox-src="assets/plans/Schnitte.webp" data-lightbox-cap="Schnitte">Schnitte ↗</button>
+          <button data-lightbox-src="assets/plans/Schnitt-CC.webp" data-lightbox-cap="Schnitt CC">Schnitt CC ↗</button>
+          <button data-lightbox-src="assets/plans/MERO.webp" data-lightbox-cap="MERO">MERO ↗</button>
+          <button data-lightbox-src="assets/plans/Fassade.webp" data-lightbox-cap="Fassade">Fassade ↗</button>
+        </div>
         <div class="plans-grid">
           <figure class="plate-card">
-            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-01.webp" data-lightbox-cap="Blatt 01 · Konzept, Lageplan und Raumaufteilung">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/A0-01.webp" data-lightbox-cap="Blatt 01 · Konzept, Lageplan und Raumaufteilung">
               <img src="assets/plans/plan-01.webp" alt="Planblatt 1 mit Konzept, Lageplan und Raumaufteilung" width="1000" height="1414" loading="lazy" decoding="async">
               <span class="zoom-badge">Zoom ↗</span>
             </button>
             <figcaption class="plate-cap"><span>Blatt 01 · Konzept, Lageplan &amp; Raumaufteilung</span><span class="wb-mono">1:500 Lageplan</span></figcaption>
           </figure>
           <figure class="plate-card">
-            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-02.webp" data-lightbox-cap="Blatt 02 · Grundriss 1:100">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/A0-02.webp" data-lightbox-cap="Blatt 02 · Grundriss 1:100">
               <img src="assets/plans/plan-02.webp" alt="Planblatt 2 mit Grundriss 1:100" width="1000" height="1414" loading="lazy" decoding="async">
               <span class="zoom-badge">Zoom ↗</span>
             </button>
             <figcaption class="plate-cap"><span>Blatt 02 · Grundriss</span><span class="wb-mono">M 1:100</span></figcaption>
           </figure>
           <figure class="plate-card">
-            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-03.webp" data-lightbox-cap="Blatt 03 · Ansichten 1:100">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/A0-03.webp" data-lightbox-cap="Blatt 03 · Ansichten 1:100">
               <img src="assets/plans/plan-03.webp" alt="Planblatt 3 mit Ansichten 1:100" width="1000" height="1414" loading="lazy" decoding="async">
               <span class="zoom-badge">Zoom ↗</span>
             </button>
             <figcaption class="plate-cap"><span>Blatt 03 · Ansichten</span><span class="wb-mono">M 1:100</span></figcaption>
           </figure>
           <figure class="plate-card">
-            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-04.webp" data-lightbox-cap="Blatt 04 · Schnitte 1:100">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/A0-04.webp" data-lightbox-cap="Blatt 04 · Schnitte 1:100">
               <img src="assets/plans/plan-04.webp" alt="Planblatt 4 mit Schnitten 1:100" width="1000" height="1414" loading="lazy" decoding="async">
               <span class="zoom-badge">Zoom ↗</span>
             </button>
             <figcaption class="plate-cap"><span>Blatt 04 · Schnitte</span><span class="wb-mono">M 1:100</span></figcaption>
           </figure>
           <figure class="plate-card">
-            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-05.webp" data-lightbox-cap="Blatt 05 · Detail Grundriss und Schnitt C-C 1:20">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/A0-05.webp" data-lightbox-cap="Blatt 05 · Detail Grundriss und Schnitt C-C 1:20">
               <img src="assets/plans/plan-05.webp" alt="Planblatt 5 mit Detail Grundriss und Schnitt C-C 1:20" width="1000" height="1414" loading="lazy" decoding="async">
               <span class="zoom-badge">Zoom ↗</span>
             </button>
             <figcaption class="plate-cap"><span>Blatt 05 · Detail Grundriss &amp; Schnitt C-C</span><span class="wb-mono">M 1:20</span></figcaption>
           </figure>
           <figure class="plate-card">
-            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-06.webp" data-lightbox-cap="Blatt 06 · Konstruktionsdetails (Vertikal- und Horizontalschnitt, Fußpunkte, MERO-Knoten)">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/A0-06.webp" data-lightbox-cap="Blatt 06 · Konstruktionsdetails (Vertikal- und Horizontalschnitt, Fußpunkte, MERO-Knoten)">
               <img src="assets/plans/plan-06.webp" alt="Planblatt 6 mit Konstruktionsdetails zu Vertikal- und Horizontalschnitt, Fußpunkten und MERO-Knoten" width="1000" height="1414" loading="lazy" decoding="async">
               <span class="zoom-badge">Zoom ↗</span>
             </button>

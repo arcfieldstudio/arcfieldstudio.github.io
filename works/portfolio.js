@@ -231,6 +231,49 @@
         en: 'Available as a full interactive 3D online showcase (DE / EN)'
       },
       showcaseUrl: lang === 'en' ? 'ceu-2147/en.html' : 'ceu-2147/'
+    },
+    geniusLoci: {
+      num: '06',
+      module: { de: 'Research / 3D', en: 'Research / 3D' },
+      year: { de: '2026', en: '2026' },
+      image: 'genius-loci/assets/06_concept.webp',
+      alt: {
+        de: 'Tidenkante mit Fluttreppe und Tidenrad im Watt',
+        en: 'Tidenkante with tidal steps and a water wheel on the mudflats'
+      },
+      title: {
+        de: 'Genius Loci // Benchmark Archive',
+        en: 'Genius Loci // Benchmark Archive'
+      },
+      coords: {
+        de: '01–06 KI-Benchmark (Rhino / Sculta) · 07.1–07.6 Three.js Echtzeit-Studien',
+        en: '01–06 AI Benchmark (Rhino / Sculta) · 07.1–07.6 Real-Time Three.js Studies'
+      },
+      summary: {
+        de: 'Sechs Architekturmodelle und sechs interaktive Raumstudien. Vier Bildpaare zeigen den Weg vom Rohmodell zum Konzept.',
+        en: 'Six architectural models and six real-time studies. Four pairs of images compare the original model with its concept rendering.'
+      },
+      desc: {
+        de: 'Wie verändert der Ort den Entwurf? Sechs KI-Entwürfe verbinden Landschaft und Architektur. Die Modelle lassen sich drehen und im Drahtmodell untersuchen. Sechs weitere Szenen machen Licht, Bewegung und räumliche Dichte steuerbar.',
+        en: 'How does the site shape a design? Six AI studies combine landscape and architecture. Orbit the models or inspect their wireframes, then adjust light, motion and density in six real-time scenes.'
+      },
+      aufgabe: {
+        de: 'Vergleichbares 3D-Archiv für blinde KI-Architektur-Benchmarks und Echtzeit-Lichtstudien.',
+        en: 'Comparable 3D archive for blind AI architectural benchmarks and real-time spatial studies.'
+      },
+      ort: {
+        de: 'Virtuelles Benchmark-Archiv · 12 Einträge (01–06, 07.1–07.6).',
+        en: 'Virtual benchmark archive · 12 entries (01–06, 07.1–07.6).'
+      },
+      tools: {
+        de: 'Rhino 9.1, Sculta, Blender, Three.js',
+        en: 'Rhino 9.1, Sculta, Blender, Three.js'
+      },
+      statusNote: {
+        de: 'Verfügbar als interaktives 3D-Archiv (genius-loci/)',
+        en: 'Available as an interactive 3D archive at genius-loci/'
+      },
+      showcaseUrl: 'genius-loci/'
     }
   };
 
