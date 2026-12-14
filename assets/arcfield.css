@@ -238,7 +238,6 @@ main.strip { animation: af-drift-in var(--af-dur-open) var(--af-ease) both; }
   .af-control kbd, .af-control .af-search-caption { display: none; }
   .af-header { gap: .35rem; }
   .af-header .af-brand { letter-spacing: .04em; }
-  .af-brand img { display: none; }
 }
 @media (max-width: 560px) {
   :root { --af-header-height: 85px; }

@@ -66,8 +66,8 @@
   };
   const icon = (name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' + icons[name] + '</svg>';
   const words = {
-    de: { nav: 'Hauptnavigation', play: 'Spiele & Apps', search: 'Suche', hint: 'Werkzeug, Projekt oder Download finden', close: 'Schließen', language: 'Sprache', dark: 'Dunkle Ansicht', light: 'Helle Ansicht', empty: 'Keine passenden Einträge.', fetch: 'Suche wird geladen …', failure: 'Die Suche ist gerade nicht verfügbar. Beim nächsten Öffnen wird sie erneut geladen.' },
-    en: { nav: 'Main navigation', play: 'Games & Apps', search: 'Search', hint: 'Find a tool, project or download', close: 'Close', language: 'Language', dark: 'Dark appearance', light: 'Light appearance', empty: 'No matching results.', fetch: 'Loading search …', failure: 'Search is temporarily unavailable. Reopen it to try again.' },
+    de: { nav: 'Hauptnavigation', play: 'Spiele', search: 'Suche', hint: 'Werkzeug, Projekt oder Download finden', close: 'Schließen', language: 'Sprache', dark: 'Dunkle Ansicht', light: 'Helle Ansicht', empty: 'Keine passenden Einträge.', fetch: 'Suche wird geladen …', failure: 'Die Suche ist gerade nicht verfügbar. Beim nächsten Öffnen wird sie erneut geladen.' },
+    en: { nav: 'Main navigation', play: 'Games', search: 'Search', hint: 'Find a tool, project or download', close: 'Close', language: 'Language', dark: 'Dark appearance', light: 'Light appearance', empty: 'No matching results.', fetch: 'Loading search …', failure: 'Search is temporarily unavailable. Reopen it to try again.' },
   };
   const nav = header.querySelector('.af-nav');
   const controls = header.querySelector('.af-controls');
