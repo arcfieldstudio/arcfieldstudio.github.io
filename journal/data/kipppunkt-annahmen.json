@@ -1,0 +1,742 @@
+{
+  "meta": {
+    "script": "kipppunkt-modell.mjs (Node-stdlib; kein lauffähiges Python auf Erstellungsmaschine verfügbar)",
+    "seed": 20261214,
+    "monte_carlo_N_je_zelle": 2000,
+    "stuetzpunkte_mtbhI_fault_h": [
+      10,
+      30,
+      100,
+      300,
+      1000,
+      3000,
+      10000
+    ],
+    "referenz": "je Körper: 10 Personen, 5 Jahre (18.250 Personen-Tage), 100 kW, Habitat 250–370 m³",
+    "percentiles": "linear interpoliert (Typ 7)"
+  },
+  "gleichungen": [
+    "M_LEO = Σ_leg Φ_Körper · M_leg",
+    "Nahrung = PD·r_food; Wasser-Makeup = PD·3,977·(1−Closure); O2-Makeup = PD·r_O2·(1−Recovery)",
+    "A = MTBHI/(MTBHI+MTTR_eff); A_eff = A·(1−f_CC); Flotte: P(Binom(N,A_eff) ≥ ceil(R)) ≥ 0,90",
+    "Reparatur-Spares = (H_Demand/MTBHI_fault)·m_Spare; Schild: A(V)=2V/r+πr², r=3,5 m [ANNAHME]"
+  ],
+  "parameter": [
+    {
+      "name": "Nahrungsrate kg/p/d",
+      "band": [
+        1.83,
+        2.77
+      ],
+      "basis": 2.39,
+      "typ": "BELEGT-Range",
+      "quelle": "BVAD Rev2 / ISS-Ist; Basis 2,39 kg/p/d"
+    },
+    {
+      "name": "Netto-Wasser-Intake kg/p/d",
+      "band": [
+        3.977,
+        3.977
+      ],
+      "typ": "BELEGT",
+      "quelle": "BVAD Rev2 (3,217 + 0,76); Throughput-Basis des Makeups"
+    },
+    {
+      "name": "Wasser-Closure",
+      "band": [
+        0.935,
+        0.98
+      ],
+      "typ": "BELEGT/PROXY",
+      "quelle": "Restart-Anker ~93–94 % bis NASA-Demonstration 98 % (2023)"
+    },
+    {
+      "name": "O2-Verbrauch kg/p/d",
+      "band": [
+        0.84,
+        0.895
+      ],
+      "typ": "BELEGT",
+      "quelle": "BVAD Rev2"
+    },
+    {
+      "name": "O2-Rückgewinnung",
+      "band": [
+        0.47,
+        0.75
+      ],
+      "typ": "BELEGT-IST bis ZIEL",
+      "quelle": "ISS-Ist 47 % (Sabatier-Decke ~50–54 %) bis Ziel 75 %"
+    },
+    {
+      "name": "CO2-Produktion kg/p/d",
+      "band": [
+        1.01,
+        1.085
+      ],
+      "typ": "BELEGT (Kontext)",
+      "quelle": "BVAD Rev2; keine eigene Massenleg (in O2/Wasser-Bilanz enthalten)"
+    },
+    {
+      "name": "Fission-Masse 100 kW",
+      "band": [
+        12.5,
+        12.5
+      ],
+      "einheit": "t",
+      "typ": "BELEGT (Konzept)",
+      "quelle": "NASA 2025 Fission Surface Power Konzept, 125 kg/kW inkl. 20 % MGA"
+    },
+    {
+      "name": "Habitat-Druckvolumen m³",
+      "band": [
+        250,
+        370
+      ],
+      "typ": "BELEGT/PROXY",
+      "quelle": "NASA: 25 m³/Person Konsens bis 37 m³/Person realistisch"
+    },
+    {
+      "name": "Habitat-Hardware kg/Person",
+      "band": [
+        2800,
+        6000
+      ],
+      "typ": "PROXY (abgeleitet)",
+      "quelle": "DRA5 (16,5–21,5 t/6 Crew) / DSH (4 Crew); Redundanzfaktor je Strategie als ANNAHME-Stufe"
+    },
+    {
+      "name": "Schilddicke Mond m",
+      "band": [
+        2,
+        3
+      ],
+      "typ": "PROXY",
+      "quelle": "2–3 m Regolith bei 1,5 g/cm³ → 3.000–4.500 kg/m²"
+    },
+    {
+      "name": "Schilddicke Mars m",
+      "band": [
+        1.5,
+        2.2
+      ],
+      "typ": "PROXY/ANNAHME",
+      "quelle": "Atmosphäre 16–22 g/cm² für 50–100 mSv/a; Dichte 1,0–1,5 g/cm³ ANNAHME"
+    },
+    {
+      "name": "Zylinderradius Habitat m",
+      "band": [
+        3.5,
+        3.5
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Modellgeometrie für A(V)=2V/r+πr²"
+    },
+    {
+      "name": "Φ_Mond (LEO/Oberfläche)",
+      "band": [
+        10,
+        16
+      ],
+      "typ": "PROXY-Ableitung",
+      "quelle": ">10–16 Starts bzw. 1.200–1.600 t Treibstoff in LEO je 100-t-Kampagne (NASA OIG/GAO); Φ=(Starts·100 t)/100 t"
+    },
+    {
+      "name": "Φ_Mars S0 (ohne ISRU)",
+      "band": [
+        12.7,
+        59.9
+      ],
+      "typ": "ANNAHME-Ableitung",
+      "quelle": "Raketengleichung exp(ΣΔv/(Isp·g0))·Strukturfaktor, Isp 330–380 s, Δv-Szenarien (s.u.)"
+    },
+    {
+      "name": "Φ_Mars S2 (mit ISRU-Betankung)",
+      "band": [
+        4.2,
+        10.9
+      ],
+      "typ": "ANNAHME-Ableitung (Sensitivität)",
+      "quelle": "Nur Hinflug-Δv ab LEO; Rückflug-Treibstoff wird am Mars erzeugt"
+    },
+    {
+      "name": "Roboter-Einzelmasse t",
+      "band": [
+        0.5,
+        3
+      ],
+      "typ": "ANNAHME (keine Quelle)",
+      "quelle": "Band großer Bauroboter; als Annahme ausgewiesen"
+    },
+    {
+      "name": "Schild-Bewegungsproduktivität t/h",
+      "band": [
+        5,
+        15
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Größenordnung Bagger-Proxy (AES-Baggerarbeiten); keine direkte Messquelle im Modell"
+    },
+    {
+      "name": "Montage-Stunden gesamt",
+      "band": [
+        6000,
+        18000
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Aufgabeninventar Bau/Montage; Roboteranteil je Strategie 0,15–1,0"
+    },
+    {
+      "name": "Betriebs-Roboterhunden (5 a)",
+      "band": "Human 2.000–6.000; Hybrid 4.000–10.000; Machine 6.000–14.000",
+      "typ": "ANNAHME",
+      "quelle": "Inspektion/Logistik/Prozessbetreuung"
+    },
+    {
+      "name": "MTTR Crew lokal h",
+      "band": [
+        "loguniform",
+        2,
+        16
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Eingriffsdauer bei lokaler Reparatur"
+    },
+    {
+      "name": "MTTR Peer-Reparatur h",
+      "band": [
+        "loguniform",
+        4,
+        24
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Roboter repariert Roboter"
+    },
+    {
+      "name": "Peer-Anteil Machine",
+      "band": [
+        0.5,
+        0.85
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Anteil der Fehler ohne (Erd-/Crew-)Eingriff lösbar"
+    },
+    {
+      "name": "MTBHI_Build (Eskalation) h",
+      "band": "Human logU 24–240; Hybrid 48–500; Machine 100–1.000",
+      "typ": "ANNAHME",
+      "quelle": "Intervall bis zur Aufgaben-Eskalation an Operatoren"
+    },
+    {
+      "name": "Common-Cause-Fraktion",
+      "band": [
+        0,
+        0.2
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Annahmen-Spanne; A_eff = A·(1−f_CC)"
+    },
+    {
+      "name": "Delay-Faktor Mond (Erd-Teleop)",
+      "band": "1,39 @1,5 s; 1,74 @3 s; Hülle 4–8 s linear modelliert",
+      "typ": "PROXY+ANNAHME-Modell",
+      "quelle": "Seo 2023 (ICRA) / NASA-LTV-Anker; lineare Extrapolation als Modellannahme gelabelt"
+    },
+    {
+      "name": "Sol-Queue Mars (Hybrid) h",
+      "band": [
+        12,
+        48
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Erd-Planungstakt wirkt auf Kalender-Reparaturdauer, nicht auf Eingriffsstunden"
+    },
+    {
+      "name": "Crew-Wartezeit Mars (Machine) h",
+      "band": [
+        24,
+        168
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Nicht-peer-lösbare Fehler warten auf Crew-Eingriff aus Kapseln"
+    },
+    {
+      "name": "Duty-Zyklus Roboter",
+      "band": [
+        0.35,
+        0.6
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Anteil der Kalenderzeit mit Aufgabenbetrieb"
+    },
+    {
+      "name": "Spare-Masse je Reparatur t",
+      "band": [
+        0.01,
+        0.06
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Verbrauchte Ersatzteile je behobenem Fehler"
+    },
+    {
+      "name": "Verschleißrate t/t Schildmasse",
+      "band": [
+        0.001,
+        0.004
+      ],
+      "typ": "ANNAHME",
+      "quelle": "Ersatzteile je bewegter Schildtonne"
+    },
+    {
+      "name": "Bereitschaftsziel Flotte",
+      "band": [
+        0.9,
+        0.9
+      ],
+      "typ": "MODELLFESTLEGUNG",
+      "quelle": "Aufgabenkapazität (≥ ceil(R) Roboter verfügbar) mit 90 % Wahrscheinlichkeit"
+    }
+  ],
+  "phi_mars_herleitung": {
+    "formel": "Φ = exp(ΣΔv/(Isp·g0)) · Strukturfaktor",
+    "Isp_LOX_CH4_s": [
+      330,
+      380
+    ],
+    "delta_v_hinflug_m_s": [
+      4400,
+      5500
+    ],
+    "delta_v_rueckflug_m_s": [
+      4100,
+      5500
+    ],
+    "strukturfaktor_ANNAHME": [
+      1.3,
+      2
+    ],
+    "S0_ohne_ISRU": [
+      12.7,
+      59.9
+    ],
+    "S2_mit_ISRU": [
+      4.2,
+      10.9
+    ],
+    "hinweis": "Δv-Bänder sind Szenarien (Aerocapture-Anteile eingerechnet), keine Punktprognose."
+  },
+  "solar_sensitivitaet_S3": {
+    "mond_aequator_batterie": {
+      "energie_kwh": 35400,
+      "bei_100_Wh_kg_t": 354,
+      "bei_150_Wh_kg_t": 236,
+      "annahme": "100 kW × 354 h Nacht; nur Szenario-Fußnote, nicht Basis"
+    },
+    "mars_solar_DRA": ">22 t für 25 kW inkl. Staub-Array (Warnanker; NICHT linear auf 100 kW skaliert)",
+    "basis_alle_rechnungen": "Fission 100 kW = 12,5 t"
+  },
+  "isru_sensitivitaet": {
+    "S0": "Kein ISRU — alle Verbrauchsmassen importiert (MC-Basis).",
+    "S1_O2_demonstrator": {
+      "anlagen": 2,
+      "masse_je_kg": 565.5,
+      "leistung_je_kW": 23.71,
+      "quelle": "DRA5; keine O2-Gutschrift im Modell (keine Produktionsrate vorgegeben)"
+    },
+    "S2_mars_rueckflug": {
+      "LOX_t": 933,
+      "CH4_t": 267,
+      "wasserfeed_t": 600,
+      "anlagenmasse_t": [
+        1.7,
+        2.2
+      ],
+      "alternative_compass_t": 16.2,
+      "quelle": "EMC2016 bzw. Compass (16,2 t/300 t); Φ_S2 s.o."
+    },
+    "mond_isru": "Wasser/Treibstoff am Mond nur als Mars-Analogie mit Label — primär nicht belegt.",
+    "moxie_warnhinweis": "MOXIE produzierte insgesamt 122 g O2 (Demonstrator) — Reife-Warnung, keine Skalierungsbasis."
+  },
+  "volumen_ledger": {
+    "einheit": "m³, % = Anteil am Gesamt-Funktionsvolumen je Architektur",
+    "annahme_hinweis": "Druckvolumen Habitat = Bandmitte 310 m³ (250–370). ECLSS/Logistik-Druckvolumen und offene Prozesshülle sind MODELLANNAHMEN (keine Messwerte, keine Bauplanung).",
+    "Human": {
+      "druckvolumen_habitat_m3": 310,
+      "eclss_logistik_druck_m3": 180,
+      "offene_prozesshuelle_m3": 60
+    },
+    "Hybrid": {
+      "druckvolumen_habitat_m3": 310,
+      "eclss_logistik_druck_m3": 160,
+      "offene_prozesshuelle_m3": 110
+    },
+    "Machine": {
+      "druckvolumen_habitat_m3": 310,
+      "eclss_logistik_druck_m3": 140,
+      "offene_prozesshuelle_m3": 180
+    }
+  },
+  "latenz_ledger": {
+    "mond": {
+      "crew_lokal_s": 0,
+      "erd_einweg_s": 1.3,
+      "erd_rundreise_licht_s": 2.6,
+      "wirksame_huelle_s": [
+        4,
+        8
+      ],
+      "seo_faktoren": {
+        "1,5 s": 1.39,
+        "3 s": 1.74
+      }
+    },
+    "mars": {
+      "distanz_mio_km": [
+        54.6,
+        400.2
+      ],
+      "einweg_min": [
+        3,
+        22.4
+      ],
+      "rundreise_min": [
+        6,
+        44.8
+      ],
+      "betrieb": "~1 Sol operativ (Erd-Planungstakt)",
+      "konjunktion": "Blackout über Wochen (Größenordnung)"
+    },
+    "hinweis_g3": "Zonengrenzen in Grafik G3 sind schematisch und ohne erfundene Schwellenwerte."
+  },
+  "referenzwerte_bandmitte_bei_1000h": {
+    "Mond|Human-First": {
+      "leo_t": 1503.7,
+      "oberflaeche_t": 115.7,
+      "legs_t": {
+        "energie_t": 12.5,
+        "nahrung_t": 43.62,
+        "wasser_makeup_t": 3.08,
+        "o2_makeup_t": 6.17,
+        "habitat_t": 44,
+        "flotte_t": 4.02,
+        "reparatur_spares_t": 0.25,
+        "verschleiss_spares_t": 2.02
+      },
+      "schild_bewegt_t": 809,
+      "flotte_roboter": 2,
+      "operator_stunden": null
+    },
+    "Mond|Hybrid": {
+      "leo_t": 1578.8,
+      "oberflaeche_t": 121.4,
+      "legs_t": {
+        "energie_t": 12.5,
+        "nahrung_t": 43.62,
+        "wasser_makeup_t": 3.08,
+        "o2_makeup_t": 6.17,
+        "habitat_t": 49.5,
+        "flotte_t": 4.02,
+        "reparatur_spares_t": 0.52,
+        "verschleiss_spares_t": 2.02
+      },
+      "schild_bewegt_t": 809,
+      "flotte_roboter": 2,
+      "operator_stunden": null
+    },
+    "Mond|Machine-First": {
+      "leo_t": 1624.7,
+      "oberflaeche_t": 125,
+      "legs_t": {
+        "energie_t": 12.5,
+        "nahrung_t": 43.62,
+        "wasser_makeup_t": 3.08,
+        "o2_makeup_t": 6.17,
+        "habitat_t": 52.8,
+        "flotte_t": 4.02,
+        "reparatur_spares_t": 0.75,
+        "verschleiss_spares_t": 2.02
+      },
+      "schild_bewegt_t": 809,
+      "flotte_roboter": 2,
+      "operator_stunden": null
+    },
+    "Mars|Human-First": {
+      "leo_t": 4170.3,
+      "oberflaeche_t": 114.9,
+      "legs_t": {
+        "energie_t": 12.5,
+        "nahrung_t": 43.62,
+        "wasser_makeup_t": 3.08,
+        "o2_makeup_t": 6.17,
+        "habitat_t": 44,
+        "flotte_t": 4.02,
+        "reparatur_spares_t": 0.25,
+        "verschleiss_spares_t": 1.25
+      },
+      "schild_bewegt_t": 499,
+      "flotte_roboter": 2,
+      "operator_stunden": null
+    },
+    "Mars|Hybrid": {
+      "leo_t": 4379.8,
+      "oberflaeche_t": 120.7,
+      "legs_t": {
+        "energie_t": 12.5,
+        "nahrung_t": 43.62,
+        "wasser_makeup_t": 3.08,
+        "o2_makeup_t": 6.17,
+        "habitat_t": 49.5,
+        "flotte_t": 4.02,
+        "reparatur_spares_t": 0.52,
+        "verschleiss_spares_t": 1.25
+      },
+      "schild_bewegt_t": 499,
+      "flotte_roboter": 2,
+      "operator_stunden": null
+    },
+    "Mars|Machine-First": {
+      "leo_t": 4508,
+      "oberflaeche_t": 124.2,
+      "legs_t": {
+        "energie_t": 12.5,
+        "nahrung_t": 43.62,
+        "wasser_makeup_t": 3.08,
+        "o2_makeup_t": 6.17,
+        "habitat_t": 52.8,
+        "flotte_t": 4.02,
+        "reparatur_spares_t": 0.75,
+        "verschleiss_spares_t": 1.25
+      },
+      "schild_bewegt_t": 499,
+      "flotte_roboter": 2,
+      "operator_stunden": null
+    }
+  },
+  "gleichstand": [
+    {
+      "paar": "Machine-First vs Human-First",
+      "koerper": "Mond",
+      "median_schnitt_h": null,
+      "delta_pct_bei_10000h": 8.1,
+      "median_a_10000h_t": 1567,
+      "median_b_10000h_t": 1450,
+      "ueberlappungs_stützpunkte_h": [
+        10,
+        30,
+        100,
+        300,
+        1000,
+        3000,
+        10000
+      ],
+      "anteil_laeufe_a_kleiner_b": 0
+    },
+    {
+      "paar": "Hybrid vs Human-First",
+      "koerper": "Mond",
+      "median_schnitt_h": null,
+      "delta_pct_bei_10000h": 5.3,
+      "median_a_10000h_t": 1527,
+      "median_b_10000h_t": 1450,
+      "ueberlappungs_stützpunkte_h": [
+        10,
+        30,
+        100,
+        300,
+        1000,
+        3000,
+        10000
+      ],
+      "anteil_laeufe_a_kleiner_b": 0
+    },
+    {
+      "paar": "Machine-First vs Hybrid",
+      "koerper": "Mond",
+      "median_schnitt_h": null,
+      "delta_pct_bei_10000h": 2.7,
+      "median_a_10000h_t": 1567,
+      "median_b_10000h_t": 1527,
+      "ueberlappungs_stützpunkte_h": [
+        10,
+        30,
+        100,
+        300,
+        1000,
+        3000,
+        10000
+      ],
+      "anteil_laeufe_a_kleiner_b": 19.5
+    },
+    {
+      "paar": "Machine-First vs Human-First",
+      "koerper": "Mars",
+      "median_schnitt_h": null,
+      "delta_pct_bei_10000h": 7.1,
+      "median_a_10000h_t": 4311,
+      "median_b_10000h_t": 4026,
+      "ueberlappungs_stützpunkte_h": [
+        10,
+        30,
+        100,
+        300,
+        1000,
+        3000,
+        10000
+      ],
+      "anteil_laeufe_a_kleiner_b": 0
+    },
+    {
+      "paar": "Hybrid vs Human-First",
+      "koerper": "Mars",
+      "median_schnitt_h": null,
+      "delta_pct_bei_10000h": 5,
+      "median_a_10000h_t": 4227,
+      "median_b_10000h_t": 4026,
+      "ueberlappungs_stützpunkte_h": [
+        10,
+        30,
+        100,
+        300,
+        1000,
+        3000,
+        10000
+      ],
+      "anteil_laeufe_a_kleiner_b": 0
+    },
+    {
+      "paar": "Machine-First vs Hybrid",
+      "koerper": "Mars",
+      "median_schnitt_h": null,
+      "delta_pct_bei_10000h": 2,
+      "median_a_10000h_t": 4311,
+      "median_b_10000h_t": 4227,
+      "ueberlappungs_stützpunkte_h": [
+        10,
+        30,
+        100,
+        300,
+        1000,
+        3000,
+        10000
+      ],
+      "anteil_laeufe_a_kleiner_b": 19.2
+    }
+  ],
+  "sensitivitaet_OAT_bei_1000h": [
+    {
+      "parameter": "Φ (Transferfaktor)",
+      "swing_prozent": 129.9,
+      "maximum_bei": "Mars/Human-First (Basis 4170 t)"
+    },
+    {
+      "parameter": "Habitatmasse/Person",
+      "swing_prozent": 30.9,
+      "maximum_bei": "Mars/Machine-First (Basis 4508 t)"
+    },
+    {
+      "parameter": "Nahrungsrate",
+      "swing_prozent": 14.9,
+      "maximum_bei": "Mars/Human-First (Basis 4170 t)"
+    },
+    {
+      "parameter": "Roboter-Einzelmasse",
+      "swing_prozent": 5,
+      "maximum_bei": "Mars/Human-First (Basis 4170 t)"
+    },
+    {
+      "parameter": "O2-Rückgewinnung",
+      "swing_prozent": 3.9,
+      "maximum_bei": "Mars/Human-First (Basis 4170 t)"
+    },
+    {
+      "parameter": "Wasser-Closure",
+      "swing_prozent": 2.8,
+      "maximum_bei": "Mars/Human-First (Basis 4170 t)"
+    },
+    {
+      "parameter": "Common-Cause-Anteil",
+      "swing_prozent": 1.8,
+      "maximum_bei": "Mars/Human-First (Basis 4170 t)"
+    },
+    {
+      "parameter": "Spare-Masse/Reparatur",
+      "swing_prozent": 0.9,
+      "maximum_bei": "Mars/Machine-First (Basis 4508 t)"
+    },
+    {
+      "parameter": "Schilddicke",
+      "swing_prozent": 0.7,
+      "maximum_bei": "Mond/Human-First (Basis 1504 t)"
+    },
+    {
+      "parameter": "Montagestunden gesamt",
+      "swing_prozent": 0.3,
+      "maximum_bei": "Mars/Machine-First (Basis 4508 t)"
+    },
+    {
+      "parameter": "Betriebs-Roboterhunden",
+      "swing_prozent": 0.3,
+      "maximum_bei": "Mars/Machine-First (Basis 4508 t)"
+    },
+    {
+      "parameter": "MTTR-Basis (2–16 h, log)",
+      "swing_prozent": 0,
+      "maximum_bei": ""
+    }
+  ],
+  "sensitivitaet_kipppunkt_delta_bei_30_und_1000h": [
+    {
+      "parameter": "Spare-Masse/Reparatur",
+      "delta_swing_prozentpunkte": 17.2,
+      "maximum_bei": "Mond @ 30 h (Δ-Band 13.5 % bis 30.7 %)"
+    },
+    {
+      "parameter": "Habitat-Redundanz (Machine)",
+      "delta_swing_prozentpunkte": 7.7,
+      "maximum_bei": "Mars @ 1000 h (Δ-Band 4.3 % bis 11.9 %)"
+    },
+    {
+      "parameter": "Betriebs-Roboterhunden (Machine)",
+      "delta_swing_prozentpunkte": 7.6,
+      "maximum_bei": "Mars @ 30 h (Δ-Band 22.7 % bis 30.2 %)"
+    },
+    {
+      "parameter": "Roboter-Einzelmasse",
+      "delta_swing_prozentpunkte": 6.8,
+      "maximum_bei": "Mars @ 30 h (Δ-Band 23.0 % bis 29.7 %)"
+    },
+    {
+      "parameter": "Peer-Reparaturdauer",
+      "delta_swing_prozentpunkte": 3.8,
+      "maximum_bei": "Mond @ 30 h (Δ-Band 20.6 % bis 24.4 %)"
+    },
+    {
+      "parameter": "Peer-Anteil (Machine)",
+      "delta_swing_prozentpunkte": 3.8,
+      "maximum_bei": "Mars @ 30 h (Δ-Band 24.5 % bis 28.4 %)"
+    },
+    {
+      "parameter": "Common-Cause-Anteil",
+      "delta_swing_prozentpunkte": 1.4,
+      "maximum_bei": "Mars @ 30 h (Δ-Band 24.5 % bis 26.0 %)"
+    },
+    {
+      "parameter": "Montage-Roboteranteil (Machine)",
+      "delta_swing_prozentpunkte": 1.1,
+      "maximum_bei": "Mars @ 30 h (Δ-Band 25.9 % bis 27.0 %)"
+    },
+    {
+      "parameter": "Φ (Transferfaktor)",
+      "delta_swing_prozentpunkte": 0,
+      "maximum_bei": "Mars @ 1000 h (Δ-Band 8.1 % bis 8.1 %)"
+    }
+  ],
+  "asserts_bestanden": [
+    "Nahrung 43,6 t @2,39 kg/p/d",
+    "O2-Makeup 8,1–8,7 t @47 %",
+    "Schild 3.000–4.500 kg/m² (2–3 m, 1,5 g/cm³)",
+    "Fission 12,5 t",
+    "Wasser-Makeup 1,5–4,7 t",
+    "Mond-Batterie 236–354 t"
+  ]
+}
