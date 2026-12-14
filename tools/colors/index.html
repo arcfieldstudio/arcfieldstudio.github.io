@@ -12,7 +12,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
-  html{background:#0F0F10}
+  html{background:#0F0F10;overflow-x:clip}
   html:has(body.light){background:#EDEAE3}
   body{
     --bg:#0F0F10;
@@ -41,7 +41,8 @@
   }
   ::selection{background:var(--ink);color:var(--bg)}
   .topbar{
-    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    min-height:56px;
     padding:14px clamp(.65rem,3vw,2rem) 12px;border-bottom:1px solid var(--hair);flex:0 0 auto;
   }
   .brand{display:flex;align-items:baseline;gap:16px;min-width:0}

@@ -52,7 +52,7 @@
 
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --wrap: 1240px;
+  --wrap: 1200px;
   --radius: 10px;
   --radius-sm: 6px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

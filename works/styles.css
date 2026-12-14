@@ -55,7 +55,7 @@
   /* Typography & Layout */
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --wrap: 1320px;
+  --wrap: 1200px;
   --topbar-h: 56px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

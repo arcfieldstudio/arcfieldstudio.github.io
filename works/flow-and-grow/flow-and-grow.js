@@ -146,6 +146,7 @@ async function initStudio() {
   const viewerEl = document.getElementById('viewer');
   const canvas = document.getElementById('model-canvas');
   const loaderEl = document.getElementById('viewer-loader');
+  const loaderText = document.getElementById('viewer-loader-text');
 
   const noteEl = document.getElementById('viewer-note');
   const rotateBtn = document.getElementById('rotateBtn');
@@ -227,7 +228,18 @@ async function initStudio() {
   let model, presets, bim;
   try {
     [model, {presets}, bim] = await Promise.all([
-      new GLTFLoader().setDRACOLoader(draco).loadAsync(MODEL_URL),
+      new GLTFLoader().setDRACOLoader(draco).loadAsync(MODEL_URL, (xhr) => {
+        if (!loaderText) return;
+        if (xhr.total > 0) {
+          const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
+          loaderText.textContent = `3D-Modell wird geladen (${pct} %) …`;
+        } else if (xhr.loaded > 0) {
+          // Ohne total (z. B. komprimierte Antwort) kein Prozent erfinden:
+          // übertragene KB anzeigen (EW2-Muster ew2.js Z. 1049-1052 setzt
+          // im total-Fall ebenfalls nur den Loader-Text, gedeckelt bei 99 %).
+          loaderText.textContent = `3D-Modell wird geladen (${Math.round(xhr.loaded / 1024)} KB) …`;
+        }
+      }),
       read('cameras.json'), read('flow-and-grow-bim.json')
     ]);
   } catch (error) {
@@ -238,6 +250,13 @@ async function initStudio() {
   const plane = new THREE.Plane(new THREE.Vector3(0,-1,0), 12);
   renderer.localClippingEnabled = true;
   const meshes = [];
+  // Innere Hülle (statt initStudio().catch): showError ist nur in initStudio
+  // verfügbar. Fängt synchrone Throws im Post-Load-Initialpfad (Traverse bis
+  // is-ready/Loader-Verstecken und Loop-Registrierung; die Loop läuft als
+  // Closure über die blocklokalen Zustände weiter). Gleicher showError-Pfad
+  // wie beim Ladefehler oben, statt unhandled rejection + hängendem Loader.
+  // Einrückung der folgenden Zeilen bleibt zum minimalen Diff unverändert.
+  try {
   model.scene.traverse(obj => {
     if (!obj.isMesh) return;
     const mat = obj.material, name = obj.name;
@@ -252,7 +271,7 @@ async function initStudio() {
       mat.side = THREE.DoubleSide;
       mat.alphaToCoverage = renderer.getContext().getContextAttributes().antialias;
       if (!mat.alphaToCoverage) mat.alphaHash = true;
-      mat.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      if (mat.map) mat.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     }
     if (pc) {
       mat.depthWrite = false;
@@ -500,6 +519,10 @@ async function initStudio() {
     if (controls.autoRotate) controls.update(dt);
     if (dirty) draw();
   });
+  } catch (error) {
+    showError('Modell oder Begleitdaten konnten nicht geladen werden.');
+    return;
+  }
 
 }
 
