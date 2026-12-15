@@ -55,11 +55,12 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
 <link rel="stylesheet" href="/assets/arcfield.css">
 <script src="/assets/arcfield.js" defer></script>
 
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".af-header a[href^='/'], a[href^='/'][href$='/']:not([download])"},"eagerness":"moderate"}]}</script>
 </head>
 <body id="top" class="af-fixed-header">
   <a class="skip-link" href="#act-1">Skip to content</a>
 <header class="af-header" data-af-de="/works/ceu-2147/" data-af-en="/works/ceu-2147/en.html" data-af-language="" data-af-theme="legacy">
-  <a class="af-brand" href="/index-en.html"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23">ARCFIELD</a>
+  <a class="af-brand" href="/index-en.html"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23" decoding="async">ARCFIELD</a>
   <nav class="af-nav" aria-label="Main navigation">
     <a href="/tools/">Tools</a>
     <a href="/works/en.html" aria-current="page">Works</a>
@@ -71,7 +72,7 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
 
   <!-- ==================== LAYER 0: PERSISTENT FULLSCREEN 3D STAGE ========= -->
   <div class="webgl-stage" id="webgl-stage" aria-hidden="true">
-    <img class="webgl-poster" src="assets/ceu-3d-poster.webp" alt="" width="1600" height="1000" fetchpriority="high">
+    <img class="webgl-poster" src="assets/ceu-3d-poster.webp" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
     <canvas class="webgl-canvas" id="webgl-canvas"></canvas>
   </div>
   <div class="webgl-loader" id="webgl-loader" aria-live="polite">
@@ -415,8 +416,8 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
               </div>
 
               <div class="compare-stage" id="compare-stage">
-                <img class="compare-layer" id="compare-before" src="assets/ortho-side-view.webp" alt="Orthographic side elevation of CEU 2147" width="1000" height="1214" loading="lazy">
-                <img class="compare-layer compare-layer--after" id="compare-after" src="assets/ortho-side-section.webp" alt="Orthographic vertical section through the four offset porous shells of CEU 2147" width="1000" height="1214" loading="lazy">
+                <img class="compare-layer" id="compare-before" src="assets/ortho-side-view.webp" alt="Orthographic side elevation of CEU 2147" width="1000" height="1214" loading="lazy" decoding="async">
+                <img class="compare-layer compare-layer--after" id="compare-after" src="assets/ortho-side-section.webp" alt="Orthographic vertical section through the four offset porous shells of CEU 2147" width="1000" height="1214" loading="lazy" decoding="async">
 
                 <div class="dim-rail" aria-hidden="true">
                   <span class="dim-tick dim-tick--total">1.90 m</span>
@@ -492,7 +493,7 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
           <div class="evo-stage">
             <article class="evo-card evo-card--concept" data-evo-card="1">
               <div class="evo-card__media">
-                <img src="assets/evo-gen1.webp" alt="Generation 01 concept study: armored quadruped machine" width="960" height="1440" loading="lazy">
+                <img src="assets/evo-gen1.webp" alt="Generation 01 concept study: armored quadruped machine" width="960" height="1440" loading="lazy" decoding="async">
                 <span class="evo-card__pill">Concept Study</span>
               </div>
               <div class="evo-card__body">
@@ -506,7 +507,7 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
 
             <article class="evo-card evo-card--concept" data-evo-card="2">
               <div class="evo-card__media">
-                <img src="assets/evo-gen2.webp" alt="Generation 02 concept study: first porous mineral sphere" width="960" height="1440" loading="lazy">
+                <img src="assets/evo-gen2.webp" alt="Generation 02 concept study: first porous mineral sphere" width="960" height="1440" loading="lazy" decoding="async">
                 <span class="evo-card__pill">Concept Study</span>
               </div>
               <div class="evo-card__body">
@@ -520,7 +521,7 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
 
             <article class="evo-card evo-card--cad" data-evo-card="3">
               <div class="evo-card__media">
-                <img src="assets/evo-gen3.webp" alt="Generation 03 CEU 2147 with active thruster impulse" width="843" height="1264" loading="lazy">
+                <img src="assets/evo-gen3.webp" alt="Generation 03 CEU 2147 with active thruster impulse" width="843" height="1264" loading="lazy" decoding="async">
                 <span class="evo-card__pill">CAD System · 7 Parts</span>
               </div>
               <div class="evo-card__body">
@@ -535,7 +536,7 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
 
             <article class="evo-card evo-card--concept" data-evo-card="4">
               <div class="evo-card__media">
-                <img src="assets/evo-gen4.webp" alt="Generation 04 concept study: autonomous swarm outlook" width="960" height="1440" loading="lazy">
+                <img src="assets/evo-gen4.webp" alt="Generation 04 concept study: autonomous swarm outlook" width="960" height="1440" loading="lazy" decoding="async">
                 <span class="evo-card__pill">Concept Study</span>
               </div>
               <div class="evo-card__body">
@@ -564,7 +565,7 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
           <div class="poster-exhibit-grid">
             <article class="print-sheet">
               <button class="print-sheet__trigger" type="button" data-open-poster="1" aria-label="Open Original Poster Sheet 01 in full-screen zoom viewer">
-                <img src="assets/plakat-01-thumb.webp" alt="Original Poster Sheet 01: Core Extractor Unit, 4 operational phases, form and material logic" width="960" height="1954" loading="lazy">
+                <img src="assets/plakat-01-thumb.webp" alt="Original Poster Sheet 01: Core Extractor Unit, 4 operational phases, form and material logic" width="960" height="1954" loading="lazy" decoding="async">
                 <span class="print-sheet__zoom-badge">⊕ Fullscreen &amp; Zoom</span>
               </button>
               <div class="print-sheet__meta">
@@ -578,7 +579,7 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
 
             <article class="print-sheet">
               <button class="print-sheet__trigger" type="button" data-open-poster="2" aria-label="Open Original Poster Sheet 02 in full-screen zoom viewer">
-                <img src="assets/plakat-02-thumb.webp" alt="Original Poster Sheet 02: Orthographic sections, scale and mechanical assemblies" width="960" height="1954" loading="lazy">
+                <img src="assets/plakat-02-thumb.webp" alt="Original Poster Sheet 02: Orthographic sections, scale and mechanical assemblies" width="960" height="1954" loading="lazy" decoding="async">
                 <span class="print-sheet__zoom-badge">⊕ Fullscreen &amp; Zoom</span>
               </button>
               <div class="print-sheet__meta">
@@ -595,7 +596,7 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
 
       <!-- BLOCK 4: SCALE PLATE (FREIGHTER) & COLOPHON -->
       <section class="scale-plate" id="massstab" aria-labelledby="scale-title">
-        <img class="scale-plate__img" src="assets/context-freighter.webp" alt="Cargo bay filled with rows of glowing Core Extractor Units illustrating swarm scale" width="1500" height="1421" loading="lazy">
+        <img class="scale-plate__img" src="assets/context-freighter.webp" alt="Cargo bay filled with rows of glowing Core Extractor Units illustrating swarm scale" width="1500" height="1421" loading="lazy" decoding="async">
         <div class="wrap scale-plate__content">
           <div>
             <span class="sec-eyebrow" style="color:var(--core-bright);">04 · Scale &amp; Infrastructure</span>
@@ -660,7 +661,7 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
       <button class="lightbox-btn" id="lightbox-close" type="button">× Close (ESC)</button>
     </div>
     <div class="lightbox-stage" id="lightbox-stage">
-      <img class="lightbox-img" id="lightbox-img" src="assets/plakat-01-thumb.webp" alt="">
+      <img class="lightbox-img" id="lightbox-img" src="assets/plakat-01-thumb.webp" alt="" loading="lazy" decoding="async" width="960" height="1954">
       <span class="lightbox-hint">Scroll wheel or double-click to zoom · Drag to pan</span>
     </div>
   </div>
@@ -671,11 +672,11 @@ html{scroll-padding-top:calc(56px + var(--af-header-height))}
       <span id="peek-loupe-code">RHINO CAD</span>
       <span>1:1 SPECIMEN</span>
     </div>
-    <img class="peek-loupe__img" id="peek-loupe-img" src="assets/peek/rhino-bayonet.webp" alt="">
+    <img class="peek-loupe__img" id="peek-loupe-img" src="assets/peek/rhino-bayonet.webp" alt="" loading="lazy" decoding="async" width="640" height="570">
     <div class="peek-loupe__cap" id="peek-loupe-cap"></div>
   </aside>
 
   <script src="ceu-ui.js" defer></script>
-  <script type="module" src="ceu-3d.js"></script>
+  <script type="module" src="start.js"></script>
 </body>
 </html>

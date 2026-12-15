@@ -311,10 +311,11 @@
 <link rel="stylesheet" href="/assets/arcfield.css">
 <script src="/assets/arcfield.js" defer></script>
 <script type="module" src="/assets/normwerk-handoff.js"></script>
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".af-header a[href^='/'], a[href^='/'][href$='/']:not([download])"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
   <header class="af-header" data-af-de="" data-af-en="" data-af-language="inline" data-af-theme="normwerk">
-  <a class="af-brand" href="/"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23">ARCFIELD</a>
+  <a class="af-brand" href="/"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23" fetchpriority="high" decoding="async">ARCFIELD</a>
   <nav class="af-nav" aria-label="Hauptnavigation">
     <a href="/tools/" aria-current="page">Tools</a>
     <a href="/works/">Works</a>

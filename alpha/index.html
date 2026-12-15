@@ -34,11 +34,12 @@
 <link rel="stylesheet" href="/assets/arcfield.css">
 <script src="/assets/arcfield.js" defer></script>
 
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".af-header a[href^='/'], a[href^='/'][href$='/']:not([download])"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="alpha-hub">
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
 <header class="af-header" data-af-de="" data-af-en="" data-af-language="alpha" data-af-theme="legacy">
-  <a class="af-brand" href="/index-en.html"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23">ARCFIELD</a>
+  <a class="af-brand" href="/index-en.html"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23" decoding="async">ARCFIELD</a>
   <nav class="af-nav" aria-label="Main navigation">
     <a href="/tools/">Tools</a>
     <a href="/works/en.html">Works</a>
@@ -59,7 +60,7 @@
       <section class="alpha-hub-games" aria-label="The games" data-i18n-aria-label="gamesLabel">
         <article class="alpha-hub-game">
           <a class="alpha-hub-image" href="../iron-grid-tactics-en.html" data-i18n-href="igtHref">
-            <img src="../gametest/iron-grid-tactics.jpg" alt="Iron Grid Tactics: tactical 3D battlefield with tanks and a river" data-i18n-alt="igtAlt" width="2000" height="1125">
+            <img src="../gametest/iron-grid-tactics.jpg" alt="Iron Grid Tactics: tactical 3D battlefield with tanks and a river" data-i18n-alt="igtAlt" width="2000" height="1125" fetchpriority="high" decoding="async">
           </a>
           <div class="alpha-hub-game-copy">
             <p class="alpha-hub-game-type" data-i18n="igtType">Turn-based 3D tactics</p>
@@ -71,7 +72,7 @@
 
         <article class="alpha-hub-game">
           <a class="alpha-hub-image" href="../circuit-atlas-en.html" data-i18n-href="caHref">
-            <img src="../gametest/circuit-atlas.jpg" alt="Circuit Atlas: 3D race track with several cars" data-i18n-alt="caAlt" width="2000" height="1125">
+            <img src="../gametest/circuit-atlas.jpg" alt="Circuit Atlas: 3D race track with several cars" data-i18n-alt="caAlt" width="2000" height="1125" loading="lazy" decoding="async">
           </a>
           <div class="alpha-hub-game-copy">
             <p class="alpha-hub-game-type" data-i18n="caType">Motorsport team manager</p>

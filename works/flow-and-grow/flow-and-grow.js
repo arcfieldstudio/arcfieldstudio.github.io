@@ -1,15 +1,11 @@
+import {whenVisible} from '../viewer-gate.js';
+let THREE;
 /* ==========================================================================
    Flow & Grow — festival supply system | Orbit 3D Viewer + Zoom Lightbox
    - Zero-CDN local Three.js + DRACOLoader (decoder: ../ceu-2147/vendor/three/draco/)
    - Calibrated views, roof lift, section and BIM details
    - Patterns adapted from ew2/ew2.js (switcher, lightbox, loader, error note)
    ========================================================================== */
-
-import * as THREE from 'three';
-import { OrbitControls } from '../ceu-2147/vendor/three/OrbitControls.js';
-import { GLTFLoader } from '../ceu-2147/vendor/three/GLTFLoader.js';
-import { DRACOLoader } from '../ceu-2147/vendor/three/DRACOLoader.js';
-import { RoomEnvironment } from '../ceu-2147/vendor/three/RoomEnvironment.js';
 
 const MODEL_URL = 'assets/flow-and-grow.glb';
 const DRACO_PATH = '../ceu-2147/vendor/three/draco/';
@@ -143,6 +139,16 @@ function initLightbox() {
 
 /* ==================== 3. ORBIT 3D VIEWER ================================== */
 async function initStudio() {
+  await whenVisible(document.getElementById('viewer'));
+  const [engine, {OrbitControls}, {GLTFLoader}, {DRACOLoader}, {RoomEnvironment}] = await Promise.all([
+    import('three'),
+    import('../ceu-2147/vendor/three/OrbitControls.js'),
+    import('../ceu-2147/vendor/three/GLTFLoader.js'),
+    import('../ceu-2147/vendor/three/DRACOLoader.js'),
+    import('../ceu-2147/vendor/three/RoomEnvironment.js')
+  ]);
+  THREE = engine;
+
   const viewerEl = document.getElementById('viewer');
   const canvas = document.getElementById('model-canvas');
   const loaderEl = document.getElementById('viewer-loader');

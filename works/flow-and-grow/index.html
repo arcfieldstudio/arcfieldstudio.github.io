@@ -52,11 +52,12 @@ html{scroll-padding-top:calc(var(--topbar-h) + var(--af-header-height))}
 <link rel="stylesheet" href="/assets/arcfield.css">
 <script src="/assets/arcfield.js" defer></script>
 
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".af-header a[href^='/'], a[href^='/'][href$='/']:not([download])"},"eagerness":"moderate"}]}</script>
 </head>
 <body id="top" class="af-fixed-header">
   <a class="skip-link" href="#modell">Zum 3D-Modell springen</a>
 <header class="af-header" data-af-de="" data-af-en="" data-af-language="" data-af-theme="legacy">
-  <a class="af-brand" href="/"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23">ARCFIELD</a>
+  <a class="af-brand" href="/"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23" decoding="async">ARCFIELD</a>
   <nav class="af-nav" aria-label="Hauptnavigation">
     <a href="/tools/">Tools</a>
     <a href="/works/" aria-current="page">Works</a>
@@ -177,7 +178,7 @@ html{scroll-padding-top:calc(var(--topbar-h) + var(--af-header-height))}
         </div>
 
         <div class="viewer-stage" id="viewer">
-          <img class="viewer-poster" id="viewer-poster" src="assets/K1.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+          <img class="viewer-poster" id="viewer-poster" src="assets/K1.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
           <canvas id="model-canvas" aria-label="Interaktives 3D-Modell Flow &amp; Grow, temporärer Festivalstore für Rock am Ring"></canvas>
 
           <div class="viewer-loader" id="viewer-loader" aria-live="polite">

@@ -2291,3 +2291,5 @@ body.is-inspecting .inspect-hud {
     animation: none !important;
   }
 }
+
+.display-title .line-mask { padding-bottom:.14em; margin-bottom:-.14em; }

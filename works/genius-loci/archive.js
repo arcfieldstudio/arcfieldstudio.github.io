@@ -150,7 +150,24 @@ function view(next){
  cancelAnimationFrame(raf);
  if(!live())return;
  if(instance){resize();last=performance.now();raf=requestAnimationFrame(draw)}
- else mount().catch(err=>{console.error(err);$('note').textContent='3D konnte nicht gestartet werden.'});
+ else {
+  const start=()=>mount().catch(err=>{console.error(err);$('note').textContent='3D konnte nicht gestartet werden.'});
+  if(slug) return start(); // explicit 3D tab
+  const selected=index;
+  if(matchMedia('(pointer:coarse),(max-width:760px),(prefers-reduced-motion:reduce)').matches){
+   const button=document.createElement('button');
+   button.className='af-start3d';
+   button.innerHTML='<span>3D-Szene laden</span>';
+   button.onclick=()=>{button.remove();start()};
+   stage.replaceChildren(button);
+  } else {
+   const observer=new IntersectionObserver(([entry])=>{
+    if(index!==selected || entry.isIntersecting)observer.disconnect();
+    if(index===selected && entry.isIntersecting)start();
+   });
+   observer.observe(stage);
+  }
+ }
 }
 function select(){
  const i=Math.max(0,projects.findIndex(p=>p[0]===location.hash.slice(1)));
@@ -174,6 +191,8 @@ function select(){
   for(const kind of pair?['base','concept']:['concept']){
    const img=new Image();
    img.alt=title+' · '+(kind==='base'?'Rohmodell':'Konzept');
+   img.decoding='async';
+   if(kind==='base')img.loading='lazy';
    img.fetchPriority=kind==='base'?'low':'high';
    img.src='assets/'+id+'_'+kind+'.webp';
    images.append(img);

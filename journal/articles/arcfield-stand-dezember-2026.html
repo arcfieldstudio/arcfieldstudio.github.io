@@ -24,11 +24,12 @@
 <link rel="stylesheet" href="/assets/arcfield.css">
 <script src="/assets/arcfield.js" defer></script>
 
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".af-header a[href^='/'], a[href^='/'][href$='/']:not([download])"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header class="af-header" data-af-de="" data-af-en="" data-af-language="" data-af-theme="legacy">
-  <a class="af-brand" href="/"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23">ARCFIELD</a>
+  <a class="af-brand" href="/"><img src="/assets/arcfield-logo.svg" alt="" width="23" height="23" decoding="async">ARCFIELD</a>
   <nav class="af-nav" aria-label="Hauptnavigation">
     <a href="/tools/">Tools</a>
     <a href="/works/">Works</a>
@@ -62,7 +63,7 @@
           Status: in Entwicklung
         </blockquote>
         <figure class="article-figure">
-          <img src="../assets/wip-dezember/startseite-sections.webp" width="1100" height="2255" alt="Startseite von arcfield.studio mit den Bereichen Browser-Tools, Architektur in 3D, Spiele &amp; Apps, Downloads und Journal" loading="lazy">
+          <img src="../assets/wip-dezember/startseite-sections.webp" width="1100" height="2255" alt="Startseite von arcfield.studio mit den Bereichen Browser-Tools, Architektur in 3D, Spiele &amp; Apps, Downloads und Journal" fetchpriority="high" decoding="async">
           <figcaption>Startseite von arcfield.studio (Screenshot der gesamten Seite): oben Browser-Tools und Architektur in 3D (Works), darunter Spiele &amp; Apps und Downloads, unten das Journal.</figcaption>
         </figure>
 
@@ -92,11 +93,11 @@
           <li><strong>DS Deck im Browser und als APK:</strong> DS Deck ist im Browser spielbar und zusätzlich als signierte APK verfügbar. Die beiden Wege bleiben getrennt beschrieben, damit klar ist, ob ein Test im Browser oder auf dem Gerät läuft.</li>
           <li><strong>Screenshots aus aktuellen Builds:</strong> Für IRON GRID TACTICS liegen Screenshots aus dem aktuellen Build der Version v1.1.0 vor, für CIRCUIT ATLAS Screenshots der Version v1.0.1.
           <figure class="article-figure">
-            <img src="../assets/wip-dezember/igt-v110-build.webp" width="1200" height="675" alt="IRON GRID TACTICS v1.1.0: Taktik-Ansicht einer Karte mit blauen und violetten Einheiten sowie der Schaltfläche Zug beenden" loading="lazy">
+            <img src="../assets/wip-dezember/igt-v110-build.webp" width="1200" height="675" alt="IRON GRID TACTICS v1.1.0: Taktik-Ansicht einer Karte mit blauen und violetten Einheiten sowie der Schaltfläche Zug beenden" loading="lazy" decoding="async">
             <figcaption>IRON GRID TACTICS (v1.1.0), Taktikansicht mit blauen und violetten Einheiten.</figcaption>
           </figure>
           <figure class="article-figure article-figure-portrait">
-            <img src="../assets/wip-dezember/circuit-atlas-v101-rennen.webp" width="675" height="1200" alt="CIRCUIT ATLAS v1.0.1: Rennansicht des Lysefjord Rings mit den Fahrzeugen NOV und KLE sowie der Fahreranzeige P2 Novak und P3 Klein" loading="lazy">
+            <img src="../assets/wip-dezember/circuit-atlas-v101-rennen.webp" width="675" height="1200" alt="CIRCUIT ATLAS v1.0.1: Rennansicht des Lysefjord Rings mit den Fahrzeugen NOV und KLE sowie der Fahreranzeige P2 Novak und P3 Klein" loading="lazy" decoding="async">
             <figcaption>CIRCUIT ATLAS (v1.0.1), Screenshot: Rennen auf dem Lysefjord Ring (Lauf 1, trocken) mit der Anzeige P2 Novak und P3 Klein.</figcaption>
           </figure></li>
           <li><strong>Wallpaper-Downloadbereich:</strong> Der Downloadbereich bündelt Wallpapers in 4 Stilen — Brutalist, Cosmic Silver, Observatory und Obsidian — neben Windows-Icons. Die Stile sind als getrennte Downloadangebote geführt.</li>

@@ -1,3 +1,5 @@
+import {whenVisible} from '../viewer-gate.js';
+let THREE;
 /* ==========================================================================
    Über dem Strom | Interactive 3D Architectural Model & Swiss Editorial UI
    - Zero-CDN local Three.js r169 + DRACOLoader + RoomEnvironment
@@ -9,12 +11,6 @@
    - BIM-Light 6-Group Layer Inspector + Isolate + Level NRF Breakdown
    - Zoom & Pan Lightbox + Portfolio Project Switcher
    ========================================================================== */
-
-import * as THREE from 'three';
-import { OrbitControls } from '../ceu-2147/vendor/three/OrbitControls.js';
-import { GLTFLoader } from '../ceu-2147/vendor/three/GLTFLoader.js';
-import { DRACOLoader } from '../ceu-2147/vendor/three/DRACOLoader.js';
-import { RoomEnvironment } from '../ceu-2147/vendor/three/RoomEnvironment.js';
 
 const LAT_DEG = 51.407605;
 const LON_DEG = 6.747008;
@@ -212,6 +208,16 @@ function easeInOutCubic(t) {
 
 /* ==================== 4. MAIN 3D VIEWER & WORKBENCH ======================= */
 async function initStudio(lightbox) {
+  await whenVisible(document.getElementById('viewer'));
+  const [engine, {OrbitControls}, {GLTFLoader}, {DRACOLoader}, {RoomEnvironment}] = await Promise.all([
+    import('three'),
+    import('../ceu-2147/vendor/three/OrbitControls.js'),
+    import('../ceu-2147/vendor/three/GLTFLoader.js'),
+    import('../ceu-2147/vendor/three/DRACOLoader.js'),
+    import('../ceu-2147/vendor/three/RoomEnvironment.js')
+  ]);
+  THREE = engine;
+
   const viewerEl = document.getElementById('viewer');
   const canvas = document.getElementById('model-canvas');
   const pinsEl = document.getElementById('pins');
