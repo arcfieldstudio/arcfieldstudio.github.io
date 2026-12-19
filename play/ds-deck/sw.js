@@ -1,12 +1,13 @@
-const SHELL_CACHE = 'ds-deck-shell-jWQ0DgWJ-DCggbOoP';
+const SHELL_CACHE = 'ds-deck-shell-index-DBLh__y1.css-index-Nh9pZRrm.js';
 const CORE_CACHE = 'ds-deck-core-v4.2.3';
 
 const PRECACHE_URLS = [
-  './assets/index-jWQ0DgWJ.js', './assets/index-DCggbOoP.css',
+  './assets/index-DBLh__y1.css', './assets/index-Nh9pZRrm.js',
   './',
   './index.html',
   './emulator-frame.html',
   './manifest.webmanifest',
+  './icons/deck.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
 ];
@@ -51,13 +52,14 @@ async function networkFirstNavigation(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
     const response = await fetch(request);
-    if (response && response.ok) {
+    if (response && response.ok && !new URL(request.url).searchParams.has('session')) {
       cache.put(request, response.clone()).catch(() => {});
     }
     return response;
   } catch {
     const exact = await cache.match(request, { ignoreSearch: true });
     if (exact) return exact;
+    if (new URL(request.url).pathname.endsWith('/emulator-frame.html')) return cache.match('./emulator-frame.html');
     const fallback = await cache.match('./index.html');
     if (fallback) return fallback;
     throw new Error('Offline und nicht im Cache.');

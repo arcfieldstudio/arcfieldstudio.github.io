@@ -36,10 +36,14 @@
         display: none !important;
       }
 
-      /* Toggleable virtual touch overlay (auto-hidden when hardware controller is active) */
-      html.ds-hide-touch .ejs_virtualGamepad_parent,
-      html.ds-hide-touch .ejs_virtualGamepad_button,
-      html.ds-hide-touch [class*='virtualGamepad'] {
+      /* Always hide EmulatorJS built-in virtual gamepad (replaced by custom Arc Deck touch overlay) */
+      .ejs_menu_bar,
+      .ejs_virtualGamepad_parent,
+      .ejs_virtualGamepad_button,
+      .ejs_virtualGamepad_bottom,
+      .ejs_virtualGamepad_top,
+      [class*='virtualGamepad'] {
+        display: none !important;
         opacity: 0 !important;
         pointer-events: none !important;
       }
@@ -87,11 +91,11 @@
         window.addEventListener('touchstart', handleFirstGesture, { passive: true });
         window.addEventListener('keydown', handleFirstGesture, { passive: true });
 
-        function readSram() {
+        function readSram(flush) {
           try {
             var gm = window.EJS_emulator && window.EJS_emulator.gameManager;
             if (!gm || typeof gm.getSaveFile !== 'function') return null;
-            var data = gm.getSaveFile(false);
+            var data = gm.getSaveFile(flush !== false);
             if (!data || !data.byteLength) return null;
             return data instanceof Uint8Array ? new Uint8Array(data) : new Uint8Array(data);
           } catch (_err) {
@@ -122,6 +126,56 @@
           } catch (_err) {
             return false;
           }
+        }
+
+        var FALLBACK_KEYS = {
+          0: { key: 'x', code: 'KeyX', keyCode: 88 },
+          1: { key: 's', code: 'KeyS', keyCode: 83 },
+          2: { key: 'v', code: 'KeyV', keyCode: 86 },
+          3: { key: 'Enter', code: 'Enter', keyCode: 13 },
+          4: { key: 'ArrowUp', code: 'ArrowUp', keyCode: 38 },
+          5: { key: 'ArrowDown', code: 'ArrowDown', keyCode: 40 },
+          6: { key: 'ArrowLeft', code: 'ArrowLeft', keyCode: 37 },
+          7: { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 },
+          8: { key: 'z', code: 'KeyZ', keyCode: 90 },
+          9: { key: 'a', code: 'KeyA', keyCode: 65 },
+          10: { key: 'q', code: 'KeyQ', keyCode: 81 },
+          11: { key: 'e', code: 'KeyE', keyCode: 69 },
+        };
+
+        function dispatchFallbackKey(buttonIndex, pressed) {
+          var spec = FALLBACK_KEYS[buttonIndex];
+          if (!spec) return;
+          var type = pressed ? 'keydown' : 'keyup';
+          var ev;
+          try {
+            ev = new KeyboardEvent(type, {
+              key: spec.key,
+              code: spec.code,
+              keyCode: spec.keyCode,
+              which: spec.keyCode,
+              bubbles: true,
+              cancelable: true,
+            });
+          } catch (_err) {
+            return;
+          }
+          var target = document.querySelector('canvas') || document.body || document;
+          target.dispatchEvent(ev);
+        }
+
+        function setInput(buttonIndex, pressed) {
+          unlockAudio();
+          try {
+            var gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+            if (gm && typeof gm.simulateInput === 'function') {
+              gm.simulateInput(0, buttonIndex, pressed ? 1 : 0);
+              return;
+            }
+          } catch (_err) {
+            // Fall through to synthetic key event
+          }
+          dispatchFallbackKey(buttonIndex, pressed);
         }
 
         function setLayout(layout) {
@@ -172,7 +226,10 @@
         window.EJS_AdUrl = '';
         window.EJS_color = '#000000';
         window.EJS_backgroundColor = '#000000';
-        window.EJS_language = 'de-DE';
+        var english = window.parent.document.documentElement.lang === 'en';
+        window.EJS_language = 'en-US';
+        window.EJS_disableAutoLang = false;
+        // EmulatorJS needs all four player maps. Its defaults match our fallback keys.
         window.EJS_defaultOptions = {
           desmume_screens_layout: session.layout,
           'save-state-location': 'keep in browser',
@@ -211,13 +268,14 @@
             quickSave: quickSave,
             quickLoad: quickLoad,
             setLayout: setLayout,
+            setInput: setInput,
             setTouchOverlayVisible: setTouchHidden,
             unlockAudio: unlockAudio,
           });
         };
 
         window.EJS_onSaveUpdate = function (event) {
-          var bytes = (event && event.save) || readSram();
+          var bytes = (event && event.save) || readSram(false);
           if (bytes && bytes.byteLength > 0) {
             session.onSramUpdate(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
           }
@@ -242,7 +300,7 @@
         loader.async = true;
         loader.onerror = function () {
           session.onError(
-            'EmulatorJS-Core konnte nicht geladen werden. Prüfe beim ersten Start deine Internetverbindung (danach offline verfügbar).',
+            english ? 'Unable to load EmulatorJS. Check your connection.' : 'EmulatorJS konnte nicht geladen werden. Prüfe deine Verbindung.',
           );
         };
         document.body.appendChild(loader);
