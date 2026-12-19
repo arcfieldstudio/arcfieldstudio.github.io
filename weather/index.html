@@ -4,7 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030506">
 <title>Arc Weather · Android Beta | Arcfield Studio</title>
-<meta name="description" content="ASCII-Wetter, Regenkarte und Homescreen-Widget für Android. Kostenlose APK von Arcfield Studio.">
+<meta name="description" content="Kostenlos. Werbefrei. Ohne Konto. Die Wettervorhersage für sieben Tage in ASCII. Die Regenkarte zeigt Stunde für Stunde, wo in deiner Umgebung Niederschlag erwartet wird.">
+<link rel="canonical" href="https://arcfield.studio/weather/">
+<link rel="alternate" hreflang="de" href="https://arcfield.studio/weather/">
+<link rel="alternate" hreflang="en" href="https://arcfield.studio/weather/en.html">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#030506;color:#fafaf8;font:15px/1.6 system-ui,sans-serif}
 main{width:min(100% - 40px,980px);margin:auto}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -17,28 +20,34 @@ p,li{color:#b7c0c6;max-width:52ch}.tag,em{color:#ff705f;font-style:normal}p.lead
 small{color:#a7b3bd}figure{margin:auto;max-width:380px;width:100%}img{width:100%;display:block;border:1px solid #282e32;border-radius:18px}figcaption{text-align:center;margin:10px 0}
 details,footer{border-top:1px solid #293038}summary{cursor:pointer;padding:20px 0;font-weight:600}details{padding:0 4px}details p{max-width:76ch}code{display:block;overflow-wrap:anywhere;margin-bottom:24px}li{margin-bottom:10px}
 @media(max-width:700px){section{grid-template-columns:1fr;padding:36px 0;gap:36px}h1{font-size:clamp(58px,16vw,86px)}.cta{max-width:none}}
+.benefits{font-weight:600;color:#fafaf8}.cta{align-items:center}.cta small{color:inherit;letter-spacing:0}nav span{display:flex;gap:14px}nav span a{text-decoration:underline}details p{line-height:1.65}summary{font-weight:650} @media(max-width:370px){nav{font-size:10px}.cta{padding:16px 12px}}
 </style>
 <main>
-<nav><a href="/"><em>///</em> ARCFIELD.STUDIO</a><span>ANDROID　·　BETA 1.2</span></nav>
+<nav><a href="/"><em>///</em> ARCFIELD.STUDIO</a><span>ANDROID · BETA 1.2 <a href="/weather/en.html" hreflang="en">EN</a></span></nav>
 <section>
 <div>
 <div class="tag">/// WETTER IN ASCII</div>
 <h1>Arc<br>Weather<em>.</em></h1>
-<p class="lead">Wie lange bleibt es trocken? Sieh dir die nächsten zwölf Stunden auf der Regenkarte an oder hol dir das Wetter als Widget auf den Startbildschirm.</p>
-<p>Ohne Netz zeigt Arc die gespeicherte Vorhersage und den Zeitpunkt des letzten Abrufs.</p>
-<a class="cta" href="arc-weather-1.2.apk" download>APK herunterladen <span>↓</span></a>
-<small>Android 7+ · 4,8 MB · Kostenlos · Ohne Play Store</small>
+<p class="lead">Sieben Tage Wetter auf einen Blick. Die Regenkarte zeigt den erwarteten Niederschlag in deiner Umgebung für die nächsten zwölf Stunden.</p>
+<p>Temperatur und Wetterlage siehst du direkt im Widget. Auch ohne Netz kannst du die letzte Vorhersage abrufen und sehen, wann sie aktualisiert wurde.</p>
+<p class="benefits">Kostenlos. Werbefrei. Ohne Konto.</p>
+<a class="cta" href="arc-weather-1.2.apk" download>APK herunterladen <small>4,8 MB ↓</small></a>
+<small>Ab Android 7 · Direkt von Arcfield Studio</small>
 </div>
-<figure><img src="regen.png" alt="Regenkarte rund um Dortmund mit stündlicher Zeitleiste"><figcaption><small>Beispiel · Prognose für Dortmund</small></figcaption></figure>
+<figure><img src="regen.png" width="359" height="653" style="height:auto" alt="Regenkarte rund um Dortmund mit stündlicher Zeitleiste"><figcaption><small>Dortmund · Beispiel einer Stundenprognose</small></figcaption></figure>
 </section>
 <details open><summary>Installation und Updates</summary>
-<ol><li>Lade die APK auf dein Android-Gerät und öffne sie im Download-Ordner.</li><li>Falls Android nachfragt, erlaube dem Browser oder Dateimanager die Installation aus dieser Quelle. Du kannst die Erlaubnis danach wieder entziehen.</li><li>Tippe auf „Installieren“ oder „Aktualisieren“. Eine bestehende Arc-Weather-Version mit gleicher Signatur kannst du behalten.</li></ol>
-<p>Arc prüft online höchstens einmal täglich automatisch auf neue Versionen. Du entscheidest, ob du das Update herunterlädst und installierst.</p>
-<code>SHA-256 · 9fc6e1cb2eeaf11f571d598fdca530a9d15bed09eb953ea38ee453dae738c896</code></details>
-<details><summary>Standort und Offlinebetrieb</summary><p>Tippe oben auf den Ortsnamen. Wähle eine Stadt, nutze deinen Standort einmalig oder aktiviere „Folgen“. Bei aktivierter Funktion prüft Arc den Standort beim Öffnen. Eine feste Ortswahl beendet das Folgen.</p>
-<p>Öffne die Regenkarte einmal online, um sie für diesen Ort zu speichern. Die Konturen zeigen interpolierte stündliche Niederschlagsmengen im 12-km-Raster. Sie sind eine Modellprognose. Ohne Verbindung kommen keine neuen Daten hinzu.</p></details>
-<details><summary>Daten und Datenschutz</summary><p>Arc speichert Orte und Wetterdaten auf dem Gerät. Die Standortfreigabe ist freiwillig. Für Wetter, Luftqualität und Karte werden Koordinaten an <a href="https://open-meteo.com/en/terms">Open-Meteo</a> gesendet, bei der Online-Ortssuche auch der Suchtext. Das Widget aktualisiert den zuletzt übernommenen Ort. Die optionale Windansicht kann Umgebungsdaten über die Overpass API abrufen.</p>
-<p>Die Versionsprüfung ruft eine Datei auf arcfield.studio ohne Standortparameter ab. Bei Onlineabrufen erhalten die jeweiligen Dienste technisch bedingt die IP-Adresse.</p><p>Wetterdaten und Kartengrundwerte von <a href="https://open-meteo.com/">Open-Meteo</a>. Gekürztes Ortsverzeichnis von <a href="https://www.geonames.org/">GeoNames</a>. Daten unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Diese Beta ist kostenlos und werbefrei.</p></details>
-<footer><a href="mailto:hello@arcfield.studio">Beta-Feedback ↗</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
+<ol><li>Lade die APK auf dein Android-Gerät und öffne sie im Download-Ordner.</li>
+<li>Falls Android nachfragt, erlaube dem Browser oder Dateimanager die Installation aus dieser Quelle. Du kannst die Erlaubnis danach wieder entziehen.</li>
+<li>Tippe auf „Installieren“. Wenn du Version 1.1 bereits nutzt, wähle „Aktualisieren“.</li></ol>
+<p>Bei bestehender Internetverbindung sucht Arc Weather höchstens einmal am Tag automatisch nach Updates. Du entscheidest, wann du eine neue Version installierst.</p>
+<code><a download href="arc-weather-1.2.apk.sha256">SHA-256</a> · 9fc6e1cb2eeaf11f571d598fdca530a9d15bed09eb953ea38ee453dae738c896</code></details>
+<details><summary>Ortswahl und Offlinebetrieb</summary>
+<p>Tippe auf den Ortsnamen, um eine Stadt zu suchen oder deinen aktuellen Standort zu verwenden. Mit „Folgen“ prüft Arc Weather den Standort beim Öffnen. Wählst du einen festen Ort, endet die automatische Standortsuche.</p>
+<p>Öffne die Regenkarte für deinen Ort einmal online. Anschließend kannst du die gespeicherten Stunden auch offline ansehen. Die Konturen zeigen berechnete Niederschlagsmengen zwischen Prognosepunkten im Abstand von zwölf Kilometern.</p></details>
+<details><summary>Datenquellen und Datenschutz</summary>
+<p>Arc Weather speichert Orte und Wetterdaten auf deinem Gerät. Die Standortfreigabe ist freiwillig. Für Wetter, Luftqualität und Regenkarte erhält <a href="https://open-meteo.com/en/terms">Open-Meteo</a> die Koordinaten des gewählten Orts. Bei einer Online-Suche wird auch der Suchtext übermittelt. Die Windansicht kann über die Overpass API Informationen zur Umgebung abrufen.</p>
+<p>Die Updateprüfung ruft die Versionsnummer bei arcfield.studio ab. Dabei wird kein Standort übertragen. Bei Onlineanfragen ist die IP-Adresse für den jeweiligen Dienst sichtbar.</p>
+<p>Wetterdaten · <a href="https://open-meteo.com/">Open-Meteo</a><br>Ortsverzeichnis (Auszug) · <a href="https://www.geonames.org/">GeoNames</a><br>Datenlizenz · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></details>
+<footer><a href="/downloads/">Downloads</a><a href="mailto:hello@arcfield.studio">Feedback ↗</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 </main></html>
-

@@ -227,14 +227,14 @@
   {
     "section": "Downloads",
     "label": {
-      "de": "ARC Weather · Android",
-      "en": "ARC Weather · Android"
+      "de": "Arc Weather · Android",
+      "en": "Arc Weather · Android"
     },
     "url": {
-      "de": "/downloads/#arc-weather",
-      "en": "/downloads/en.html#arc-weather"
+      "de": "/weather/",
+      "en": "/weather/en.html"
     },
-    "terms": "wetter wettervorhersage forecast app apk android widget"
+    "terms": "wetter wettervorhersage forecast app apk android widget ascii regenkarte rain map offline kostenlos werbefrei"
   },
   {
     "section": "Downloads",
