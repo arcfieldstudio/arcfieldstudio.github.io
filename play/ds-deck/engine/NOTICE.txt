@@ -1,0 +1,9 @@
+DS Deck 1.2 — bundled third-party components
+EmulatorJS 4.2.3, GPL-3.0, see GPL-3.txt
+https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3
+DS Deck changes: loader integration for save initialization and isolated test sessions.
+DeSmuME 2015 (EmulatorJS core 2.0.2), GPL-2.0, see GPL-2.txt
+https://github.com/EmulatorJS/desmume2015
+Build scripts: https://github.com/EmulatorJS/build
+Original distribution: https://cdn.emulatorjs.org/4.2.3/data/
+Sources: https://arcfield.studio/ds-deck/sources/

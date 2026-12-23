@@ -1,8 +1,11 @@
-const SHELL_CACHE = 'ds-deck-shell-index-DBLh__y1.css-index-Nh9pZRrm.js';
+const SHELL_CACHE = 'ds-deck-shell-index-3ZvmIFRs.css-index-BKwdvoEN.js';
 const CORE_CACHE = 'ds-deck-core-v4.2.3';
 
 const PRECACHE_URLS = [
-  './assets/index-DBLh__y1.css', './assets/index-Nh9pZRrm.js',
+  './assets/index-3ZvmIFRs.css', './assets/index-BKwdvoEN.js',
+  './engine/loader.js', './engine/emulator.min.js', './engine/emulator.min.css',
+  './engine/cores/reports/desmume2015.json', './engine/cores/desmume2015-wasm.data',
+  './engine/compression/extract7z.js', './engine/NOTICE.txt',
   './',
   './index.html',
   './emulator-frame.html',
@@ -79,6 +82,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   const parsed = new URL(url);
+  if (!['http:', 'https:'].includes(parsed.protocol)) return;
   if (parsed.origin !== self.location.origin) {
     return;
   }

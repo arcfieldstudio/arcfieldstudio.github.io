@@ -219,7 +219,17 @@
         window.EJS_player = '#game';
         window.EJS_core = session.core;
         window.EJS_gameUrl = session.romBlobUrl;
-        window.EJS_gameName = session.gameName;
+        window.deckTestSession = session.testOnly;
+        window.EJS_gameName = session.testOnly ? 'DeckTest' : session.initialSram ? session.saveName : session.gameName;
+        var prepared = !session.initialSram;
+        window.deckPrepareSave = function (fs) {
+          if (!session.initialSram || session.testOnly) return;
+          // The pinned DeSmuME core reads this file during callMain, before onGameStart.
+          var folder = '/data/saves/DeSmuME 2015';
+          fs.mkdirTree(folder);
+          fs.writeFile(folder + '/' + session.saveName + '.dsv', new Uint8Array(session.initialSram));
+          prepared = true;
+        };
         window.EJS_pathtodata = session.dataPath;
         window.EJS_threads = false;
         window.EJS_startOnLoaded = true;
@@ -256,8 +266,9 @@
         };
 
         window.EJS_onGameStart = function () {
-          if (session.initialSram && session.initialSram.byteLength > 0) {
-            writeSram(session.initialSram);
+          if (!prepared || (session.initialSram && !window.EJS_emulator.gameManager.getSaveFilePath().endsWith('/' + session.saveName + '.dsv'))) {
+            session.onError(english ? 'Save unavailable. Original preserved.' : 'Spielstand nicht geladen. Original bleibt erhalten.');
+            return;
           }
           setLayout(session.layout);
           setTouchHidden(session.touchOverlayVisible);
@@ -300,7 +311,7 @@
         loader.async = true;
         loader.onerror = function () {
           session.onError(
-            english ? 'Unable to load EmulatorJS. Check your connection.' : 'EmulatorJS konnte nicht geladen werden. Prüfe deine Verbindung.',
+            english ? 'Emulator unavailable.' : 'Emulator nicht verfügbar.',
           );
         };
         document.body.appendChild(loader);
