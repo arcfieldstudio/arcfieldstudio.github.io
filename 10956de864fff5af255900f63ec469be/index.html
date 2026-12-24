@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Private Ansicht</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100svh;background:#0b0b0d;color:#ffe1bc;font:16px/1.6 monospace}main{width:min(85vw,430px)}progress{display:block;width:100%;height:4px;accent-color:#f8ac61}button{background:none;font:inherit;color:inherit;padding:.45em 1em;border:1px solid #ca9358;border-radius:4px}progress[hidden]{display:none}
+</style></head>
+<body><main><p id="msg" role="status">Bitte den vollständigen Link öffnen.</p><progress hidden></progress><button hidden onclick="location.reload()">Erneut versuchen</button></main>
+<script>
+(async()=>{
+ const msg=document.getElementById('msg'),bar=document.querySelector('progress'),hash=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{43}$/.test(hash))return;
+ if(!window.crypto?.subtle||!window.DecompressionStream){msg.textContent='Bitte öffne den Link in einer aktuellen Version von Safari, Chrome, Edge oder Firefox.';return}
+ try{
+ const raw=Uint8Array.from(atob(hash.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);raw.fill(0);
+ msg.textContent='Verbindung wird aufgebaut …';bar.hidden=false;
+ const res=await fetch('./data.bin',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+ if(!res.ok)throw Error();
+ const length=Number(res.headers.get('content-length'));
+ let bytes;
+ if(res.body&&length>28&&length<40000000){
+ const reader=res.body.getReader();bytes=new Uint8Array(length);bar.max=length;let n=0;
+ for(;;){const {value,done}=await reader.read();if(done)break;bytes.set(value,n);n+=value.length;bar.value=n;msg.textContent='Daten laden  ·  '+Math.floor(100*n/length)+' %'}
+ if(n!==length)throw Error()
+ }else bytes=new Uint8Array(await res.arrayBuffer());
+ msg.textContent='Zugang wird geprüft …';
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),tagLength:128},key,bytes.subarray(12));
+ const html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ document.open();document.write(html);document.close()
+ }catch{bar.hidden=true;msg.textContent='Öffnen fehlgeschlagen. Prüfe bitte den vollständigen Link und deine Verbindung.';document.querySelector('button').hidden=false}
+})()
+</script></body></html>
