@@ -16,3 +16,5 @@ figure{margin:auto;max-width:332px;width:100%}
 img{width:100%;height:auto;display:block;border:1px solid #293038;border-radius:20px;padding:8px;background:black}
 figcaption{text-align:center;margin:10px 0}
 @media(max-width:700px){section{grid-template-columns:1fr;padding:36px 0;gap:26px}h1{font-size:clamp(48px,16vw,86px)}}
+
+.download{display:block;background:white;color:black;border-radius:10px;padding:16px 18px;font-weight:700;text-decoration:none}

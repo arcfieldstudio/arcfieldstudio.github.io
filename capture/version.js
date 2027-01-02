@@ -7,7 +7,7 @@ fetch('/capture/version.json', { cache: 'no-store' }).then(response => {
 }).then(({versionCode, versionName}) => {
   if (!Number.isSafeInteger(versionCode) || versionCode < 1 || !/^\d+\.\d+\.\d+$/.test(versionName)) throw Error()
   const status = !Number.isSafeInteger(current) || current < 1
-    ? (en ? 'Preview' : 'Vorschau')
+    ? (en ? 'Release' : 'Version')
     : current < versionCode ? (en ? 'Newer build available' : 'Neuerer Build vorhanden')
     : current === versionCode ? (en ? 'Up to date' : 'Auf dem neuesten Stand')
     : (en ? 'Your build is newer' : 'Dein Build ist neuer')

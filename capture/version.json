@@ -1,5 +1,6 @@
 {
-  "versionName": "0.1.0",
-  "versionCode": 1,
-  "channel": "preview"
+  "versionName": "0.2.0",
+  "versionCode": 2,
+  "channel": "release",
+  "sha256": "3be926a72e0e14867cdd6ae1384c3c9b299eaba86af707d52bc08e0a5c1d1ade"
 }
