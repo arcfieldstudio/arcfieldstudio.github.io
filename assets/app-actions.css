@@ -1,0 +1,9 @@
+section > div { min-width:0 }
+.app-actions { display:grid; gap:9px; margin:26px 0 14px; max-width:410px }
+.app-actions a { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px 16px; margin:0; width:100%; max-width:none; min-height:54px; font:650 16px/1.35 system-ui,sans-serif; text-decoration:none; border-radius:8px; box-sizing:border-box }
+.app-actions a:not([download]) { border:1px solid #59616b; color:#fafafa; background:#141719 }
+.app-actions a:hover { filter:brightness(1.13) }
+.app-actions a:not([download]):hover {border-color:currentColor}
+.app-actions a:focus-visible {outline:2px solid white;outline-offset:3px}
+.app-actions small {white-space:nowrap; color:inherit}
+@media(max-width:700px){.app-actions{max-width:none}}
