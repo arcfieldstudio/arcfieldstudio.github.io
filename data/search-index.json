@@ -1,5 +1,11 @@
 [
   {
+    "section": "Apps",
+    "label": {"de": "Arcfield Capture", "en": "Arcfield Capture"},
+    "url": {"de": "/capture/", "en": "/capture/en.html"},
+    "terms": "Android Kamera Video Reisekamera camera action MP4 offline"
+  },
+  {
     "section": "Tools",
     "label": {
       "de": "Colors",
