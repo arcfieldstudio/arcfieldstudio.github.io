@@ -185,6 +185,15 @@
   {
     "section": "Play",
     "label": {
+      "de": "Malefiz",
+      "en": "Malefiz"
+    },
+    "url": "/play/malefiz/",
+    "terms": "Brettspiel Würfel Sperrsteine KI lokal Mehrspieler board game dice multiplayer browser"
+  },
+  {
+    "section": "Play",
+    "label": {
       "de": "DS Deck",
       "en": "DS Deck"
     },

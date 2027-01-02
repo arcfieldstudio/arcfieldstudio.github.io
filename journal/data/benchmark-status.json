@@ -1,9 +1,16 @@
 {
-  "stand": "2026-12-14",
+  "stand": "2026-12-16",
   "atlas": {
     "url": "https://arcfield.studio/benchmark/",
-    "modelle": 43,
+    "modelle": 52,
+    "thinking_variants": 91,
     "benchmarks": 19,
-    "scores": 158
+    "scores": 213
+  },
+  "quellen": {
+    "epoch": 60,
+    "independent": 49,
+    "vendor": 103,
+    "archbench": 1
   }
 }

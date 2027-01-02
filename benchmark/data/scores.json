@@ -1,958 +1,2771 @@
 [
   {
-    "model_id": "gpt-3-davinci",
-    "benchmark_id": "gsm8k",
-    "score": 35.0
-  },
-  {
-    "model_id": "gpt-3-davinci",
-    "benchmark_id": "mmlu",
-    "score": 43.9
-  },
-  {
-    "model_id": "gpt-3-5-turbo",
-    "benchmark_id": "gsm8k",
-    "score": 57.1
-  },
-  {
-    "model_id": "gpt-3-5-turbo",
-    "benchmark_id": "mmlu",
-    "score": 70.0
-  },
-  {
-    "model_id": "gpt-3-5-turbo",
-    "benchmark_id": "gpqa_diamond",
-    "score": 28.0
-  },
-  {
-    "model_id": "gpt-4-0314",
-    "benchmark_id": "gsm8k",
-    "score": 92.0
-  },
-  {
-    "model_id": "gpt-4-0314",
-    "benchmark_id": "mmlu",
-    "score": 86.4
-  },
-  {
-    "model_id": "gpt-4-0314",
-    "benchmark_id": "gpqa_diamond",
-    "score": 35.7
-  },
-  {
-    "model_id": "claude-3-opus",
-    "benchmark_id": "gsm8k",
-    "score": 95.0
-  },
-  {
-    "model_id": "claude-3-opus",
-    "benchmark_id": "mmlu",
-    "score": 86.8
-  },
-  {
-    "model_id": "claude-3-opus",
-    "benchmark_id": "gpqa_diamond",
-    "score": 50.4
-  },
-  {
-    "model_id": "claude-3-opus",
-    "benchmark_id": "swe_bench_verified",
-    "score": 22.0
-  },
-  {
-    "model_id": "gpt-4o",
-    "benchmark_id": "gsm8k",
-    "score": 95.3
-  },
-  {
-    "model_id": "gpt-4o",
-    "benchmark_id": "mmlu",
-    "score": 88.7
-  },
-  {
-    "model_id": "gpt-4o",
-    "benchmark_id": "gpqa_diamond",
-    "score": 53.6
-  },
-  {
-    "model_id": "gpt-4o",
-    "benchmark_id": "swe_bench_verified",
-    "score": 33.2
-  },
-  {
-    "model_id": "claude-3-5-sonnet",
-    "benchmark_id": "gsm8k",
-    "score": 96.4
-  },
-  {
-    "model_id": "claude-3-5-sonnet",
-    "benchmark_id": "mmlu",
-    "score": 88.7
-  },
-  {
-    "model_id": "claude-3-5-sonnet",
-    "benchmark_id": "gpqa_diamond",
-    "score": 59.4
-  },
-  {
-    "model_id": "claude-3-5-sonnet",
-    "benchmark_id": "swe_bench_verified",
-    "score": 49.0
-  },
-  {
-    "model_id": "llama-3-1-405b",
-    "benchmark_id": "gsm8k",
-    "score": 96.8
-  },
-  {
-    "model_id": "llama-3-1-405b",
-    "benchmark_id": "mmlu",
-    "score": 88.6
-  },
-  {
-    "model_id": "llama-3-1-405b",
-    "benchmark_id": "gpqa_diamond",
-    "score": 51.1
-  },
-  {
-    "model_id": "openai-o1",
-    "benchmark_id": "mmlu",
-    "score": 92.3
-  },
-  {
-    "model_id": "openai-o1",
-    "benchmark_id": "gpqa_diamond",
-    "score": 78.0
-  },
-  {
-    "model_id": "openai-o1",
-    "benchmark_id": "swe_bench_verified",
-    "score": 48.9
-  },
-  {
-    "model_id": "openai-o1",
-    "benchmark_id": "hle",
-    "score": 8.8
-  },
-  {
-    "model_id": "deepseek-r1",
-    "benchmark_id": "mmlu",
-    "score": 90.8
-  },
-  {
-    "model_id": "deepseek-r1",
-    "benchmark_id": "gpqa_diamond",
-    "score": 71.5
-  },
-  {
-    "model_id": "deepseek-r1",
-    "benchmark_id": "swe_bench_verified",
-    "score": 49.2
-  },
-  {
-    "model_id": "deepseek-r1",
-    "benchmark_id": "hle",
-    "score": 9.4
-  },
-  {
-    "model_id": "claude-3-7-sonnet",
-    "benchmark_id": "gpqa_diamond",
-    "score": 84.8
-  },
-  {
-    "model_id": "claude-3-7-sonnet",
-    "benchmark_id": "swe_bench_verified",
-    "score": 62.3
-  },
-  {
-    "model_id": "claude-3-7-sonnet",
-    "benchmark_id": "hle",
-    "score": 8.9
-  },
-  {
-    "model_id": "gemini-2-5-pro",
-    "benchmark_id": "gpqa_diamond",
-    "score": 84.0
-  },
-  {
-    "model_id": "gemini-2-5-pro",
-    "benchmark_id": "swe_bench_verified",
-    "score": 63.8
-  },
-  {
-    "model_id": "gemini-2-5-pro",
-    "benchmark_id": "hle",
-    "score": 18.8
-  },
-  {
-    "model_id": "openai-o3",
-    "benchmark_id": "gpqa_diamond",
-    "score": 87.7
-  },
-  {
-    "model_id": "openai-o3",
-    "benchmark_id": "swe_bench_verified",
-    "score": 69.1
-  },
-  {
-    "model_id": "openai-o3",
-    "benchmark_id": "hle",
-    "score": 20.3
-  },
-  {
-    "model_id": "gpt-5",
-    "benchmark_id": "gpqa_diamond",
-    "score": 89.4
-  },
-  {
-    "model_id": "gpt-5",
-    "benchmark_id": "swe_bench_verified",
-    "score": 74.9
-  },
-  {
-    "model_id": "gpt-5",
-    "benchmark_id": "hle",
-    "score": 26.5
-  },
-  {
-    "model_id": "claude-opus-4-6",
-    "benchmark_id": "gpqa_diamond",
-    "score": 91.5
-  },
-  {
-    "model_id": "claude-opus-4-6",
-    "benchmark_id": "swe_bench_verified",
-    "score": 80.8
-  },
-  {
-    "model_id": "claude-opus-4-6",
-    "benchmark_id": "hle",
-    "score": 34.0
-  },
-  {
-    "model_id": "gemini-3-1-pro",
-    "benchmark_id": "gpqa_diamond",
-    "score": 94.3
-  },
-  {
-    "model_id": "gemini-3-1-pro",
-    "benchmark_id": "swe_bench_verified",
-    "score": 79.2
-  },
-  {
-    "model_id": "gemini-3-1-pro",
-    "benchmark_id": "hle",
-    "score": 37.5
-  },
-  {
-    "model_id": "gpt-5-4-thinking",
-    "benchmark_id": "gpqa_diamond",
-    "score": 93.8
-  },
-  {
-    "model_id": "gpt-5-4-thinking",
-    "benchmark_id": "swe_bench_verified",
-    "score": 81.4
-  },
-  {
-    "model_id": "gpt-5-4-thinking",
-    "benchmark_id": "hle",
-    "score": 39.0
-  },
-  {
-    "model_id": "deepseek-v4-1-flash",
-    "benchmark_id": "gpqa_diamond",
-    "score": 91.0
-  },
-  {
-    "model_id": "deepseek-v4-1-flash",
-    "benchmark_id": "swe_bench_verified",
-    "score": 76.5
-  },
-  {
-    "model_id": "deepseek-v4-1-flash",
-    "benchmark_id": "hle",
-    "score": 33.2
-  },
-  {
-    "model_id": "claude-opus-5-5",
-    "benchmark_id": "swe_bench_verified",
-    "score": 88.2
-  },
-  {
-    "model_id": "claude-opus-5-5",
-    "benchmark_id": "hle",
-    "score": 49.5
-  },
-  {
-    "model_id": "gemini-4-carbon",
-    "benchmark_id": "swe_bench_verified",
-    "score": 89.0
-  },
-  {
-    "model_id": "gemini-4-carbon",
-    "benchmark_id": "hle",
-    "score": 52.0
-  },
-  {
-    "model_id": "claude-fable-5-2",
-    "benchmark_id": "swe_bench_verified",
-    "score": 91.4
-  },
-  {
-    "model_id": "claude-fable-5-2",
-    "benchmark_id": "hle",
-    "score": 56.8
-  },
-  {
-    "model_id": "gpt-6-2-astra",
-    "benchmark_id": "swe_bench_verified",
-    "score": 92.1
-  },
-  {
-    "model_id": "gpt-6-2-astra",
-    "benchmark_id": "hle",
-    "score": 58.4
-  },
-  {
-    "model_id": "mimo-v2-flash",
-    "benchmark_id": "gpqa_diamond",
-    "score": 83.7,
-    "source": "MiMo-V2-Flash Model Card"
-  },
-  {
-    "model_id": "mimo-v2-flash",
-    "benchmark_id": "hle",
-    "score": 22.1,
-    "source": "MiMo-V2-Flash Model Card"
-  },
-  {
-    "model_id": "mimo-v2-flash",
-    "benchmark_id": "swe_bench_verified",
-    "score": 73.4,
-    "source": "MiMo-V2-Flash Model Card"
-  },
-  {
-    "model_id": "mimo-v2-6-pro",
-    "benchmark_id": "hle",
-    "score": 49.4,
-    "source": "Artificial Analysis"
-  },
-  {
-    "model_id": "claude-fable-5-2",
+    "model_id": "deepseek-v4-pro",
+    "thinking_level": null,
     "benchmark_id": "aa_intelligence_index",
-    "score": 65,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "gpt-6-2-astra",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 62,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "gemini-4-neon",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 62,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "gemini-4-carbon",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 60,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "claude-opus-5-5",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 59,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "gpt-6-2-sol",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 57,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "minimax-m4",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 47,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 47,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "muse-wonder",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 44,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "qwen4-max",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 43,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "glm-5-4",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 42,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "step-5",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 40,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "claude-haiku-5-5",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 37,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "grok-4-7",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 35,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "tencent-hy4",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 35,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "ling-3-2-flash",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 33,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "deepseek-v4-1-flash",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 32,
-    "source": "AA-Rangliste 12/2026"
+    "score": 23,
+    "cost_per_1m": 2.64,
+    "cost_per_task": null,
+    "release_date": "2026-08-13",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "glm-5-3",
+    "thinking_level": null,
     "benchmark_id": "aa_intelligence_index",
     "score": 32,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "ernie-5-5-flash",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 31,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "inkling-2-small",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 31,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "mimo-v2-6-pro",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 30,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "minimax-m3-1-flash",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 29,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "gpt-6-luna",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 28,
-    "source": "AA-Rangliste 12/2026"
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-08-14",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "glm-5-3-flash",
+    "thinking_level": null,
     "benchmark_id": "aa_intelligence_index",
     "score": 28,
-    "source": "AA-Rangliste 12/2026"
+    "cost_per_1m": 0.325,
+    "cost_per_task": null,
+    "release_date": "2026-08-20",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "mimo-v2-6-flash",
+    "thinking_level": null,
     "benchmark_id": "aa_intelligence_index",
     "score": 27,
-    "source": "AA-Rangliste 12/2026"
+    "cost_per_1m": 0.21,
+    "cost_per_task": null,
+    "release_date": "2026-09-15",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
-    "model_id": "mistral-large-4",
+    "model_id": "grok-4-7",
+    "thinking_level": null,
     "benchmark_id": "aa_intelligence_index",
-    "score": 26,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "qwen4-35b-a3b",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 25,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "solar-mini-4-5",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 24,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "deepseek-v4-pro",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 23,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "nemotron-3-5-super-vl",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 14,
-    "source": "AA-Rangliste 12/2026"
-  },
-  {
-    "model_id": "minimax-m4",
-    "benchmark_id": "swe_marathon_v1_2",
-    "score": 44.0,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "swe_marathon_v1_2",
-    "score": 39.2,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "glm-5-3",
-    "benchmark_id": "swe_marathon_v1_2",
-    "score": 32.9,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-fable-5-2",
-    "benchmark_id": "swe_marathon_v1_2",
-    "score": 73.3,
-    "source": "Modellvergleich 12/2026"
+    "score": 35,
+    "cost_per_1m": 4,
+    "cost_per_task": null,
+    "release_date": "2026-09-21",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "claude-opus-5-5",
-    "benchmark_id": "swe_marathon_v1_2",
-    "score": 72.5,
-    "source": "Modellvergleich 12/2026"
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 59,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
-    "model_id": "gpt-6-2-sol",
-    "benchmark_id": "swe_marathon_v1_2",
-    "score": 69.2,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "gemini-4-neon",
-    "benchmark_id": "swe_marathon_v1_2",
-    "score": 58.3,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "minimax-m4",
-    "benchmark_id": "frontier_swe_v2",
-    "score": 38.8,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "frontier_swe_v2",
-    "score": 34.4,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "glm-5-3",
-    "benchmark_id": "frontier_swe_v2",
-    "score": 30.2,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-fable-5-2",
-    "benchmark_id": "frontier_swe_v2",
-    "score": 69.9,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-opus-5-5",
-    "benchmark_id": "frontier_swe_v2",
-    "score": 62.3,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "gemini-4-neon",
-    "benchmark_id": "frontier_swe_v2",
-    "score": 62.4,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "deepseek-v4-1-flash",
-    "benchmark_id": "frontier_swe_v2",
-    "score": 33.9,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "minimax-m4",
-    "benchmark_id": "programbench",
-    "score": 40.0,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "programbench",
-    "score": 31.5,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "glm-5-3",
-    "benchmark_id": "programbench",
-    "score": 19.0,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-fable-5-2",
-    "benchmark_id": "programbench",
-    "score": 63.5,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-opus-5-5",
-    "benchmark_id": "programbench",
-    "score": 65.0,
-    "source": "Modellvergleich 12/2026"
+    "model_id": "gpt-6-luna",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 28,
+    "cost_per_1m": 0.3,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "mimo-v2-6-pro",
-    "benchmark_id": "programbench",
-    "score": 26.5,
-    "source": "Xiaomi Model Card (via The Model Gap)"
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 30,
+    "cost_per_1m": 0.65,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
-    "model_id": "minimax-m4",
-    "benchmark_id": "terminal_bench_science",
-    "score": 42.9,
-    "source": "Modellvergleich 12/2026"
+    "model_id": "mistral-large-4",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 26,
+    "cost_per_1m": 1.4,
+    "cost_per_task": null,
+    "release_date": "2026-10-06",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "terminal_bench_science",
-    "score": 38.1,
-    "source": "Modellvergleich 12/2026"
+    "model_id": "claude-haiku-5-5",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 37,
+    "cost_per_1m": 0.3,
+    "cost_per_task": null,
+    "release_date": "2026-10-07",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
-    "model_id": "glm-5-3",
-    "benchmark_id": "terminal_bench_science",
-    "score": 8.1,
-    "source": "Modellvergleich 12/2026"
+    "model_id": "minimax-m3-1-flash",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 29,
+    "cost_per_1m": 0.375,
+    "cost_per_task": null,
+    "release_date": "2026-10-15",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
-    "model_id": "claude-fable-5-2",
-    "benchmark_id": "terminal_bench_science",
-    "score": 74.6,
-    "source": "Modellvergleich 12/2026"
+    "model_id": "muse-wonder",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 44,
+    "cost_per_1m": 12,
+    "cost_per_task": null,
+    "release_date": "2026-10-15",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
-    "model_id": "claude-opus-5-5",
-    "benchmark_id": "terminal_bench_science",
-    "score": 58.7,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "gpt-6-2-sol",
-    "benchmark_id": "terminal_bench_science",
-    "score": 68.0,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "gemini-4-neon",
-    "benchmark_id": "terminal_bench_science",
-    "score": 70.5,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "minimax-m4",
-    "benchmark_id": "frontier_rsi_v1_1",
-    "score": 15.8,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "frontier_rsi_v1_1",
-    "score": 13.7,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-fable-5-2",
-    "benchmark_id": "frontier_rsi_v1_1",
-    "score": 28.1,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-opus-5-5",
-    "benchmark_id": "frontier_rsi_v1_1",
-    "score": 31.1,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "gpt-6-2-sol",
-    "benchmark_id": "frontier_rsi_v1_1",
-    "score": 19.5,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "gemini-4-neon",
-    "benchmark_id": "frontier_rsi_v1_1",
-    "score": 32.5,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "minimax-m4",
-    "benchmark_id": "osworld_v2_1",
-    "score": 80.0,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "osworld_v2_1",
-    "score": 79.6,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-opus-5-5",
-    "benchmark_id": "osworld_v2_1",
-    "score": 81.8,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "minimax-m4",
-    "benchmark_id": "pmpp_hard",
-    "score": 85.5,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "pmpp_hard",
-    "score": 86.9,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "glm-5-3",
-    "benchmark_id": "pmpp_hard",
-    "score": 81.1,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-opus-5-5",
-    "benchmark_id": "pmpp_hard",
-    "score": 86.9,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "gemini-4-neon",
-    "benchmark_id": "pmpp_hard",
-    "score": 85.5,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "minimax-m4",
-    "benchmark_id": "terminal_bench_4_1",
-    "score": 56.6,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "terminal_bench_4_1",
-    "score": 68.2,
-    "source": "Modellvergleich 12/2026"
+    "model_id": "nemotron-3-5-super-vl",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 14,
+    "cost_per_1m": 0.325,
+    "cost_per_task": null,
+    "release_date": "2026-10-15",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
-    "benchmark_id": "terminal_bench_4_1",
-    "score": 32.3,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "glm-5-3",
-    "benchmark_id": "terminal_bench_4_1",
-    "score": 40.9,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "minimax-m4",
-    "benchmark_id": "frontiercode_aa_2_0",
-    "score": 32.9,
-    "source": "Artificial Analysis"
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 32,
+    "cost_per_1m": 0.35,
+    "cost_per_task": null,
+    "release_date": "2026-10-17",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "frontiercode_aa_2_0",
-    "score": 25.5,
-    "source": "Modellvergleich 12/2026"
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 47,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
-    "model_id": "deepseek-v4-1-flash",
-    "benchmark_id": "frontiercode_aa_2_0",
-    "score": 28.2,
-    "source": "Modellvergleich 12/2026"
+    "model_id": "tencent-hy4",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 35,
+    "cost_per_1m": 1.665,
+    "cost_per_task": null,
+    "release_date": "2026-11-04",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
-    "model_id": "glm-5-3",
-    "benchmark_id": "frontiercode_aa_2_0",
-    "score": 21.6,
-    "source": "Modellvergleich 12/2026"
+    "model_id": "claude-fable-5-2",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 65,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gemini-4-carbon",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 60,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-10",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "ernie-5-5-flash",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 31,
+    "cost_per_1m": 0.705,
+    "cost_per_task": null,
+    "release_date": "2026-11-15",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "inkling-2-small",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 31,
+    "cost_per_1m": 0.65,
+    "cost_per_task": null,
+    "release_date": "2026-11-15",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "step-5",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 40,
+    "cost_per_1m": 1.85,
+    "cost_per_task": null,
+    "release_date": "2026-11-15",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "qwen4-max",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 43,
+    "cost_per_1m": 3,
+    "cost_per_task": null,
+    "release_date": "2026-11-16",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-2-astra",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 62,
+    "cost_per_1m": 12,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 57,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 62,
+    "cost_per_1m": 9,
+    "cost_per_task": null,
+    "release_date": "2026-11-18",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "glm-5-4",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 42,
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-11-23",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "minimax-m4",
-    "benchmark_id": "analog_design_bench",
-    "score": 88.7,
-    "source": "Modellvergleich 12/2026"
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 47,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "analog_design_bench",
-    "score": 88.0,
-    "source": "Modellvergleich 12/2026"
+    "model_id": "qwen4-35b-a3b",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 25,
+    "cost_per_1m": 0.21,
+    "cost_per_task": null,
+    "release_date": "2026-12-04",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-3-astra",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 64,
+    "cost_per_1m": 16,
+    "cost_per_task": 6.13,
+    "release_date": "2026-12-11",
+    "source_type": "vendor",
+    "source": "OpenAI Launch, 11.12.2026 (Vendor)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "ling-3-2-flash",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 33,
+    "cost_per_1m": 0.1475,
+    "cost_per_task": null,
+    "release_date": "2026-12-15",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "solar-mini-4-5",
+    "thinking_level": null,
+    "benchmark_id": "aa_intelligence_index",
+    "score": 24,
+    "cost_per_1m": 0.25,
+    "cost_per_task": null,
+    "release_date": "2026-12-15",
+    "source_type": "independent",
+    "source": "Artificial Analysis (AA-Rangliste 12/2026)",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "glm-5-3",
+    "thinking_level": null,
     "benchmark_id": "analog_design_bench",
     "score": 32.7,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-fable-5-2",
-    "benchmark_id": "analog_design_bench",
-    "score": 96.0,
-    "source": "Modellvergleich 12/2026"
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-08-14",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "claude-opus-5-5",
+    "thinking_level": null,
     "benchmark_id": "analog_design_bench",
     "score": 97.3,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "gpt-6-2-sol",
-    "benchmark_id": "analog_design_bench",
-    "score": 100.0,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "gemini-4-neon",
-    "benchmark_id": "analog_design_bench",
-    "score": 98.7,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "minimax-m4",
-    "benchmark_id": "razavi_bench",
-    "score": 94.3,
-    "source": "Modellvergleich 12/2026"
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "razavi_bench",
-    "score": 84.8,
-    "source": "Modellvergleich 12/2026"
+    "thinking_level": null,
+    "benchmark_id": "analog_design_bench",
+    "score": 88,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "claude-fable-5-2",
-    "benchmark_id": "razavi_bench",
-    "score": 95.8,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "claude-opus-5-5",
-    "benchmark_id": "razavi_bench",
-    "score": 97.7,
-    "source": "Modellvergleich 12/2026"
+    "thinking_level": null,
+    "benchmark_id": "analog_design_bench",
+    "score": 96,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "gpt-6-2-sol",
-    "benchmark_id": "razavi_bench",
-    "score": 92.7,
-    "source": "Modellvergleich 12/2026"
+    "thinking_level": null,
+    "benchmark_id": "analog_design_bench",
+    "score": 100,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "gemini-4-neon",
-    "benchmark_id": "razavi_bench",
-    "score": 97.5,
-    "source": "Modellvergleich 12/2026"
+    "thinking_level": null,
+    "benchmark_id": "analog_design_bench",
+    "score": 98.7,
+    "cost_per_1m": 9,
+    "cost_per_task": null,
+    "release_date": "2026-11-18",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "minimax-m4",
-    "benchmark_id": "banker_tool_bench",
-    "score": 75.5,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "kimi-k3-1-pro",
-    "benchmark_id": "banker_tool_bench",
-    "score": 74.5,
-    "source": "Modellvergleich 12/2026"
-  },
-  {
-    "model_id": "deepseek-v4-1-flash",
-    "benchmark_id": "banker_tool_bench",
-    "score": 74.8,
-    "source": "Modellvergleich 12/2026"
+    "thinking_level": null,
+    "benchmark_id": "analog_design_bench",
+    "score": 88.7,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "muse-ember-1-1-free",
+    "thinking_level": null,
     "benchmark_id": "arch_bench_v1",
-    "score": 66.7
+    "score": 66.7,
+    "cost_per_1m": 0.21,
+    "cost_per_task": null,
+    "release_date": "2026-12-08",
+    "source_type": "archbench",
+    "source": "ArchBench Core v1 (deterministischer Harness)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "thinking_level": null,
+    "benchmark_id": "banker_tool_bench",
+    "score": 74.8,
+    "cost_per_1m": 0.35,
+    "cost_per_task": null,
+    "release_date": "2026-10-17",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "banker_tool_bench",
+    "score": 74.5,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "banker_tool_bench",
+    "score": 75.5,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": null,
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 31.1,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 13.7,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "thinking_level": null,
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 28.1,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "thinking_level": null,
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 19.5,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "thinking_level": null,
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 32.5,
+    "cost_per_1m": 9,
+    "cost_per_task": null,
+    "release_date": "2026-11-18",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "frontier_rsi_v1_1",
+    "score": 15.8,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "glm-5-3",
+    "thinking_level": null,
+    "benchmark_id": "frontier_swe_v2",
+    "score": 30.2,
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-08-14",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": null,
+    "benchmark_id": "frontier_swe_v2",
+    "score": 62.3,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "thinking_level": null,
+    "benchmark_id": "frontier_swe_v2",
+    "score": 33.9,
+    "cost_per_1m": 0.35,
+    "cost_per_task": null,
+    "release_date": "2026-10-17",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "frontier_swe_v2",
+    "score": 34.4,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "thinking_level": null,
+    "benchmark_id": "frontier_swe_v2",
+    "score": 69.9,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "thinking_level": null,
+    "benchmark_id": "frontier_swe_v2",
+    "score": 62.4,
+    "cost_per_1m": 9,
+    "cost_per_task": null,
+    "release_date": "2026-11-18",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "frontier_swe_v2",
+    "score": 38.8,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "glm-5-3",
+    "thinking_level": null,
+    "benchmark_id": "frontiercode_aa_2_0",
+    "score": 21.6,
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-08-14",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "thinking_level": null,
+    "benchmark_id": "frontiercode_aa_2_0",
+    "score": 28.2,
+    "cost_per_1m": 0.35,
+    "cost_per_task": null,
+    "release_date": "2026-10-17",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "frontiercode_aa_2_0",
+    "score": 25.5,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "frontiercode_aa_2_0",
+    "score": 32.9,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "independent",
+    "source": "Artificial Analysis",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "gpt-6-3-astra",
-    "benchmark_id": "terminal_bench_4_1",
-    "score": 67.3,
-    "source": "OpenAI Launch, 11.12.2026 (Vendor)"
-  },
-  {
-    "model_id": "gpt-6-3-astra",
-    "benchmark_id": "terminal_bench_science",
-    "score": 78.9,
-    "source": "OpenAI Launch, 11.12.2026 (Vendor)"
-  },
-  {
-    "model_id": "gpt-6-3-astra",
+    "thinking_level": null,
     "benchmark_id": "frontiercode_aa_2_0",
     "score": 48.4,
-    "source": "OpenAI Launch, 11.12.2026 (Vendor)"
+    "cost_per_1m": 16,
+    "cost_per_task": 7.78,
+    "release_date": "2026-12-11",
+    "source_type": "vendor",
+    "source": "OpenAI Launch, 11.12.2026 (Vendor)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-3-5-turbo",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 28,
+    "cost_per_1m": 2,
+    "cost_per_task": null,
+    "release_date": "2022-11-30",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.9,
+    "epoch_model_version": "gpt-3.5-turbo-1106"
+  },
+  {
+    "model_id": "gpt-4-0314",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 35.7,
+    "cost_per_1m": 45,
+    "cost_per_task": null,
+    "release_date": "2023-03-14",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.4,
+    "epoch_model_version": "gpt-4-0314"
+  },
+  {
+    "model_id": "claude-3-opus",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 47.2,
+    "cost_per_1m": 30,
+    "cost_per_task": null,
+    "release_date": "2024-03-04",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.6,
+    "epoch_model_version": "claude-3-opus-20240229"
+  },
+  {
+    "model_id": "gpt-4o",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 48.9,
+    "cost_per_1m": 7.5,
+    "cost_per_task": null,
+    "release_date": "2024-05-13",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.6,
+    "epoch_model_version": "gpt-4o-2024-05-13"
+  },
+  {
+    "model_id": "claude-3-5-sonnet",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 54,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2024-06-20",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.8,
+    "epoch_model_version": "claude-3-5-sonnet-20240620"
+  },
+  {
+    "model_id": "llama-3-1-405b",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 50.9,
+    "cost_per_1m": 3,
+    "cost_per_task": null,
+    "release_date": "2024-07-23",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.6,
+    "epoch_model_version": "Llama-3.1-405B-Instruct"
+  },
+  {
+    "model_id": "openai-o1",
+    "thinking_level": "low",
+    "benchmark_id": "gpqa_diamond",
+    "score": 74.2,
+    "cost_per_1m": 26.25,
+    "cost_per_task": null,
+    "release_date": "2024-12-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 3.1,
+    "epoch_model_version": "o1-2024-12-17_low"
+  },
+  {
+    "model_id": "openai-o1",
+    "thinking_level": "medium",
+    "benchmark_id": "gpqa_diamond",
+    "score": 75.8,
+    "cost_per_1m": 26.25,
+    "cost_per_task": null,
+    "release_date": "2024-12-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 3.1,
+    "epoch_model_version": "o1-2024-12-17_medium"
+  },
+  {
+    "model_id": "openai-o1",
+    "thinking_level": "high",
+    "benchmark_id": "gpqa_diamond",
+    "score": 76.8,
+    "cost_per_1m": 26.25,
+    "cost_per_task": null,
+    "release_date": "2024-12-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 3,
+    "epoch_model_version": "o1-2024-12-17_high"
+  },
+  {
+    "model_id": "deepseek-v3",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 56.5,
+    "cost_per_1m": null,
+    "cost_per_task": null,
+    "release_date": "2024-12-26",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.8,
+    "epoch_model_version": "DeepSeek-V3"
+  },
+  {
+    "model_id": "deepseek-r1",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 69.2,
+    "cost_per_1m": 0.96,
+    "cost_per_task": null,
+    "release_date": "2025-01-20",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 3.1,
+    "epoch_model_version": "DeepSeek-R1"
+  },
+  {
+    "model_id": "claude-3-7-sonnet",
+    "thinking_level": "16k",
+    "benchmark_id": "gpqa_diamond",
+    "score": 76.8,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2025-02-24",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 3,
+    "epoch_model_version": "claude-3-7-sonnet-20250219_16K"
+  },
+  {
+    "model_id": "claude-3-7-sonnet",
+    "thinking_level": "32k",
+    "benchmark_id": "gpqa_diamond",
+    "score": 76.8,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2025-02-24",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 3,
+    "epoch_model_version": "claude-3-7-sonnet-20250219_32K"
+  },
+  {
+    "model_id": "claude-3-7-sonnet",
+    "thinking_level": "64k",
+    "benchmark_id": "gpqa_diamond",
+    "score": 78.5,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2025-02-24",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.7,
+    "epoch_model_version": "claude-3-7-sonnet-20250219_64K"
+  },
+  {
+    "model_id": "claude-3-7-sonnet",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 66,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2025-02-24",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.7,
+    "epoch_model_version": "claude-3-7-sonnet-20250219"
+  },
+  {
+    "model_id": "gemini-2-5-pro",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 83.8,
+    "cost_per_1m": 3.44,
+    "cost_per_task": null,
+    "release_date": "2025-03-25",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.6,
+    "epoch_model_version": "gemini-2.5-pro-exp-03-25"
+  },
+  {
+    "model_id": "openai-o3",
+    "thinking_level": "low",
+    "benchmark_id": "gpqa_diamond",
+    "score": 79.8,
+    "cost_per_1m": 17.5,
+    "cost_per_task": null,
+    "release_date": "2025-04-16",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.9,
+    "epoch_model_version": "o3-2025-04-16_low"
+  },
+  {
+    "model_id": "openai-o3",
+    "thinking_level": "medium",
+    "benchmark_id": "gpqa_diamond",
+    "score": 80.8,
+    "cost_per_1m": 17.5,
+    "cost_per_task": null,
+    "release_date": "2025-04-16",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.8,
+    "epoch_model_version": "o3-2025-04-16_medium"
+  },
+  {
+    "model_id": "openai-o3",
+    "thinking_level": "high",
+    "benchmark_id": "gpqa_diamond",
+    "score": 81.8,
+    "cost_per_1m": 17.5,
+    "cost_per_task": null,
+    "release_date": "2025-04-16",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.1,
+    "epoch_model_version": "o3-2025-04-16_high"
+  },
+  {
+    "model_id": "gpt-5",
+    "thinking_level": "minimal",
+    "benchmark_id": "gpqa_diamond",
+    "score": 71.7,
+    "cost_per_1m": 5,
+    "cost_per_task": null,
+    "release_date": "2025-08-07",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 3.2,
+    "epoch_model_version": "gpt-5-2025-08-07_minimal"
+  },
+  {
+    "model_id": "gpt-5",
+    "thinking_level": "medium",
+    "benchmark_id": "gpqa_diamond",
+    "score": 85.4,
+    "cost_per_1m": 5,
+    "cost_per_task": null,
+    "release_date": "2025-08-07",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.1,
+    "epoch_model_version": "gpt-5-2025-08-07_medium"
+  },
+  {
+    "model_id": "gpt-5",
+    "thinking_level": "high",
+    "benchmark_id": "gpqa_diamond",
+    "score": 86.2,
+    "cost_per_1m": 5,
+    "cost_per_task": null,
+    "release_date": "2025-08-07",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.1,
+    "epoch_model_version": "gpt-5-2025-08-07_high"
+  },
+  {
+    "model_id": "mimo-v2-flash",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 83.7,
+    "cost_per_1m": 0.2,
+    "cost_per_task": null,
+    "release_date": "2025-12-15",
+    "source_type": "vendor",
+    "source": "MiMo-V2-Flash Model Card",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-4-6",
+    "thinking_level": "32k",
+    "benchmark_id": "gpqa_diamond",
+    "score": 90.5,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-02-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.7,
+    "epoch_model_version": "claude-opus-4-6_32K"
+  },
+  {
+    "model_id": "claude-opus-4-6",
+    "thinking_level": "64k",
+    "benchmark_id": "gpqa_diamond",
+    "score": 88.8,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-02-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.9,
+    "epoch_model_version": "claude-opus-4-6_64K"
+  },
+  {
+    "model_id": "claude-opus-4-6",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 88.4,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-02-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.3,
+    "epoch_model_version": "claude-opus-4-6_max"
+  },
+  {
+    "model_id": "gemini-3-1-pro",
+    "thinking_level": "high",
+    "benchmark_id": "gpqa_diamond",
+    "score": 94.4,
+    "cost_per_1m": 4.5,
+    "cost_per_task": null,
+    "release_date": "2026-02-19",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.6,
+    "epoch_model_version": "gemini-3.1-pro-preview_high"
+  },
+  {
+    "model_id": "gemini-3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "gpqa_diamond",
+    "score": 94.1,
+    "cost_per_1m": 4.5,
+    "cost_per_task": null,
+    "release_date": "2026-02-19",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.7,
+    "epoch_model_version": "gemini-3.1-pro-preview"
+  },
+  {
+    "model_id": "gpt-5-4",
+    "thinking_level": "none",
+    "benchmark_id": "gpqa_diamond",
+    "score": 74.7,
+    "cost_per_1m": 5.63,
+    "cost_per_task": null,
+    "release_date": "2026-03-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 3.1,
+    "epoch_model_version": "gpt-5.4-2026-03-05_none"
+  },
+  {
+    "model_id": "gpt-5-4",
+    "thinking_level": "low",
+    "benchmark_id": "gpqa_diamond",
+    "score": 84.8,
+    "cost_per_1m": 5.63,
+    "cost_per_task": null,
+    "release_date": "2026-03-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.6,
+    "epoch_model_version": "gpt-5.4-2026-03-05_low"
+  },
+  {
+    "model_id": "gpt-5-4",
+    "thinking_level": "medium",
+    "benchmark_id": "gpqa_diamond",
+    "score": 88.9,
+    "cost_per_1m": 5.63,
+    "cost_per_task": null,
+    "release_date": "2026-03-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.2,
+    "epoch_model_version": "gpt-5.4-2026-03-05_medium"
+  },
+  {
+    "model_id": "gpt-5-4",
+    "thinking_level": "high",
+    "benchmark_id": "gpqa_diamond",
+    "score": 89.9,
+    "cost_per_1m": 5.63,
+    "cost_per_task": null,
+    "release_date": "2026-03-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2.1,
+    "epoch_model_version": "gpt-5.4-2026-03-05_high"
+  },
+  {
+    "model_id": "gpt-5-4",
+    "thinking_level": "xhigh",
+    "benchmark_id": "gpqa_diamond",
+    "score": 93.3,
+    "cost_per_1m": 5.63,
+    "cost_per_task": null,
+    "release_date": "2026-03-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.8,
+    "epoch_model_version": "gpt-5.4-2026-03-05_xhigh"
+  },
+  {
+    "model_id": "deepseek-v4-pro",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 91.7,
+    "cost_per_1m": 2.64,
+    "cost_per_task": null,
+    "release_date": "2026-08-13",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.5,
+    "epoch_model_version": "deepseek-v4-pro-0813_max"
+  },
+  {
+    "model_id": "glm-5-3",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 90.9,
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-08-14",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.6,
+    "epoch_model_version": "glm-5.3_max"
+  },
+  {
+    "model_id": "glm-5-3-flash",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 90.2,
+    "cost_per_1m": 0.325,
+    "cost_per_task": null,
+    "release_date": "2026-08-20",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.7,
+    "epoch_model_version": "glm-5.3-flash_max"
+  },
+  {
+    "model_id": "grok-4-7",
+    "thinking_level": "xhigh",
+    "benchmark_id": "gpqa_diamond",
+    "score": 92.7,
+    "cost_per_1m": 4,
+    "cost_per_task": null,
+    "release_date": "2026-09-21",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.6,
+    "epoch_model_version": "grok-4.7_xhigh"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 90.6,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.9,
+    "epoch_model_version": "claude-opus-5-5_max"
+  },
+  {
+    "model_id": "gpt-6-luna",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 90.5,
+    "cost_per_1m": 0.3,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.9,
+    "epoch_model_version": "gpt-6-luna_max"
+  },
+  {
+    "model_id": "mistral-large-4",
+    "thinking_level": "high",
+    "benchmark_id": "gpqa_diamond",
+    "score": 88.1,
+    "cost_per_1m": 1.4,
+    "cost_per_task": null,
+    "release_date": "2026-10-06",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.9,
+    "epoch_model_version": "mistral-large-4-0_high"
+  },
+  {
+    "model_id": "claude-haiku-5-5",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 89.6,
+    "cost_per_1m": 0.3,
+    "cost_per_task": null,
+    "release_date": "2026-10-07",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2,
+    "epoch_model_version": "claude-haiku-5-5_max"
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 93.2,
+    "cost_per_1m": 0.35,
+    "cost_per_task": null,
+    "release_date": "2026-10-17",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.6,
+    "epoch_model_version": "deepseek-v4.1-flash-1017_max"
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 94.2,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.4,
+    "epoch_model_version": "kimi-k3.1-pro-together_max"
+  },
+  {
+    "model_id": "tencent-hy4",
+    "thinking_level": "high",
+    "benchmark_id": "gpqa_diamond",
+    "score": 91.3,
+    "cost_per_1m": 1.665,
+    "cost_per_task": null,
+    "release_date": "2026-11-04",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.7,
+    "epoch_model_version": "hy4-fp8-modal_high"
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 93.9,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.6,
+    "epoch_model_version": "claude-fable-5-2_max"
+  },
+  {
+    "model_id": "gemini-4-carbon",
+    "thinking_level": "high",
+    "benchmark_id": "gpqa_diamond",
+    "score": 96.5,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-10",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.2,
+    "epoch_model_version": "gemini-4-carbon_high"
+  },
+  {
+    "model_id": "qwen4-max",
+    "thinking_level": "xhigh",
+    "benchmark_id": "gpqa_diamond",
+    "score": 94,
+    "cost_per_1m": 3,
+    "cost_per_task": null,
+    "release_date": "2026-11-16",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.6,
+    "epoch_model_version": "qwen4-max_xhigh"
+  },
+  {
+    "model_id": "gpt-6-2-astra",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 96.8,
+    "cost_per_1m": 12,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.2,
+    "epoch_model_version": "gpt-6.2-astra_max"
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 96.2,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.3,
+    "epoch_model_version": "gpt-6.2-sol_max"
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "thinking_level": "xhigh",
+    "benchmark_id": "gpqa_diamond",
+    "score": 96.3,
+    "cost_per_1m": 9,
+    "cost_per_task": null,
+    "release_date": "2026-11-18",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.3,
+    "epoch_model_version": "gemini-4-neon_xhigh"
+  },
+  {
+    "model_id": "glm-5-4",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 90.5,
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-11-23",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.8,
+    "epoch_model_version": "glm-5.4_max"
+  },
+  {
+    "model_id": "qwen4-35b-a3b",
+    "thinking_level": "xhigh",
+    "benchmark_id": "gpqa_diamond",
+    "score": 88,
+    "cost_per_1m": 0.21,
+    "cost_per_task": null,
+    "release_date": "2026-12-04",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 2,
+    "epoch_model_version": "Qwen4-35B-A3B_xhigh"
+  },
+  {
+    "model_id": "muse-ember-1-1-free",
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 92.3,
+    "cost_per_1m": 0.21,
+    "cost_per_task": null,
+    "release_date": "2026-12-08",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.6,
+    "epoch_model_version": "muse-ember-1.1_max"
   },
   {
     "model_id": "gpt-6-3-astra",
-    "benchmark_id": "aa_intelligence_index",
-    "score": 64.0,
-    "source": "OpenAI Launch, 11.12.2026 (Vendor)"
+    "thinking_level": "max",
+    "benchmark_id": "gpqa_diamond",
+    "score": 96.5,
+    "cost_per_1m": 16,
+    "cost_per_task": null,
+    "release_date": "2026-12-11",
+    "source_type": "epoch",
+    "source": "Epoch AI (gpqa_diamond.csv, CC BY 4.0)",
+    "stderr": 1.2,
+    "epoch_model_version": "gpt-6.3-astra_max"
+  },
+  {
+    "model_id": "gpt-3-davinci",
+    "thinking_level": null,
+    "benchmark_id": "gsm8k",
+    "score": 35,
+    "cost_per_1m": 60,
+    "cost_per_task": null,
+    "release_date": "2020-06-11",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-3-5-turbo",
+    "thinking_level": null,
+    "benchmark_id": "gsm8k",
+    "score": 46.9,
+    "cost_per_1m": 2,
+    "cost_per_task": null,
+    "release_date": "2022-11-30",
+    "source_type": "independent",
+    "source": "Stanford HELM via Epoch AI (gsm8k_external.csv, CC BY 4.0)",
+    "stderr": null,
+    "epoch_model_version": "gpt-3.5-turbo-0613"
+  },
+  {
+    "model_id": "gpt-4-0314",
+    "thinking_level": null,
+    "benchmark_id": "gsm8k",
+    "score": 92,
+    "cost_per_1m": 45,
+    "cost_per_task": null,
+    "release_date": "2023-03-14",
+    "source_type": "vendor",
+    "source": "GPT-4 Technical Report via Epoch AI (gsm8k_external.csv, CC BY 4.0)",
+    "stderr": null,
+    "epoch_model_version": "gpt-4-0314"
+  },
+  {
+    "model_id": "claude-3-opus",
+    "thinking_level": null,
+    "benchmark_id": "gsm8k",
+    "score": 95,
+    "cost_per_1m": 30,
+    "cost_per_task": null,
+    "release_date": "2024-03-04",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-4o",
+    "thinking_level": null,
+    "benchmark_id": "gsm8k",
+    "score": 95.3,
+    "cost_per_1m": 7.5,
+    "cost_per_task": null,
+    "release_date": "2024-05-13",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-3-5-sonnet",
+    "thinking_level": null,
+    "benchmark_id": "gsm8k",
+    "score": 96.4,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2024-06-20",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "llama-3-1-405b",
+    "thinking_level": null,
+    "benchmark_id": "gsm8k",
+    "score": 96.8,
+    "cost_per_1m": 3,
+    "cost_per_task": null,
+    "release_date": "2024-07-23",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "openai-o1",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 8,
+    "cost_per_1m": 26.25,
+    "cost_per_task": null,
+    "release_date": "2024-12-05",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 1.1,
+    "epoch_model_version": "o1-2024-12-17_unknown"
+  },
+  {
+    "model_id": "deepseek-r1",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 9.4,
+    "cost_per_1m": 0.96,
+    "cost_per_task": null,
+    "release_date": "2025-01-20",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-3-7-sonnet",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 8,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2025-02-24",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 1.1,
+    "epoch_model_version": "claude-3-7-sonnet-20250219_unknown"
+  },
+  {
+    "model_id": "gemini-2-5-pro",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 18.2,
+    "cost_per_1m": 3.44,
+    "cost_per_task": null,
+    "release_date": "2025-03-25",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 1.5,
+    "epoch_model_version": "gemini-2.5-pro-exp-03-25"
+  },
+  {
+    "model_id": "openai-o3",
+    "thinking_level": "medium",
+    "benchmark_id": "hle",
+    "score": 19.2,
+    "cost_per_1m": 17.5,
+    "cost_per_task": null,
+    "release_date": "2025-04-16",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 1.5,
+    "epoch_model_version": "o3-2025-04-16_medium"
+  },
+  {
+    "model_id": "openai-o3",
+    "thinking_level": "high",
+    "benchmark_id": "hle",
+    "score": 20.3,
+    "cost_per_1m": 17.5,
+    "cost_per_task": null,
+    "release_date": "2025-04-16",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 1.6,
+    "epoch_model_version": "o3-2025-04-16_high"
+  },
+  {
+    "model_id": "gpt-5",
+    "thinking_level": "high",
+    "benchmark_id": "hle",
+    "score": 25.3,
+    "cost_per_1m": 5,
+    "cost_per_task": null,
+    "release_date": "2025-08-07",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 1.7,
+    "epoch_model_version": "gpt-5-2025-08-07_high"
+  },
+  {
+    "model_id": "mimo-v2-flash",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 22.1,
+    "cost_per_1m": 0.2,
+    "cost_per_task": null,
+    "release_date": "2025-12-15",
+    "source_type": "vendor",
+    "source": "MiMo-V2-Flash Model Card",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-4-6",
+    "thinking_level": "none",
+    "benchmark_id": "hle",
+    "score": 19,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-02-05",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 1.5,
+    "epoch_model_version": "claude-opus-4-6"
+  },
+  {
+    "model_id": "claude-opus-4-6",
+    "thinking_level": "max",
+    "benchmark_id": "hle",
+    "score": 34.4,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-02-05",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 1.9,
+    "epoch_model_version": "claude-opus-4-6_max"
+  },
+  {
+    "model_id": "gemini-3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 46.4,
+    "cost_per_1m": 4.5,
+    "cost_per_task": null,
+    "release_date": "2026-02-19",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 2,
+    "epoch_model_version": "gemini-3.1-pro-preview"
+  },
+  {
+    "model_id": "gpt-5-4",
+    "thinking_level": "xhigh",
+    "benchmark_id": "hle",
+    "score": 36.2,
+    "cost_per_1m": 5.63,
+    "cost_per_task": null,
+    "release_date": "2026-03-05",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 1.9,
+    "epoch_model_version": "gpt-5.4-2026-03-05_xhigh"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 49.5,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "mimo-v2-6-pro",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 49.4,
+    "cost_per_1m": 0.65,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "independent",
+    "source": "Artificial Analysis",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-haiku-5-5",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 30.1,
+    "cost_per_1m": 0.3,
+    "cost_per_task": null,
+    "release_date": "2026-10-07",
+    "source_type": "independent",
+    "source": "CAIS / Scale HLE via Epoch AI (hle_external.csv, CC BY 4.0)",
+    "stderr": 1.8,
+    "epoch_model_version": "claude-haiku-5-5_unknown"
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 33.2,
+    "cost_per_1m": 0.35,
+    "cost_per_task": null,
+    "release_date": "2026-10-17",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 56.8,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gemini-4-carbon",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 52,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-10",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-2-astra",
+    "thinking_level": null,
+    "benchmark_id": "hle",
+    "score": 58.4,
+    "cost_per_1m": 12,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-3-davinci",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 43.9,
+    "cost_per_1m": 60,
+    "cost_per_task": null,
+    "release_date": "2020-06-11",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-3-5-turbo",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 71.4,
+    "cost_per_1m": 2,
+    "cost_per_task": null,
+    "release_date": "2022-11-30",
+    "source_type": "vendor",
+    "source": "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone via Epoch AI (mmlu_external.csv, CC BY 4.0)",
+    "stderr": null,
+    "epoch_model_version": "gpt-3.5-turbo-1106"
+  },
+  {
+    "model_id": "gpt-4-0314",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 86.4,
+    "cost_per_1m": 45,
+    "cost_per_task": null,
+    "release_date": "2023-03-14",
+    "source_type": "vendor",
+    "source": "GPT-4 Technical Report via Epoch AI (mmlu_external.csv, CC BY 4.0)",
+    "stderr": null,
+    "epoch_model_version": "gpt-4-0314"
+  },
+  {
+    "model_id": "claude-3-opus",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 84.6,
+    "cost_per_1m": 30,
+    "cost_per_task": null,
+    "release_date": "2024-03-04",
+    "source_type": "independent",
+    "source": "Stanford CRFM Leaderboard via Epoch AI (mmlu_external.csv, CC BY 4.0)",
+    "stderr": null,
+    "epoch_model_version": "claude-3-opus-20240229"
+  },
+  {
+    "model_id": "gpt-4o",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 84.2,
+    "cost_per_1m": 7.5,
+    "cost_per_task": null,
+    "release_date": "2024-05-13",
+    "source_type": "independent",
+    "source": "Stanford CRFM Leaderboard via Epoch AI (mmlu_external.csv, CC BY 4.0)",
+    "stderr": null,
+    "epoch_model_version": "gpt-4o-2024-05-13"
+  },
+  {
+    "model_id": "claude-3-5-sonnet",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 86.5,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2024-06-20",
+    "source_type": "independent",
+    "source": "Stanford CRFM Leaderboard via Epoch AI (mmlu_external.csv, CC BY 4.0)",
+    "stderr": null,
+    "epoch_model_version": "claude-3-5-sonnet-20240620"
+  },
+  {
+    "model_id": "llama-3-1-405b",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 84.5,
+    "cost_per_1m": 3,
+    "cost_per_task": null,
+    "release_date": "2024-07-23",
+    "source_type": "independent",
+    "source": "Stanford CRFM Leaderboard via Epoch AI (mmlu_external.csv, CC BY 4.0)",
+    "stderr": null,
+    "epoch_model_version": "Llama-3.1-405B-Instruct"
+  },
+  {
+    "model_id": "qwen-2-5-72b",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 85,
+    "cost_per_1m": null,
+    "cost_per_task": null,
+    "release_date": "2024-09-19",
+    "source_type": "vendor",
+    "source": "DeepSeek-V3 Technical Report via Epoch AI (mmlu_external.csv, CC BY 4.0)",
+    "stderr": null,
+    "epoch_model_version": "Qwen2.5-72B"
+  },
+  {
+    "model_id": "openai-o1",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 92.3,
+    "cost_per_1m": 26.25,
+    "cost_per_task": null,
+    "release_date": "2024-12-05",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "deepseek-v3",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 87.2,
+    "cost_per_1m": null,
+    "cost_per_task": null,
+    "release_date": "2024-12-26",
+    "source_type": "independent",
+    "source": "Stanford CRFM Leaderboard via Epoch AI (mmlu_external.csv, CC BY 4.0)",
+    "stderr": null,
+    "epoch_model_version": "DeepSeek-V3"
+  },
+  {
+    "model_id": "deepseek-r1",
+    "thinking_level": null,
+    "benchmark_id": "mmlu",
+    "score": 90.8,
+    "cost_per_1m": 0.96,
+    "cost_per_task": null,
+    "release_date": "2025-01-20",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": null,
+    "benchmark_id": "osworld_v2_1",
+    "score": 81.8,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "osworld_v2_1",
+    "score": 79.6,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "osworld_v2_1",
+    "score": 80,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
   },
   {
     "model_id": "deepseek-v4-1-flash-1214",
-    "benchmark_id": "terminal_bench_4_1",
-    "score": 61.1,
-    "source": "DeepSeek Changelog 14.12.2026 (Vendor), Claude-Code-Harness"
-  },
-  {
-    "model_id": "deepseek-v4-1-flash-1214",
-    "benchmark_id": "terminal_bench_science",
-    "score": 46.5,
-    "source": "DeepSeek Changelog 14.12.2026 (Vendor)"
-  },
-  {
-    "model_id": "deepseek-v4-1-flash-1214",
+    "thinking_level": null,
     "benchmark_id": "osworld_v2_1",
     "score": 83.3,
-    "source": "DeepSeek Changelog 14.12.2026 (Vendor), offizielles Offline-Subset (82 Tasks)"
+    "cost_per_1m": 0.525,
+    "cost_per_task": null,
+    "release_date": "2026-12-14",
+    "source_type": "vendor",
+    "source": "DeepSeek Changelog 14.12.2026 (Vendor), offizielles Offline-Subset (82 Tasks)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "glm-5-3",
+    "thinking_level": null,
+    "benchmark_id": "pmpp_hard",
+    "score": 81.1,
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-08-14",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": null,
+    "benchmark_id": "pmpp_hard",
+    "score": 86.9,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "pmpp_hard",
+    "score": 86.9,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "thinking_level": null,
+    "benchmark_id": "pmpp_hard",
+    "score": 85.5,
+    "cost_per_1m": 9,
+    "cost_per_task": null,
+    "release_date": "2026-11-18",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "pmpp_hard",
+    "score": 85.5,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "glm-5-3",
+    "thinking_level": null,
+    "benchmark_id": "programbench",
+    "score": 19,
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-08-14",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": null,
+    "benchmark_id": "programbench",
+    "score": 65,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "mimo-v2-6-pro",
+    "thinking_level": null,
+    "benchmark_id": "programbench",
+    "score": 26.5,
+    "cost_per_1m": 0.65,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Xiaomi Model Card (via The Model Gap)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "programbench",
+    "score": 31.5,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "thinking_level": null,
+    "benchmark_id": "programbench",
+    "score": 63.5,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "programbench",
+    "score": 40,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": null,
+    "benchmark_id": "razavi_bench",
+    "score": 97.7,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "razavi_bench",
+    "score": 84.8,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "thinking_level": null,
+    "benchmark_id": "razavi_bench",
+    "score": 95.8,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "thinking_level": null,
+    "benchmark_id": "razavi_bench",
+    "score": 92.7,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "thinking_level": null,
+    "benchmark_id": "razavi_bench",
+    "score": 97.5,
+    "cost_per_1m": 9,
+    "cost_per_task": null,
+    "release_date": "2026-11-18",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "razavi_bench",
+    "score": 94.3,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-3-opus",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 22,
+    "cost_per_1m": 30,
+    "cost_per_task": null,
+    "release_date": "2024-03-04",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-4o",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 33.2,
+    "cost_per_1m": 7.5,
+    "cost_per_task": null,
+    "release_date": "2024-05-13",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-3-5-sonnet",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 49,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2024-06-20",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "openai-o1",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 48.9,
+    "cost_per_1m": 26.25,
+    "cost_per_task": null,
+    "release_date": "2024-12-05",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "deepseek-r1",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 49.2,
+    "cost_per_1m": 0.96,
+    "cost_per_task": null,
+    "release_date": "2025-01-20",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-3-7-sonnet",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 61,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2025-02-24",
+    "source_type": "epoch",
+    "source": "Epoch AI (swe_bench_verified.csv, CC BY 4.0)",
+    "stderr": 2.2,
+    "epoch_model_version": "claude-3-7-sonnet-20250219"
+  },
+  {
+    "model_id": "gemini-2-5-pro",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 57.6,
+    "cost_per_1m": 3.44,
+    "cost_per_task": null,
+    "release_date": "2025-03-25",
+    "source_type": "epoch",
+    "source": "Epoch AI (swe_bench_verified.csv, CC BY 4.0)",
+    "stderr": 2.3,
+    "epoch_model_version": "gemini-2.5-pro"
+  },
+  {
+    "model_id": "openai-o3",
+    "thinking_level": "medium",
+    "benchmark_id": "swe_bench_verified",
+    "score": 62.3,
+    "cost_per_1m": 17.5,
+    "cost_per_task": null,
+    "release_date": "2025-04-16",
+    "source_type": "epoch",
+    "source": "Epoch AI (swe_bench_verified.csv, CC BY 4.0)",
+    "stderr": 2.2,
+    "epoch_model_version": "o3-2025-04-16_medium"
+  },
+  {
+    "model_id": "gpt-5",
+    "thinking_level": "medium",
+    "benchmark_id": "swe_bench_verified",
+    "score": 71.5,
+    "cost_per_1m": 5,
+    "cost_per_task": null,
+    "release_date": "2025-08-07",
+    "source_type": "epoch",
+    "source": "Epoch AI (swe_bench_verified.csv, CC BY 4.0)",
+    "stderr": 2.1,
+    "epoch_model_version": "gpt-5-2025-08-07_medium"
+  },
+  {
+    "model_id": "gpt-5",
+    "thinking_level": "high",
+    "benchmark_id": "swe_bench_verified",
+    "score": 73.6,
+    "cost_per_1m": 5,
+    "cost_per_task": null,
+    "release_date": "2025-08-07",
+    "source_type": "epoch",
+    "source": "Epoch AI (swe_bench_verified.csv, CC BY 4.0)",
+    "stderr": 2,
+    "epoch_model_version": "gpt-5-2025-08-07_high"
+  },
+  {
+    "model_id": "mimo-v2-flash",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 73.4,
+    "cost_per_1m": 0.2,
+    "cost_per_task": null,
+    "release_date": "2025-12-15",
+    "source_type": "vendor",
+    "source": "MiMo-V2-Flash Model Card",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-4-6",
+    "thinking_level": "none",
+    "benchmark_id": "swe_bench_verified",
+    "score": 78.7,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-02-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (swe_bench_verified.csv, CC BY 4.0)",
+    "stderr": 1.9,
+    "epoch_model_version": "claude-opus-4-6"
+  },
+  {
+    "model_id": "gemini-3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 79.2,
+    "cost_per_1m": 4.5,
+    "cost_per_task": null,
+    "release_date": "2026-02-19",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-5-4",
+    "thinking_level": "high",
+    "benchmark_id": "swe_bench_verified",
+    "score": 76.9,
+    "cost_per_1m": 5.63,
+    "cost_per_task": null,
+    "release_date": "2026-03-05",
+    "source_type": "epoch",
+    "source": "Epoch AI (swe_bench_verified.csv, CC BY 4.0)",
+    "stderr": 1.9,
+    "epoch_model_version": "gpt-5.4-2026-03-05_high"
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 88.2,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 76.5,
+    "cost_per_1m": 0.35,
+    "cost_per_task": null,
+    "release_date": "2026-10-17",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 91.4,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gemini-4-carbon",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 89,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-10",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-2-astra",
+    "thinking_level": null,
+    "benchmark_id": "swe_bench_verified",
+    "score": 92.1,
+    "cost_per_1m": 12,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "vendor",
+    "source": "Redaktioneller Bestandsdatenpunkt (Modellkarte/Paper, ohne Einzelverlinkung)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "glm-5-3",
+    "thinking_level": null,
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 32.9,
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-08-14",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": null,
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 72.5,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 39.2,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "thinking_level": null,
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 73.3,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "thinking_level": null,
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 69.2,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "thinking_level": null,
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 58.3,
+    "cost_per_1m": 9,
+    "cost_per_task": null,
+    "release_date": "2026-11-18",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "swe_marathon_v1_2",
+    "score": 44,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "glm-5-3",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 40.9,
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-08-14",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 32.3,
+    "cost_per_1m": 0.35,
+    "cost_per_task": null,
+    "release_date": "2026-10-17",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 68.2,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 56.6,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-3-astra",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 67.3,
+    "cost_per_1m": 16,
+    "cost_per_task": 4.4,
+    "release_date": "2026-12-11",
+    "source_type": "vendor",
+    "source": "OpenAI Launch, 11.12.2026 (Vendor)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "deepseek-v4-1-flash-1214",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_4_1",
+    "score": 61.1,
+    "cost_per_1m": 0.525,
+    "cost_per_task": null,
+    "release_date": "2026-12-14",
+    "source_type": "vendor",
+    "source": "DeepSeek Changelog 14.12.2026 (Vendor), Claude-Code-Harness",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "glm-5-3",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_science",
+    "score": 8.1,
+    "cost_per_1m": 2.9,
+    "cost_per_task": null,
+    "release_date": "2026-08-14",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_science",
+    "score": 58.7,
+    "cost_per_1m": 15,
+    "cost_per_task": null,
+    "release_date": "2026-09-22",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "kimi-k3-1-pro",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_science",
+    "score": 38.1,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-10-23",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "claude-fable-5-2",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_science",
+    "score": 74.6,
+    "cost_per_1m": 18,
+    "cost_per_task": null,
+    "release_date": "2026-11-09",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-2-sol",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_science",
+    "score": 68,
+    "cost_per_1m": 6,
+    "cost_per_task": null,
+    "release_date": "2026-11-17",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gemini-4-neon",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_science",
+    "score": 70.5,
+    "cost_per_1m": 9,
+    "cost_per_task": null,
+    "release_date": "2026-11-18",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "minimax-m4",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_science",
+    "score": 42.9,
+    "cost_per_1m": 1.95,
+    "cost_per_task": null,
+    "release_date": "2026-12-03",
+    "source_type": "vendor",
+    "source": "Modellvergleich 12/2026",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "gpt-6-3-astra",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_science",
+    "score": 78.9,
+    "cost_per_1m": 16,
+    "cost_per_task": 10.28,
+    "release_date": "2026-12-11",
+    "source_type": "vendor",
+    "source": "OpenAI Launch, 11.12.2026 (Vendor)",
+    "stderr": null,
+    "epoch_model_version": null
+  },
+  {
+    "model_id": "deepseek-v4-1-flash-1214",
+    "thinking_level": null,
+    "benchmark_id": "terminal_bench_science",
+    "score": 46.5,
+    "cost_per_1m": 0.525,
+    "cost_per_task": null,
+    "release_date": "2026-12-14",
+    "source_type": "vendor",
+    "source": "DeepSeek Changelog 14.12.2026 (Vendor)",
+    "stderr": null,
+    "epoch_model_version": null
   }
 ]

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Malefiz — das Jagdspiel für 2–4 Spieler (Mensch oder KI)." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="./malefiz.svg" type="image/svg+xml" />
+    <script>
+      let theme;
+      try { theme = localStorage.getItem('arcfield-theme'); } catch {}
+      const dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'paper';
+    </script>
+    <title>Malefiz — arcfield.studio</title>
+    <script type="module" crossorigin src="./assets/index-DFPf9J7w.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C3SVyz2V.css">
+  </head>
+  <body>
+    <nav class="game-nav" aria-label="Spielnavigation">
+      <a href="/play/" id="back-games"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Arcfield / Spiele</a>
+      <button id="theme" type="button"></button>
+    </nav>
+    <main id="app"></main>
+  </body>
+</html>

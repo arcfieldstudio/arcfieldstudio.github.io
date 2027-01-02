@@ -501,12 +501,12 @@ a:hover {
 
 .hero-title {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   margin: 0 0 1.25rem;
   font-size: clamp(2.4rem, 5.2vw, 4.35rem);
-  font-weight: 500;
+  font-weight: 740;
   line-height: 1.04;
-  letter-spacing: -.015em;
+  letter-spacing: -.045em;
   color: var(--ink);
 }
 
@@ -723,8 +723,8 @@ a:hover {
   font-style: normal;
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
 }
 
 .stage-desc {
@@ -776,8 +776,8 @@ a:hover {
   font-style: normal;
   margin: 0;
   font-size: clamp(1.75rem, 3vw, 2.35rem);
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
   line-height: 1.1;
 }
 
@@ -867,8 +867,8 @@ a:hover {
   font-style: normal;
   margin: 0;
   font-size: clamp(1.25rem, 2vw, 1.6rem);
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
   line-height: 1.18;
 }
 
@@ -1142,8 +1142,8 @@ a:hover {
   font-style: normal;
   margin: 0;
   font-size: 1.08rem;
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
   line-height: 1.25;
 }
 
@@ -1291,8 +1291,8 @@ a:hover {
   font-style: normal;
   margin: 0 0 0.5rem;
   font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
 }
 
 .feature-card p {
@@ -1418,8 +1418,8 @@ a:hover {
   font-style: normal;
   margin: 0 0 1.25rem;
   font-size: 1.35rem;
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
 }
 
 .field {
@@ -1513,11 +1513,11 @@ a:hover {
 
 .legal-header h1 {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   margin: 0;
   font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 500;
-  letter-spacing: -.015em;
+  font-weight: 740;
+  letter-spacing: -.045em;
 }
 
 .legal-main {
@@ -1574,8 +1574,8 @@ a:hover {
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--line);
   font-size: 1.45rem;
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
 }
 
 .legal-doc h2:first-child { margin-top: 0; }
@@ -1585,8 +1585,8 @@ a:hover {
   font-style: normal;
   margin: 1.75rem 0 0.5rem;
   font-size: 1.08rem;
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
   color: var(--ink);
 }
 
@@ -1734,7 +1734,7 @@ body.page-ca { --accent: var(--world-ca); --accent-dark: #5C3D36; --accent-soft:
 body.page-ca .igt-chamfer-tag { border-color: rgba(110,75,67,.28); color: var(--world-ca); }
 .roadmap-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
 .roadmap-card { display:flex; flex-direction:column; align-items:flex-start; gap:.7rem; min-height:100%; padding:1.4rem; border:1px solid var(--line); border-radius:12px; background:var(--glass-strong); box-shadow:var(--shadow-xs); }
-.roadmap-card h3 { font-family: var(--font-subhead); font-style: normal; margin:0; font-size:1.08rem; font-weight:500; letter-spacing: -.01em; }
+.roadmap-card h3 { font-family: var(--font-subhead); font-style: normal; margin:0; font-size:1.08rem; font-weight: 650; letter-spacing: -.025em; }
 .roadmap-card p { margin:0 0 .25rem; color:var(--ink-2); font-size:.91rem; }
 .roadmap-index { color:var(--ink-3); font-size:.7rem; letter-spacing:.1em; }
 .roadmap-date { margin-top:auto; color:var(--accent-dark); font-size:1.35rem; }
@@ -1789,8 +1789,8 @@ body.page-ca .igt-chamfer-tag { border-color: rgba(110,75,67,.28); color: var(--
   font-style: normal;
   margin: 0;
   font-size: 1.22rem;
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
   line-height: 1.2;
 }
 .story-card p {
@@ -1832,8 +1832,8 @@ body.page-ca .igt-chamfer-tag { border-color: rgba(110,75,67,.28); color: var(--
   font-style: normal;
   margin: 0 0 0.4rem;
   font-size: 1.02rem;
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
 }
 .transparency-box p {
   margin: 0;
@@ -1870,8 +1870,8 @@ body.page-ca .igt-chamfer-tag { border-color: rgba(110,75,67,.28); color: var(--
   font-style: normal;
   margin: 0;
   font-size: 1.04rem;
-  font-weight: 500;
-  letter-spacing: -.01em;
+  font-weight: 650;
+  letter-spacing: -.025em;
 }
 .direction-card p {
   margin: 0;

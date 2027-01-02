@@ -4,27 +4,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-@font-face {
-  font-family: "Arcfield Display";
-  font-style: italic;
-  font-weight: 500;
-  src: url('/assets/fonts/cormorant-garamond-500-italic.woff2') format('woff2');
-  font-display: swap;
-}
-@font-face {
-  font-family: "Arcfield Display";
-  font-style: normal;
-  font-weight: 500;
-  src: url('/assets/fonts/cormorant-garamond-500-normal.woff2') format('woff2');
-  font-display: swap;
-}
-@font-face {
-  font-family: "Arcfield Display";
-  font-style: italic;
-  font-weight: 600;
-  src: url('/assets/fonts/cormorant-garamond-600-italic.woff2') format('woff2');
-  font-display: swap;
-}
 :root {
   --af-paper: #f7f7f4;
   --af-ink: #0f1722;
@@ -38,8 +17,8 @@
   --af-ease: cubic-bezier(.22, 1, .36, 1);
   --af-sans: Arcfield Inter, system-ui, sans-serif;
   --af-mono: ui-monospace, Consolas, monospace;
-  --font-display:"Arcfield Display",Georgia,"Times New Roman",serif;
-  --font-subhead: "Arcfield Display", Georgia, "Times New Roman", serif;
+  --font-display: var(--af-sans);
+  --font-subhead: var(--af-sans);
 }
 :root[data-arcfield-theme="dark"] {
   --af-paper: #181d21;
@@ -129,7 +108,7 @@ html:has(#app) #app .topbar { padding-inline: clamp(.65rem, 3vw, 2rem); backgrou
   html:has(#app) #app .topbar .tool-switcher-panel { position: fixed; top: calc(var(--af-header-height) + 56px); left: clamp(.65rem, 3vw, 2rem); right: clamp(.65rem, 3vw, 2rem); width: auto; max-height: calc(100dvh - var(--af-header-height) - 68px); overflow-y: auto; z-index: 40; }
 }
 /* Motion (Phase 2/3): ruhiger Page-Drift + Press/Open-Feeling, nur transform/opacity/color */
-@keyframes af-drift-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes af-drift-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes af-open-in { from { opacity: 0; transform: translateY(4px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes af-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 /* Drift nur auf dem Inhalt, nicht auf Header/Topbars: .af-wrap gibt es nur auf Home/Downloads/Play,
@@ -162,10 +141,11 @@ main.strip { animation: af-drift-in var(--af-dur-open) var(--af-ease) both; }
 .af-page ::selection { background: var(--af-active); color: var(--af-paper); }
 .af-page a { color: inherit; text-underline-offset: .2em; }
 .af-page button { font: inherit; }
-.af-wrap { width: min(calc(100% - 3rem), 75rem); margin-inline: auto; }
+:root { --af-feed-inset: max(24px, 50% - 600px); }
+.af-wrap { width: calc(100% - 2 * var(--af-feed-inset)); margin-inline: auto; }
 .af-page h1, .af-page h2, .af-page h3, .af-page p { margin: 0; }
 .af-intro { padding-block: clamp(2.2rem, 5vw, 4.5rem) 2rem; }
-.af-intro h1 { font-family: var(--font-display); font-style: italic; font-size: clamp(2.55rem, 6vw, 5rem); font-weight: 500; letter-spacing: -.015em; line-height: 1.06; }
+.af-intro h1 { font-family: var(--font-display); font-style: normal; font-size: clamp(2.55rem, 6vw, 5rem); font-weight: 740; letter-spacing: -.045em; line-height: 1.06; }
 .af-intro p { margin-top: .75rem; color: var(--af-muted); max-width: 65ch; }
 .af-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: .65rem 1rem; margin-top: 1.5rem; }
 .af-action {
@@ -183,7 +163,7 @@ main.strip { animation: af-drift-in var(--af-dur-open) var(--af-ease) both; }
 .af-actions [role="status"]:empty { display: none; }
 .af-section { border-top: 1px solid var(--af-line); padding-block: 1.1rem 2rem; }
 .af-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: .65rem 1rem; margin-bottom: 1.1rem; flex-wrap: wrap; }
-.af-section h2 { font-family: var(--font-subhead); font-style: normal; font-size: clamp(1.35rem, 2.4vw, 1.85rem); font-weight: 500; letter-spacing: -.01em; line-height: 1.15; }
+.af-section h2 { font-family: var(--font-subhead); font-style: normal; font-size: clamp(1.35rem, 2.4vw, 1.85rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.15; }
 .af-section .af-illustrated a { padding-block:10px; gap:14px; }
 .af-illustrated a > span:nth-child(2) { flex:1; }
 .af-illustrated small, .af-stories small { display:block; line-height:1.45; margin-top:3px; }
@@ -227,7 +207,7 @@ main.strip { animation: af-drift-in var(--af-dur-open) var(--af-ease) both; }
 .af-downloads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.35rem; }
 .af-downloads article { border-top: 1px solid var(--af-line); padding-top: .75rem; }
 .af-downloads img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: .7rem; }
-.af-downloads h2 { font-family: var(--font-subhead); font-style: normal; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; font-size: 1.25rem; }
+.af-downloads h2 { font-family: var(--font-subhead); font-style: normal; font-weight: 650; letter-spacing: -.025em; line-height: 1.15; font-size: 1.25rem; }
 .af-downloads p { margin-top: .25rem; }
 .af-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.2rem; padding-block: 1.1rem 2rem; border-top: 1px solid var(--af-line); color: var(--af-muted); font-size: .84rem; }
 .af-foot nav { display: flex; flex-wrap: wrap; gap: .65rem 1.1rem; }
@@ -247,7 +227,7 @@ main.strip { animation: af-drift-in var(--af-dur-open) var(--af-ease) both; }
   .af-controls { grid-row: 1; grid-column: 2; }
   .af-actions, .af-columns { grid-template-columns: 1fr; }
   .af-actions small { max-width: 13ch; }
-  .af-wrap { width: calc(100% - 2rem); }
+  :root { --af-feed-inset: 16px; }
   .af-tool-list { grid-template-columns: 1fr 1fr; gap: 0 .85rem; }
   .af-figures { grid-template-columns: 1fr 1fr; gap: .85rem; }
   .af-figures a:first-child { grid-column: 1 / -1; }
@@ -263,7 +243,7 @@ main.strip { animation: af-drift-in var(--af-dur-open) var(--af-ease) both; }
 .af-item-head { display: flex; align-items: center; gap: .75rem; margin-bottom: .35rem; }
 .af-item-head .af-thumb img { width: 40px; height: 40px; aspect-ratio: auto; }
 .af-downloads .af-item-head .af-thumb img { width: 48px; height: 48px; }
-.af-item h3 { font-family: var(--font-subhead); font-style: normal; font-size: 1.25rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; }
+.af-item h3 { font-family: var(--font-subhead); font-style: normal; font-size: 1.25rem; font-weight: 650; letter-spacing: -.025em; line-height: 1.15; }
 .af-item .af-item-desc { margin-top: .35rem; max-width: 65ch; }
 .af-item-media { margin: 0 0 .7rem; }
 .af-item-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0; background: var(--af-tint); }
@@ -294,7 +274,7 @@ body > .af-header {
   text-transform: none;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
-  padding-inline: clamp(10.4px, 3vw, 32px);
+  padding-inline: var(--af-feed-inset);
 }
 .af-header .af-nav { gap: clamp(8.8px,2vw,26.4px); }
 .af-header .af-brand { gap: 8.8px; }
@@ -302,6 +282,11 @@ body > .af-header {
 .af-header .af-theme-toggle { grid-column:3; }
 .af-header select.af-control { width:90px; }
 .af-header .af-control { letter-spacing:normal; text-transform:none; }
+@media (min-width:561px) and (max-width:640px) {
+  body > .af-header { gap: 4px; }
+  .af-header .af-nav { gap: 5px; }
+  .af-header .af-nav a { font-size: 13px; }
+}
 @media(max-width:560px){
   .af-header .af-nav { gap:4.8px; }
   .af-header .af-nav a { font-size:13.12px; }

@@ -12,12 +12,52 @@ const aa = 'aa_intelligence_index';
 const selected = (list,key,fallback) => list.includes(params.get(key)) ? params.get(key) : fallback;
 const releaseModelIds = ['gpt-6-3-astra','deepseek-v4-1-flash-1214'];
 let highlightedModel = releaseModelIds.includes(params.get('model')) ? params.get('model') : null;
-const vendorFields = ['source_type','source_kind','provenance','status','origin','reported_by'];
-function isVendorReported(entry, model) {
-  const values = [...vendorFields.flatMap(key => [entry?.[key], model?.[key]]),
-    entry?.source, model?.source,
-    entry?.vendor_reported, entry?.is_vendor_reported, model?.vendor_reported, model?.is_vendor_reported];
-  return values.some(value => value === true || (typeof value === 'string' && /(vendor|hersteller|manufacturer)/i.test(value)));
+const sourceLabels = {
+  independent:t('Unabhängig','Independent'), epoch:'Epoch AI', vendor:'Vendor', archbench:'ArchBench'
+};
+const sourceChoices=[['all',t('Alle','All')],['independent',t('Unabhängig / Epoch','Independent / Epoch')],['vendor','Vendor'],['archbench','ArchBench']];
+const levelName = level => level ?? t('k. A.','N/A');
+const pilot='Pilot (n=1, Self-Judge)';
+function benchmarkName(b) {
+  if(b.status==='deprecated') return b.name+' · '+t('abgekündigt','deprecated');
+  return b.id==='arch_bench_v1' ? b.name+' · '+pilot : b.name;
+}
+function prices(p) {
+  const m=p.m;
+  const fields=[
+    [t('Mischpreis','Blended'),p.cost_per_1m??m.cost_per_1m],
+    ['Input',m.cost_input_per_1m],['Output',m.cost_output_per_1m]
+  ].filter(([,v])=>Number.isFinite(v)).map(([key,v])=>key+' $'+fmt(v));
+  const parts=fields.length?[fields.join(' · ')+t(' je 1 Mio. Tokens',' per 1M tokens')]:[];
+  if(Number.isFinite(p.cost_per_task)) parts.push('$'+fmt(p.cost_per_task)+t(' pro Aufgabe',' per task'));
+  return parts.join(' · ');
+}
+function trajectories(data) {
+  const order=[null,'none','minimal','low','medium','high','xhigh','16k','32k','64k','max'];
+  const groups=new Map();
+  for(const p of data) {
+    const key=p.m.id+'/'+p.id;
+    if(!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(p);
+  }
+  return [...groups.values()].filter(g=>g.length>1).map(g=>g.sort((a,b)=>order.indexOf(a.thinking_level)-order.indexOf(b.thinking_level)));
+}
+function progression(g) {
+  const first=g[0], delta=g.at(-1).value-first.value;
+  return `<article class="progression"><div class="row"><h3>${esc(first.m.name)}</h3><b>${delta>0?'+':''}${fmt(delta)} pp</b></div>
+    <small>${esc(first.label)} · ${[...new Set(g.map(p=>sourceLabels[p.source_type]))].join(' / ')}</small>
+    <ol>${g.map(p=>`<li><small>${levelName(p.thinking_level)}</small><strong>${fmt(p.value)} %</strong></li>`).join('')}</ol></article>`;
+}
+function modelRow(m,items) {
+  const n=Math.max(0,...trajectories(items).map(g=>g.length));
+  return `<details class="model-entry" data-model-id="${esc(m.id)}"><summary>${esc(m.name)}
+    ${n?`<span class="tag">${n} ${t('Stufen','levels')}</span>`:''}
+    <small>${items.length} ${t('Messwerte','scores')}</small></summary>
+    <p>${esc(prices({m}))}</p>
+    ${items.map(p=>`<div class="measurement"><div>${esc(p.label)} · <b>${fmt(p.value)}${p.unit}</b>
+    ${p.thinking_level==null?'':`<span class="tag">${esc(p.thinking_level)}</span>`}
+    ${p.cost_per_task==null?'':` · $${fmt(p.cost_per_task)} ${t('pro Aufgabe','per task')}`}</div>
+    <small><span class="tag">${sourceLabels[p.source_type]}</span> ${esc(p.source)}</small></div>`).join('')}</details>`;
 }
 const vendorBadge = () => ` <span class="vendor-badge" title="${esc(t('Herstellerangabe, unabhängige Prüfung ausstehend','Vendor-reported, independent verification pending'))}" aria-label="${esc(t('Herstellerangabe, unabhängige Prüfung ausstehend','Vendor-reported, independent verification pending'))}">Vendor</span>`;
 const tip = document.createElement('div');
@@ -91,7 +131,7 @@ function plot(points, label, {main=false, log=false, ticks=[0,50,100], median=fa
     }
   }
   for(const p of points) {
-    const description=`${p.m.name} · ${p.m.org}\n${p.m.release_date.slice(0,7)} · ${p.label || label} · ${fmt(p.value)}${p.unit||''}${p.source ? '\n'+p.source : ''}${p.vendor ? '\nVendor · '+t('Herstellerangabe, unabhängige Prüfung ausstehend','Vendor-reported, independent verification pending') : ''}`;
+    const description=`${p.m.name} · ${p.m.org}\n${p.m.release_date.slice(0,7)} · ${p.label || label} · ${fmt(p.value)}${p.unit||''}${p.source_type?'\n'+sourceLabels[p.source_type]+' · '+t('Denkstufe','Effort')+' '+levelName(p.thinking_level)+'\n'+p.source:''}${prices(p)?'\n'+prices(p):''}`;
     body+=dot(x(p.m.release_date),y(p.value),main?4.8:median?2.8:4,p.m.open_weights?'var(--orange)':'var(--signal)',description,p.m.id);
   }
   if(median) for(const yr of years) {
@@ -108,15 +148,17 @@ function table(head, rows, label) {
 }
 
 async function start() {
-  const [rawModels,benchmarks,rawScores,museum] = await Promise.all(['models','benchmarks','scores','museum'].map(async name=>{
+  const [rawModels,benchmarks,rawScores,museum,meta] = await Promise.all(['models','benchmarks','scores','museum','meta'].map(async name=>{
     const response=await fetch('data/'+name+'.json');
     if(!response.ok) throw new Error(name);
     return response.json();
   }));
-  const models=rawModels.filter(m=>m.release_date<='2026-12-15');
+  const {counts,snapshot_date:stamp,sources:{epoch}}=meta;
+  const models=rawModels.filter(m=>m.release_date<=stamp);
   models.sort((a,b)=>a.release_date.localeCompare(b.release_date));
   const byModel=new Map(models.map(m=>[m.id,m]));
   const scores=rawScores.filter(s=>byModel.has(s.model_id));
+  if(meta.schema_version!=='2.0'||models.length!==counts.models||scores.length!==counts.scores||benchmarks.length!==counts.benchmarks) throw Error('Atlas snapshot mismatch');
   const isCodex=e=>e.model_id==='codex-session';
   const caption=e=>isCodex(e)?'Codex':String(e.year);
   const byBenchmark=new Map(benchmarks.map(b=>[b.id,b]));
@@ -128,6 +170,7 @@ async function start() {
   const filters=[['all',t('Alle','All')],['open','Open weights'],['frontier',t('Beste je Anbieter','Best per provider')]];
   const modes=[['bench','Benchmarks'],['unified','Unified Index'],['metr','METR']];
   const state={
+    source:selected(sourceChoices.map(c=>c[0]),'source','all'),
     filter:selected(filters.map(c=>c[0]),'filter','all'),
     provider:selected(providers,'provider','all'),
     metric:selected(modes.map(c=>c[0]),'metric','bench'),
@@ -202,23 +245,25 @@ async function start() {
       || null;
   }
   function render() {
-    const filtered=models.filter(m=>(state.provider==='all'||state.provider===m.org)
+    const matches=scores.filter(s=>state.source==='all'||s.source_type===state.source||(state.source==='independent'&&s.source_type==='epoch'));
+    const available=new Set(matches.map(s=>s.model_id));
+    const filtered=models.filter(m=>available.has(m.id)&&(state.provider==='all'||state.provider===m.org)
       && (state.filter==='all'||(state.filter==='open'?m.open_weights:best.get(m.org)===m)));
     const ids=new Set(filtered.map(m=>m.id));
-    const data=scores.filter(s=>ids.has(s.model_id)).map(s=>({
-      m:byModel.get(s.model_id), value:s.score, id:s.benchmark_id, label:byBenchmark.get(s.benchmark_id).name,
-      unit:s.benchmark_id===aa?'':' %', source:s.source||noSource, vendor:isVendorReported(s,byModel.get(s.model_id)),
+    const data=matches.filter(s=>ids.has(s.model_id)).map(s=>({
+      ...s, m:byModel.get(s.model_id), value:s.score, id:s.benchmark_id, label:benchmarkName(byBenchmark.get(s.benchmark_id)),
+      unit:s.benchmark_id===aa?'':' %', source:s.source||noSource,
     }));
-    const modelsWith=(key,unit='')=>filtered.filter(m=>Number.isFinite(m[key])).map(m=>({m,value:m[key],unit,vendor:isVendorReported(m,m)}));
+    const modelsWith=(key,unit='')=>filtered.filter(m=>Number.isFinite(m[key])).map(m=>({m,value:m[key],unit}));
     const index=modelsWith('unified_index');
-    const costs=modelsWith('price_per_1m_tokens_usd',' USD').filter(p=>p.value>0);
+    const costs=modelsWith('cost_per_1m',' USD').filter(p=>p.value>0);
     const high=points=>points.reduce((a,b)=>!a||b.value>a.value?b:a,null);
     const record=high(index);
     const top=b=>high(data.filter(p=>p.id===b.id));
     const arch=top(byBenchmark.get('arch_bench_v1'));
     const bars=benchmarks.filter(b=>b.saturation_threshold!=null&&b.id!=='arch_bench_v1').map(b=>{
       const winner=top(b);
-      return `<div class="satbar-row${winner?.m.id===highlightedModel ? ' is-highlighted' : ''}"${winner ? ` data-model-id="${esc(winner.m.id)}"` : ''} title="${esc(b.name)} · ${esc(winner?.m.name)} · ${b.saturation_threshold} %"><span>${b.name.startsWith('Humanity')?'HLE':esc(b.name.split(' ')[0])}</span>
+      return `<div class="satbar-row${winner?.m.id===highlightedModel ? ' is-highlighted' : ''}"${winner ? ` data-model-id="${esc(winner.m.id)}"` : ''} title="${esc(benchmarkName(b))} · ${esc(winner?.m.name)} · ${b.saturation_threshold} %"><span>${b.name.startsWith('Humanity')?'HLE':esc(b.name.split(' ')[0])}</span>
       <div class="track"><i style="width:${winner?.value??0}%"></i><span style="left:${b.saturation_threshold}%"></span></div><b>${fmt(winner?.value)}</b></div>`;
     }).join('');
     const rows=benchmarks.map(b=>{
@@ -229,7 +274,7 @@ async function start() {
         const classes=[hit?'reached':'',peak?.m.id===highlightedModel?'is-highlighted':''].filter(Boolean).join(' ');
         return `<td${classes ? ` class="${classes}"` : ''}${peak ? ` data-model-id="${esc(peak.m.id)}"` : ''} title="${esc(peak?.m.name)}">${fmt(peak?.value)}${hit?' ✓':''}</td>`;
       });
-      return `<tr><th scope="row">${esc(b.name)}</th><td>${fmt(b.saturation_threshold)}</td>${cells.join('')}</tr>`;
+      return `<tr><th scope="row">${esc(benchmarkName(b))}</th><td>${fmt(b.saturation_threshold)}</td>${cells.join('')}</tr>`;
     });
     const entries=museum[0].entries;
     const mini=[entries[0],entries[1],entries.at(-3),entries.at(-1)].map(e=>`<figure><div aria-hidden="true">${e.content}</div><figcaption>${e.year}${isCodex(e)?' · Codex':''}</figcaption></figure>`).join('');
@@ -239,19 +284,31 @@ async function start() {
     const indexTicks=[60,90,120,150,180];
     const details=isBench?panels.map(b=>{
       const points=data.filter(p=>p.id===b.id);
-      return `<article class="panel"><div class="row"><h3>${esc(b.name)}</h3><small>${b.id===aa?t('Punkte','Points'):'%'} · n = ${points.length}</small></div>
+      return `<article class="panel"><div class="row"><h3>${esc(benchmarkName(b))}</h3><small>${b.id===aa?t('Punkte','Points'):'%'} · n = ${points.length}</small></div>
         ${!points.length && b.id==='arch_bench_v1'&&!scores.some(s=>s.benchmark_id===b.id)?`<p>${noArch}</p>`:plot(points,b.name,{threshold:b.saturation_threshold})}</article>`;
     }).join(''):`<article class="panel wide"><h3>${isMetr?t('METR · Minuten, logarithmisch','METR · minutes, log scale'):'Unified Index'}</h3>
       ${plot(isMetr?modelsWith('metr_horizon_minutes',' min'):index,isMetr?'METR':'Unified Index',{wide:true,log:isMetr,ticks:isMetr?[0.1,1,10,100,1000]:indexTicks})}</article>`;
-    const sourceRows=data.filter(p=>!isBench||state.benchmark==='all'||state.benchmark===p.id).map(p=>
-      `<tr${p.m.id===highlightedModel ? ' class="is-highlighted"' : ''} data-model-id="${esc(p.m.id)}"><th scope="row">${esc(p.m.name)}</th><td>${esc(p.label)}</td><td>${fmt(p.value)}${p.unit}</td><td>${esc(p.source)}${p.vendor ? vendorBadge() : ''}</td></tr>`);
-    root.innerHTML=`<div class="row"><h1>AI Progress Atlas <span>2020–2026</span></h1>
-      <nav><a href="#releases">${t('Releases','Releases')}</a><a href="#staffelstab">Benchmarks</a><a href="#saettigung">${matrix}</a><a href="#museum">Museum</a><a href="#method">${sources}</a></nav></div>
+    const visible=data.filter(p=>!isBench||state.benchmark==='all'||state.benchmark===p.id);
+    const sourceRows=filtered.map(m=>[m,visible.filter(p=>p.m===m)]).filter(([,items])=>items.length).map(([m,items])=>modelRow(m,items));
+    const paths=trajectories(data);
+    const levelCount=new Set(paths.map(g=>g[0].m.id)).size;
+    const wasOpen=root.querySelector('#levels')?.open ?? true;
+    const sourcesOpen=root.querySelector('#score-sources')?.open;
+    const unknown=counts.by_thinking_level.unspecified;
+    root.innerHTML=`<div class="row"><h1>AI Progress Atlas <span>2020–${stamp.slice(0,4)}</span></h1>
+      <nav>${state.source==="all"&&state.filter==="all"&&state.provider==="all"?`<a href="#releases">${t('Releases','Releases')}</a>`:''}<a href="#staffelstab">Benchmarks</a><a href="#saettigung">${matrix}</a><a href="#museum">Museum</a><a href="#method">${sources}</a></nav></div>
+      <div class="snapshot"><strong>${counts.models} ${t('Modelle','models')} · ${counts.benchmarks} Benchmarks · ${counts.scores} ${t('Messwerte','scores')}</strong>
+      <span>${counts.thinking_variants} ${t('Denkstufen-Varianten','effort variants')} · ${stamp}</span></div>
       <div class="row filters">${group('filter',filters,state.filter,t('Modelle','Models'))}
       <select data-key="provider" aria-label="${t('Anbieter','Provider')}">${options([['all',t('Alle Anbieter','All providers')],...providers.map(s=>[s,s])],state.provider)}</select>
+      <div class="source-filter"><small>${t('Quelle','Source')}</small>${group('source',sourceChoices,state.source,t('Quellentyp','Source type'))}</div>
       <output>${filtered.length} / ${models.length} ${t('Modelle','models')} · ${data.length} ${t('Messwerte','scores')}</output>
       <button data-key="reset">${t('Zurücksetzen','Reset')}</button></div>
-      ${releasePanel()}
+      <details id="levels" ${wasOpen?'open':''}><summary>${t('Denkstufen-Verläufe','Reasoning levels')} <small>${levelCount} ${t('Modelle','models')} · ${paths.length} ${t('Verläufe','series')}</small></summary>
+        <p>${t('Differenz zwischen erstem und letztem Wert in Prozentpunkten. „k. A.“ bedeutet fehlende Angabe, „none“ ist eine gemessene Einstellung. Tokenbudgets und benannte Stufen sind verschiedene Einstellungen.','Change from first to last in percentage points. N/A means unreported, none is an explicit setting. Token budgets and named levels are distinct settings.')}</p>
+        <p>${t('Gesamtdaten','Full dataset')} · ${counts.scores-unknown} ${t('mit Stufe','specified')} · ${unknown} ${t('ohne Angabe','unspecified')}</p>
+        <div class="series-grid">${paths.map(progression).join('')||missing}</div></details>
+      ${state.source==='all'&&state.filter==='all'&&state.provider==='all'?releasePanel():''}
       <div class="dashboard">
         <article class="panel primary"><div><div class="row"><h2>Unified Index</h2><small>${index.length} / ${filtered.length} ${t('mit Index','indexed')}</small></div>
         <p>${t('Projekteigene Skala. Jeder Punkt steht für ein Modell, die Linie für den bisherigen Höchstwert.','Project-specific scale. Each dot represents a model. The line tracks the highest score so far.')}</p></div>
@@ -266,22 +323,22 @@ async function start() {
         <p>${t('Drei Rekonstruktionen und eine neue Codex-Antwort.','Three reconstructions and a new Codex response.')}</p></article>
         <article class="panel" style="grid-area:sat"><h3><a href="#saettigung">${t('Bestwerte in %','Best scores in %')}</a></h3>${bars}
         <p>${t('Strich = Sättigungsschwelle','Marker = saturation threshold')}</p>
-        <div class="arch"><strong>ArchBench Core v1</strong><p>${arch?fmt(arch.value)+' % · '+esc(arch.m.name):scores.some(s=>s.benchmark_id==='arch_bench_v1')?missing:noArch}</p></div></article>
+        <div class="arch"><strong>ArchBench Core v1</strong><p>${pilot}</p><p>${arch?fmt(arch.value)+' % · '+esc(arch.m.name):scores.some(s=>s.benchmark_id==='arch_bench_v1')?missing:noArch}</p></div></article>
       </div>
       <section class="block" id="staffelstab"><div class="row"><h2>${t('Modelle im Vergleich','Compare models')}</h2>${group('metric',modes,state.metric,t('Messgröße','Metric'))}</div>
       <p>${t('Die Zeitachse zeigt die Veröffentlichung des Modells. Tests können später erfolgt sein.','The timeline shows model release dates. Tests may have been run later.')}</p>
-      ${isBench?`<select aria-label="Benchmark" data-key="benchmark">${options([['all',t('Alle Benchmarks','All benchmarks')],...benchmarks.map(b=>[b.id,b.name])],state.benchmark)}</select>`:''}
+      ${isBench?`<select aria-label="Benchmark" data-key="benchmark">${options([['all',t('Alle Benchmarks','All benchmarks')],...benchmarks.map(b=>[b.id,benchmarkName(b)])],state.benchmark)}</select>`:''}
       <div class="details" id="relay-chart">${details}</div>
-      <details id="score-sources"><summary>${t('Messwerte und Einzelquellen','Scores and individual sources')} (${sourceRows.length})</summary>${table([t('Modell','Model'),'Benchmark',t('Wert','Score'),t('Quelle','Source')],sourceRows,sources)}</details></section>
+      <details id="score-sources" ${sourcesOpen?'open':''}><summary>${t('Messwerte und Einzelquellen','Scores and individual sources')} · ${sourceRows.length} ${t('Modelle','models')} · ${visible.length} ${t('Messwerte','scores')}</summary>${sourceRows.join('')||missing}</details></section>
       <section class="block" id="saettigung"><h2>${matrix}</h2><p>${t('Bestwert aller bis zum jeweiligen Jahr veröffentlichten Modelle der Auswahl. Ein Haken markiert die erreichte Schwelle. Ein Strich steht für fehlende Daten.','Best result among selected models released by each year. A check marks a reached threshold. A dash means no data.')}</p>
       ${table(['Benchmark',t('Schwelle','Threshold'),...years],rows,matrix)}</section>
       <section class="block" id="museum"><h2>Output Museum</h2><p>${t('Vergleiche die historischen Rekonstruktionen mit Antworten aus dieser Codex-Sitzung. Codex läuft hier auf GPT-6. Die genaue Variante ist unbekannt, daher gibt es keinen eigenen Rang. Der Modellfilter gilt hier nicht.','Compare historical reconstructions with responses from this Codex session. Codex runs on GPT-6 here. The exact variant is unknown, so it has no separate ranking. Model filters do not apply. Original prompts, outputs and notes are in German.')}</p><div id="museum-viewer"></div></section>
       <section class="block methods" id="method"><h2>${sources}</h2>
-      <p>${rawModels.length-models.length} ${t('Modelle sind später als der Stichtag datiert. Sie bleiben im Rohdaten-Download und sind aus den Grafiken ausgeschlossen.','models are dated after the cutoff. They remain in the raw downloads and are excluded from the charts.')}</p>
-      <p>${t('Stand 15. Dezember 2026. Dieser kuratierte Datensatz kombiniert Herstellerangaben und Messungen von Artificial Analysis. Testbedingungen und Preisgewichtungen unterscheiden sich. Einige Daten sind nur auf den Monat genau.','Snapshot dated 15 December 2026. This curated dataset combines vendor reports and Artificial Analysis measurements. Test setups and price weightings vary. Some dates are precise only to the month.')}</p>
+      <p>${t('Stand','Snapshot')} ${stamp} · ${t('Herstellerangaben, Artificial Analysis, Epoch AI und ArchBench. Die Quelle filtert Messwerte und die zugehörigen Modelle. Preise, Unified Index und METR sind Modellangaben.','Vendor reports, Artificial Analysis, Epoch AI and ArchBench. Source filters select scores and their models. Prices, Unified Index and METR are model attributes.')}</p>
+      <p class="credit"><a href="${epoch.url}">${esc(epoch.name)}</a> · <a href="${epoch.license_url}">${epoch.license}</a> · ${epoch.accessed}<br>GPQA Diamond, SWE-bench Verified, HLE, MMLU, GSM8K · ${t('Redaktionell ausgewählt und normalisiert.','Editorially selected and normalized.')}</p>
       <p>${t('Der Unified Index ist eine projektspezifische Skala mit Claude 3.5 Sonnet bei 130 und GPT-5 bei 150. „Beste je Anbieter“ wählt je Anbieter den höchsten vorhandenen Index. Der AA Intelligence Index zählt in Punkten.','The project’s Unified Index anchors Claude 3.5 Sonnet at 130 and GPT-5 at 150. “Best per provider” selects the highest recorded index per provider. The AA Intelligence Index uses points.')}</p>
       <p>${t('Die Modellbeispiele und Werte sind redaktionell zusammengestellt.','Examples and values are editorially curated.')} ${scores.filter(s=>!s.source).length} ${t('von','of')} ${scores.length} ${t('Werten fehlt eine Einzelquelle.','scores lack an individual source.')}</p>
-      <nav>${['models','scores','benchmarks','museum'].map(k=>`<a href="data/${k}.json" download>${k}.json</a>`).join('')}</nav></section>
+      <nav>${['meta','models','scores','benchmarks','museum'].map(k=>`<a href="data/${k}.json" download>${k}.json</a>`).join('')}</nav></section>
       <footer><nav><a href="${en?'/journal/index-en.html':'/journal/'}">Factual Horizons</a><a href="/privacy.html">${t('Datenschutz','Privacy')}</a><a href="${en?'/impressum-en.html':'/impressum.html'}">${t('Impressum','Legal notice')}</a></nav></footer>`;
     for(const id of ['staffelstab','museum']) {
       const title=root.querySelector('#'+id+' h2');
@@ -300,7 +357,7 @@ async function start() {
   }
   function update(key,value) {
     if(key==='position') position=Number(value);
-    else if(key==='reset') Object.assign(state,{provider:'all',filter:'all',metric:'bench',benchmark:'all'});
+    else if(key==='reset') Object.assign(state,{source:'all',provider:'all',filter:'all',metric:'bench',benchmark:'all'});
     else state[key]=value;
     if(key==='prompt') position=null;
     syncSelection();
@@ -325,7 +382,7 @@ async function start() {
       const modelId=release.dataset.releaseModel;
       if(!releaseModelIds.includes(modelId)) return;
       highlightedModel=highlightedModel===modelId ? null : modelId;
-      if(highlightedModel) Object.assign(state,{provider:'all',filter:'all',metric:'bench',benchmark:'all'});
+      if(highlightedModel) Object.assign(state,{source:'all',provider:'all',filter:'all',metric:'bench',benchmark:'all'});
       syncSelection();
       render();
       root.querySelector(`[data-release-model="${modelId}"]`)?.focus({preventScroll:true});
@@ -335,7 +392,7 @@ async function start() {
         const details=root.querySelector('#score-sources');
         if(details) {
           details.open=true;
-          target=root.querySelector(`#score-sources tr[data-model-id="${highlightedModel}"]`);
+          target=root.querySelector(`#score-sources details[data-model-id="${highlightedModel}"]`);
         }
       }
       target?.scrollIntoView({block:'center'});

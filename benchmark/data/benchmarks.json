@@ -4,10 +4,13 @@
     "name": "GSM8K",
     "domain": "School Math",
     "introduced": "2021-10",
-    "human_baseline": 92.0,
-    "saturation_threshold": 95.0,
+    "human_baseline": 92,
+    "saturation_threshold": 95,
     "saturated_date": "2024-06",
-    "color": "#64748b"
+    "color": "#64748b",
+    "unit": "%",
+    "status": "saturated",
+    "epoch_source_file": "gsm8k_external.csv"
   },
   {
     "id": "mmlu",
@@ -15,9 +18,12 @@
     "domain": "World Knowledge",
     "introduced": "2020-09",
     "human_baseline": 89.8,
-    "saturation_threshold": 90.0,
+    "saturation_threshold": 90,
     "saturated_date": "2024-12",
-    "color": "#0284c7"
+    "color": "#0284c7",
+    "unit": "%",
+    "status": "saturated",
+    "epoch_source_file": "mmlu_external.csv"
   },
   {
     "id": "gpqa_diamond",
@@ -25,39 +31,53 @@
     "domain": "PhD Science",
     "introduced": "2023-11",
     "human_baseline": 69.7,
-    "saturation_threshold": 95.0,
+    "saturation_threshold": 95,
     "saturated_date": "2026-03",
-    "color": "#7c3aed"
+    "color": "#7c3aed",
+    "unit": "%",
+    "status": "saturated",
+    "epoch_source_file": "gpqa_diamond.csv"
   },
   {
     "id": "swe_bench_verified",
     "name": "SWE-bench Verified",
     "domain": "Software Engineering",
     "introduced": "2024-08",
-    "human_baseline": 90.0,
-    "saturation_threshold": 95.0,
+    "human_baseline": 90,
+    "saturation_threshold": 95,
     "saturated_date": null,
-    "color": "#059669"
+    "color": "#059669",
+    "unit": "%",
+    "status": "deprecated",
+    "epoch_source_file": "swe_bench_verified.csv",
+    "note": "Seit Feb. 2026 als kontaminiert/veraltet eingestuft (u. a. OpenAI berichtet keine Werte mehr)."
   },
   {
     "id": "hle",
     "name": "Humanity's Last Exam",
     "domain": "Frontier Science",
     "introduced": "2025-01",
-    "human_baseline": 85.0,
-    "saturation_threshold": 90.0,
+    "human_baseline": 85,
+    "saturation_threshold": 90,
     "saturated_date": null,
-    "color": "#dc2626"
+    "color": "#dc2626",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": "hle_external.csv"
   },
   {
     "id": "arch_bench_v1",
     "name": "ArchBench Core v1",
     "domain": "Architecture & 3D",
     "introduced": "2026-12",
-    "human_baseline": 88.0,
-    "saturation_threshold": 95.0,
+    "human_baseline": 88,
+    "saturation_threshold": 95,
     "saturated_date": null,
-    "color": "#ea580c"
+    "color": "#ea580c",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null,
+    "note": "Arcfield-eigener deterministischer Architektur- & 3D-Benchmark (Pilotstand)."
   },
   {
     "id": "aa_intelligence_index",
@@ -68,7 +88,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#334155",
-    "note": "Aggregat aus 9 Evaluationen; Werte von der Artificial-Analysis-Rangliste 12/2026"
+    "note": "Aggregat aus 9 Evaluationen; Werte von der Artificial-Analysis-Rangliste 12/2026",
+    "unit": "points",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "swe_marathon_v1_2",
@@ -79,7 +102,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#0d9488",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben, unterschiedliche Harnesses)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben, unterschiedliche Harnesses)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "frontier_swe_v2",
@@ -90,7 +116,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#2563eb",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "programbench",
@@ -101,7 +130,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#9333ea",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "terminal_bench_science",
@@ -112,7 +144,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#ca8a04",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "terminal_bench_4_1",
@@ -123,7 +158,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#b91c1c",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "frontiercode_aa_2_0",
@@ -134,7 +172,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#c026d3",
-    "note": "AA-Wert für MiniMax-M4, übrige Herstellerangaben"
+    "note": "AA-Wert für MiniMax-M4, übrige Herstellerangaben",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "frontier_rsi_v1_1",
@@ -145,7 +186,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#4d7c0f",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "osworld_v2_1",
@@ -156,7 +200,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#0891b2",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "pmpp_hard",
@@ -167,7 +214,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#a16207",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "analog_design_bench",
@@ -178,7 +228,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#be185d",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "razavi_bench",
@@ -189,7 +242,10 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#475569",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   },
   {
     "id": "banker_tool_bench",
@@ -200,6 +256,9 @@
     "saturation_threshold": null,
     "saturated_date": null,
     "color": "#15803d",
-    "note": "Modellvergleich 12/2026 (Herstellerangaben)"
+    "note": "Modellvergleich 12/2026 (Herstellerangaben)",
+    "unit": "%",
+    "status": "active",
+    "epoch_source_file": null
   }
 ]

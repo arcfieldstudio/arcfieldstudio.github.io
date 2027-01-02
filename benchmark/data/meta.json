@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.0",
+  "snapshot_date": "2026-12-16",
+  "counts": {
+    "models": 52,
+    "thinking_variants": 91,
+    "multi_level_models": 7,
+    "multi_level_trajectories": 10,
+    "benchmarks": 19,
+    "scores": 213,
+    "excluded_after_cutoff": 0,
+    "by_source_type": {
+      "epoch": 60,
+      "independent": 49,
+      "vendor": 103,
+      "archbench": 1
+    },
+    "by_thinking_level": {
+      "unspecified": 160,
+      "low": 3,
+      "medium": 7,
+      "high": 12,
+      "16k": 1,
+      "32k": 2,
+      "64k": 2,
+      "minimal": 1,
+      "max": 16,
+      "none": 3,
+      "xhigh": 6
+    }
+  },
+  "sources": {
+    "epoch": {
+      "name": "Epoch AI — Capabilities & benchmarking",
+      "url": "https://epoch.ai/benchmarks/use-this-data",
+      "zip_url": "https://epoch.ai/data/benchmark_data.zip",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "accessed": "2026-12-16",
+      "etag": "\"db2482ea805e976b2f34edf8232b23b3\"",
+      "sha256": "B491BE1032A84B6756A6273F0ECEFA9D4A2D7127109F5BBC5DCF6015AA5C86DC",
+      "attribution_de": "Daten (GPQA Diamond, SWE-bench Verified, HLE, MMLU, GSM8K): Epoch AI, „Capabilities & benchmarking“ (2026), https://epoch.ai/benchmarks/use-this-data, abgerufen am 16.12.2026, lizenziert unter CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Redaktionell ausgewählt und normalisiert.",
+      "attribution_en": "Data (GPQA Diamond, SWE-bench Verified, HLE, MMLU, GSM8K): Epoch AI, “Capabilities & benchmarking” (2026), https://epoch.ai/benchmarks/use-this-data, accessed 16 Dec 2026, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Editorially selected and normalized."
+    },
+    "other": [
+      {
+        "name": "Artificial Analysis",
+        "note": "AA Intelligence Index v5.0.2 & Einzelmessungen (12/2026), source_type: independent"
+      },
+      {
+        "name": "Vendor Model Cards & Changelogs",
+        "note": "Herstellerangaben (OpenAI, DeepSeek, Anthropic, Xiaomi u. a.), source_type: vendor"
+      },
+      {
+        "name": "ArchBench Core v1",
+        "note": "Eigener deterministischer Architektur-/3D-Benchmark, source_type: archbench"
+      }
+    ]
+  }
+}
